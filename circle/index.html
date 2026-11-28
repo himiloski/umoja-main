@@ -327,7 +327,7 @@ body:not(.is-preview) .pv-only{display:none!important}
 .mcard .no small{display:block;font-family:"Archivo",sans-serif;font-size:clamp(.4rem,1vw,.54rem);font-weight:800;letter-spacing:.24em;color:var(--fg);opacity:.6}
 .mcard .gl{font-family:"Anton",sans-serif;font-size:clamp(.9rem,2.4vw,1.4rem);width:2.3em;height:2.3em;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ac);color:var(--ac)}
 .mcard[data-tier="fan"]{--c1:#262422;--c2:#121110;--pat:rgba(237,234,227,.06)}
-.mcard[data-tier="twelfth"]{--c1:#1E1C1A;--c2:#0C0B0A;--pat:rgba(245,194,5,.12)}
+.mcard[data-tier="squad"]{--c1:#1E1C1A;--c2:#0C0B0A;--pat:rgba(245,194,5,.12)}
 .mcard[data-tier="xi"]{--c1:#2A2316;--c2:#0F0D09;--ac:var(--banner);--pat:rgba(248,218,96,.12)}
 .mcard[data-tier="captain"]{--c1:#151413;--c2:#000;--pat:rgba(245,194,5,.16)}
 .mcard[data-tier="captain"] .arm{position:absolute;z-index:-1;left:0;top:0;bottom:0;width:4.5%;background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--gold));opacity:.92}
@@ -743,7 +743,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
         </div>
         <div>
           <div class="lbl" style="margin-top:22px">Your membership</div>
-          <h3 id="sel-name">The Twelfth</h3>
+          <h3 id="sel-name">The Squad</h3>
           <div class="price-line" id="sel-price"></div>
           <ul id="sel-list"></ul>
           <button type="button" class="c-btn" id="sel-join">Join</button>
@@ -788,7 +788,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
     <div class="digital">
       <div class="devices" aria-hidden="true">
         <div class="laptop"><div class="scr"><h5>One club.<br><em>One community.</em><br>A shared future.</h5><div class="stripe"></div></div></div>
-        <div class="phone"><div class="scr"><div class="tm">7:30</div><svg viewBox="0 0 200 200"><use href="#uc-mark"/></svg><div class="ln">THE TWELFTH &#183; NO. 0001</div></div></div>
+        <div class="phone"><div class="scr"><div class="tm">7:30</div><svg viewBox="0 0 200 200"><use href="#uc-mark"/></svg><div class="ln">THE SQUAD &#183; NO. 0001</div></div></div>
       </div>
       <div>
         <span class="c-eyebrow">Your digital membership</span>
@@ -925,7 +925,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
         <p class="s">Give a full annual membership to a football fan in your life. They get everything the level includes, plus a digital gift certificate from you.</p>
         <div class="cert" id="gift-cert" aria-label="Gift certificate preview">
           <div class="ck">The Umoja Circle &#183; Gift Membership</div>
-          <div class="ct" id="gc-tier">The Twelfth</div>
+          <div class="ct" id="gc-tier">The Squad</div>
           <div class="cto">One year of membership, presented to</div>
           <div class="cname" id="gc-to">Their name</div>
           <div class="cmsg" id="gc-msg">Welcome to the Circle.</div>
@@ -1094,7 +1094,7 @@ window.CIRCLE = window.CIRCLE || {
   var TIERS = [
     {id:"fan",       name:"The Fan",          m:10,   g:"F",  hook:"Your card, your number, and the Circle Insider every month.",
       b:["Digital membership card","Exclusive Circle newsletter","Early access to club merchandise"]},
-    {id:"twelfth",   name:"The Twelfth",      m:25,   g:"12", hook:"The twelfth player. A personal welcome and your name on the wall.",
+    {id:"squad",   name:"The Squad",      m:25,   g:"S",  hook:"You made the squad. A personal welcome and your name on the wall.",
       b:["Personalized welcome letter","Optional recognition on the supporter wall"]},
     {id:"xi",        name:"The Starting XI",  m:50,   g:"XI", hook:"In the lineup, with a Circle tee and member events.",
       b:["Exclusive Circle T-shirt","Invitations to member events"]},
@@ -1110,7 +1110,7 @@ window.CIRCLE = window.CIRCLE || {
   var DIGITAL = ["Personalized digital membership card","The Circle Insider newsletter","Phone and desktop wallpapers","Digital season yearbook","Behind-the-scenes videos","Early access to club announcements","Digital matchday programs","Votes on merchandise designs"];
   var MILESTONES = [[10,"The First Ten"],[50,"Building the Community"],[100,"The Founding Hundred"],[250,"Growing Together"],[500,"Halfway There"],[1000,"One Thousand Strong"]];
 
-  var state = {mode:"monthly", tier:"twelfth"};
+  var state = {mode:"monthly", tier:"squad"};
   var $ = function(s,r){return (r||document).querySelector(s)};
   var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var money = function(n){return "$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:2})};
@@ -1230,7 +1230,7 @@ window.CIRCLE = window.CIRCLE || {
 
   /* ---------- gift ---------- */
   var gSel=$("#g-tier");
-  TIERS.forEach(function(t){var o=document.createElement("option");o.value=t.id;o.textContent=t.name+" · "+money(t.m*12)+" for one year";if(t.id==="twelfth")o.selected=true;gSel.appendChild(o);});
+  TIERS.forEach(function(t){var o=document.createElement("option");o.value=t.id;o.textContent=t.name+" · "+money(t.m*12)+" for one year";if(t.id==="squad")o.selected=true;gSel.appendChild(o);});
   function paintGift(){
     var t=tierById(gSel.value);
     $("#gc-tier").textContent=t.name;
@@ -1366,7 +1366,7 @@ window.CIRCLE = window.CIRCLE || {
     $$(".rv").forEach(function(el){io.observe(el)});
   } else $$(".rv").forEach(function(el){el.classList.add("in")});
 
-  paintPrices(); setMode("monthly"); select("twelfth"); paintGift(); barCheck();
+  paintPrices(); setMode("monthly"); select("squad"); paintGift(); barCheck();
 })();
 
 </script>
