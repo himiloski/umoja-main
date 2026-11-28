@@ -10,7 +10,16 @@
      API: true once products and cart are coming live from Shopify's
      Storefront API. Until products are Active and published to the Headless
      channel, Shopify returns none and the shop falls back to the snapshot. */
-  var CHECKOUT = C.checkoutEnabled === true;
+  /* Staff test checkout before launch: open any shop page with ?testcheckout=1
+     (turn off again with ?testcheckout=0). Shopify still blocks checkout for
+     anyone who isn't signed in to the store admin while the store password is on. */
+  try {
+    var tc = new URLSearchParams(location.search).get("testcheckout");
+    if (tc === "1") sessionStorage.setItem("umoja-test-checkout", "1");
+    if (tc === "0") sessionStorage.removeItem("umoja-test-checkout");
+  } catch (e) {}
+  var TEST_CHECKOUT = (function () { try { return sessionStorage.getItem("umoja-test-checkout") === "1"; } catch (e) { return false; } })();
+  var CHECKOUT = C.checkoutEnabled === true || TEST_CHECKOUT;
   var API = false;
   var SOURCE_NOTE = "";
   var BAG_KEY = "umoja-shop-bag-v1";        /* preview bag (local only) */
@@ -288,7 +297,7 @@
       if (e.target.closest("[data-close-bag]")) closeBag();
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBag(); });
-    if (!CHECKOUT) { var m = document.createElement("meta"); m.name = "robots"; m.content = "noindex, nofollow"; document.head.appendChild(m); }
+    if (C.checkoutEnabled !== true) { var m = document.createElement("meta"); m.name = "robots"; m.content = "noindex, nofollow"; document.head.appendChild(m); }
   }
   var lastFocus = null;
   function openBag() {
