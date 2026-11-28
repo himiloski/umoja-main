@@ -45,9 +45,17 @@ window.SHOP_CONFIG = {
      the sign-in page. Leave blank until accounts are switched on. */
   accountUrl: "",
 
-  /* The Umoja Circle (supporter membership, run on Givebutter). /give works
-     today and redirects to /circle once the Circle page is live. */
-  circleUrl: "/give",
+  /* The Umoja Circle (supporter membership, run on Givebutter). */
+  circleUrl: "/circle",
 
-  contactEmail: "info@umojasoka.com"
+  /* Shopify's hosted policy pages, used if the live policies can't load. */
+  policyLinks: {
+    shipping: "https://checkout.shopify.com/104698380564/policies/58502414612.html?locale=en",
+    refund:   "https://checkout.shopify.com/104698380564/policies/58502447380.html?locale=en",
+    terms:    "https://checkout.shopify.com/104698380564/policies/58502480148.html?locale=en",
+    privacy:  "https://checkout.shopify.com/104698380564/policies/58499629332.html?locale=en",
+    contact:  "https://checkout.shopify.com/104698380564/policies/58502676756.html?locale=en"
+  },
+
+  contactEmail: "clubshop@umojasoka.com"
 };
