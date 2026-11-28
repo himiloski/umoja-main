@@ -205,13 +205,24 @@
         return Bag._save(lines);
       }
       var id = localStorage.getItem(CART_KEY), line = [{ merchandiseId: variant.id, quantity: qty }];
-      var q = id
-        ? gql("mutation A($id: ID!, $l: [CartLineInput!]!) { cartLinesAdd(cartId: $id, lines: $l) { cart { " + CART_Q + " } userErrors { message } } }", { id: id, l: line }).then(function (d) { return d.cartLinesAdd; })
-        : gql("mutation N($l: [CartLineInput!]!) { cartCreate(input: { lines: $l }) { cart { " + CART_Q + " } userErrors { message } } }", { l: line }).then(function (d) { return d.cartCreate; });
-      return q.then(function (r) {
+      /* New carts are tagged so shop orders can be told apart in Shopify,
+         and priced for the US, where the shop ships. */
+      var create = function () {
+        return gql("mutation N($i: CartInput!) { cartCreate(input: $i) { cart { " + CART_Q + " } userErrors { message } } }", {
+          i: { lines: line, buyerIdentity: { countryCode: C.country || "US" }, attributes: [{ key: "source", value: "umojasoka.com/shop" }] }
+        }).then(function (d) { return d.cartCreate; });
+      };
+      var done = function (r) {
         if (r.userErrors && r.userErrors.length) throw new Error(r.userErrors[0].message);
         localStorage.setItem(CART_KEY, r.cart.id); Bag.state = normCart(r.cart); return Bag.state;
-      });
+      };
+      if (!id) return create().then(done);
+      /* A saved cart may have been checked out already. If Shopify no longer
+         accepts it, start a fresh cart instead of failing. */
+      return gql("mutation A($id: ID!, $l: [CartLineInput!]!) { cartLinesAdd(cartId: $id, lines: $l) { cart { " + CART_Q + " } userErrors { message } } }", { id: id, l: line })
+        .then(function (d) { var r = d.cartLinesAdd; if (!r || !r.cart) throw new Error("stale cart"); return r; })
+        .catch(function () { localStorage.removeItem(CART_KEY); return create(); })
+        .then(done);
     },
     setQty: function (lineId, qty) {
       if (!API) {
