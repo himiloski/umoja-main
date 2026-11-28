@@ -62,9 +62,23 @@
     "images(first: 12) { nodes { url altText width height } } " +
     "variants(first: 100) { nodes { id title availableForSale price { amount currencyCode } selectedOptions { name value } image { url } } }";
 
+  /* Sizes always read smallest to largest, whatever order Shopify holds them in. */
+  var SIZE_RANK = ["XXS", "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"];
+  function sizeRank(v) {
+    var k = String(v).toUpperCase().replace(/\s+/g, "").replace(/^XXL$/, "2XL").replace(/^XXXL$/, "3XL");
+    var i = SIZE_RANK.indexOf(k);
+    return i === -1 ? 100 : i;
+  }
+  function sortSizes(values) {
+    return values.map(function (v, i) { return { v: v, i: i }; })
+      .sort(function (a, b) { return (sizeRank(a.v) - sizeRank(b.v)) || (a.i - b.i); })
+      .map(function (x) { return x.v; });
+  }
   function normProduct(p) {
     var opts = (p.options || []).map(function (o) {
-      return { name: o.name, values: o.values || (o.optionValues || []).map(function (v) { return v.name; }) };
+      var values = o.values || (o.optionValues || []).map(function (v) { return v.name; });
+      if (/^size$/i.test(o.name)) values = sortSizes(values);
+      return { name: o.name, values: values };
     });
     var images = p.images && p.images.nodes ? p.images.nodes : (p.images || []);
     var variants = p.variants && p.variants.nodes ? p.variants.nodes : (p.variants || []);
