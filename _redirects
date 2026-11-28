@@ -9,6 +9,10 @@
 /give.html  /circle  301!
 /give  /circle  301!
 
+# The Circle Lounge (member area) is designed but not built yet. Hidden until it opens.
+/circle/lounge/*  /circle  302!
+/circle/lounge  /circle  302!
+
 # Renamed pages (Oct 26 2026). Old links still work.
 /pricing.html  /programs  301
 /pricing  /programs  301
