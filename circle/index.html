@@ -739,12 +739,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
       <div class="tiers" id="tiers" role="radiogroup" aria-label="Membership level"></div>
       <aside class="sel" aria-live="polite">
         <div>
-          <div class="mcard" id="sel-card" data-tier="twelfth" aria-label="Membership card preview">
-            <span class="arm" aria-hidden="true"></span><span class="shine" aria-hidden="true"></span>
-            <div class="row"><div class="mk"><svg viewBox="0 0 200 200"><use href="#uc-mark"/></svg></div><span class="fm">Founding Member</span></div>
-            <div><div class="club">The Umoja Circle</div><div class="tname" data-f="name">The Twelfth</div><div class="who">Your name</div></div>
-            <div class="row" style="align-items:flex-end"><div class="no"><small>Member No.</small><span data-f="no">0001</span></div><div class="gl" data-f="glyph">12</div></div>
-          </div>
+          <div class="mcard img-card" id="sel-card" aria-label="Membership card preview"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&amp;width=1000" width="1400" height="883" alt="The Umoja Circle membership card"><span class="shine" aria-hidden="true"></span></div>
         </div>
         <div>
           <div class="lbl" style="margin-top:22px">Your membership</div>
@@ -1153,6 +1148,7 @@ window.CIRCLE = window.CIRCLE || {
 
   function paintCard(card,t,opts){
     opts=opts||{};
+    if(!card||card.classList.contains("img-card")) return;
     card.dataset.tier=t.id;
     $('[data-f="name"]',card).textContent=t.name;
     $('[data-f="glyph"]',card).textContent=t.g;
@@ -1329,7 +1325,7 @@ window.CIRCLE = window.CIRCLE || {
       var t=tierById(o.tier);
       h+='<span class="c-eyebrow">Welcome to the Circle</span><h3 id="co-h">You are in'+(o.name?", "+esc(o.name.split(" ")[0]):"")+'.</h3>';
       h+='<p style="color:var(--gray);font-size:.92rem">Your digital welcome package is on its way to your inbox.</p>';
-      h+='<div class="welcome-card"><div class="mcard" id="w-card"><span class="arm" aria-hidden="true"></span><span class="shine" aria-hidden="true"></span><div class="row"><div class="mk"><svg viewBox="0 0 200 200"><use href="#uc-mark"/></svg></div><span class="fm">Founding Member</span></div><div><div class="club">The Umoja Circle</div><div class="tname" data-f="name"></div><div class="who"></div></div><div class="row" style="align-items:flex-end"><div class="no"><small>Member No.</small><span data-f="no"></span></div><div class="gl" data-f="glyph"></div></div></div></div>';
+      h+='<div class="welcome-card"><div class="mcard img-card" id="w-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&width=1000" width="1400" height="883" alt="The Umoja Circle membership card"><span class="shine" aria-hidden="true"></span></div></div>';
       h+='<div class="wpk"><div>Digital membership card</div><div>Welcome email</div><div>Phone and desktop wallpapers</div><div>'+(isFounding()?"Founding certificate":"Member certificate")+'</div></div>';
       h+='<p class="co-fine" style="margin-top:16px">'+(o.digital?"Digital only, as you asked.":o.mode==="annual"?"Your physical rewards ship within 30 to 60 days.":"Your physical welcome package ships after your third monthly payment.")+'</p>';
       h+='<button type="button" class="c-btn ghost" id="co-done">Back to the Circle</button>';
