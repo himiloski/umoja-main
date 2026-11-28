@@ -21,9 +21,6 @@ button{font:inherit;color:inherit}
 .stripe{height:14px;background:linear-gradient(var(--gold) 0 4px,var(--ink) 4px 6px,var(--gold) 6px 8px,var(--ink) 8px 10px,var(--gold) 10px 14px)}
 .stripe.thin{height:8px;background:linear-gradient(var(--gold) 0 3px,transparent 3px 5px,var(--gold) 5px 8px)}
 
-/* Preview ribbon */
-.preview-bar{background:var(--gold);color:var(--ink);font:600 12px/1.3 var(--body);letter-spacing:.04em;text-align:center;padding:8px var(--pad)}
-.preview-bar b{font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin-right:6px}
 
 /* Header */
 .s-head{position:sticky;top:0;z-index:40;background:rgba(19,18,17,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line-dark)}
@@ -224,10 +221,6 @@ h1,h2,h3{font-family:var(--head);font-weight:400;text-transform:uppercase;letter
 .more{background:var(--cream);color:var(--ink);padding:clamp(48px,7vw,90px) 0}
 .more h2{font-size:clamp(30px,4vw,44px);margin-bottom:22px}
 
-/* Review flags (preview only) */
-.review{display:flex;gap:10px;align-items:flex-start;border:1px dashed var(--gold);background:rgba(245,194,5,.07);color:var(--banner);border-radius:var(--radius);padding:10px 12px;font-size:13px;margin:12px 0}
-.review::before{content:"REVIEW";flex:none;font:800 10px/1 var(--body);letter-spacing:.16em;background:var(--gold);color:var(--ink);padding:5px 6px;border-radius:2px;margin-top:1px}
-.on-light .review{color:#6b5300;background:rgba(245,194,5,.16)}
 
 /* Bag drawer */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}

@@ -2,8 +2,8 @@
    UMOJA CLUB SHOP: the one file to edit when the shop goes live.
 
    checkoutEnabled
-     false  PREVIEW. Gold preview bar, checkout button switched off,
-            search engines told not to index the shop.
+     false  Before launch. Checkout button reads "Checkout opening soon"
+            and search engines are told not to index the shop.
      true   LAUNCH. Shoppers go to Shopify's secure checkout. Only switch
             this on after Juliana approves the launch.
 

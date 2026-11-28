@@ -235,7 +235,6 @@
     var cur = function (p) { return page === p ? ' aria-current="page"' : ""; };
     var head = document.createElement("div");
     head.innerHTML =
-      (CHECKOUT ? "" : '<div class="preview-bar"><b>Preview</b> <span id="src-note">Loading from Shopify\u2026</span></div>') +
       '<header class="s-head"><div class="wrap">' +
         '<a class="s-brand" href="/shop/"><img src="/shop/assets/crest.png" alt="" width="38" height="38"><span>Umoja<small>Club Shop</small></span></a>' +
         '<nav class="s-nav" aria-label="Shop"><a href="/shop/#collection"' + cur("home") + ' data-coll-link>Heritage</a><a href="/shop/#collection">Shop all</a><a href="/shop/help"' + cur("help") + '>Delivery &amp; returns</a><a href="' + esc(C.circleUrl || "/circle") + '">The Umoja Circle</a></nav>' +
@@ -310,7 +309,7 @@
       '<p class="small">Shipping, taxes and discount codes are added at checkout.</p>' +
       (CHECKOUT && API && s.checkoutUrl
         ? '<a class="btn btn-gold block" href="' + esc(s.checkoutUrl) + '">Secure checkout</a>'
-        : '<button class="btn btn-gold block" type="button" aria-disabled="true" data-preview-checkout>Checkout opens at launch</button>');
+        : '<button class="btn btn-gold block" type="button" aria-disabled="true" data-preview-checkout>Checkout opening soon</button>');
   }
   document.addEventListener("click", function (e) {
     var q = e.target.closest("[data-q]"), rm = e.target.closest("[data-rm]"), pc = e.target.closest("[data-preview-checkout]");
@@ -319,7 +318,7 @@
       if (line) Bag.setQty(line.id, line.qty + Number(q.getAttribute("data-q"))).then(renderBag);
     }
     if (rm) Bag.setQty(rm.getAttribute("data-rm"), 0).then(renderBag);
-    if (pc) toast("Preview only. Checkout switches on at launch.");
+    if (pc) toast("Checkout is opening soon. Your bag will be here when it does.");
   });
 
   /* ---------------- pages ---------------- */
@@ -339,7 +338,7 @@
   }
 
   function initHome() {
-    var grid = $("#grid"), tabs = $("#tabs"), title = $("#coll-title"), count = $("#coll-count"), soon = $("#soon");
+    var grid = $("#grid"), tabs = $("#tabs"), title = $("#coll-title"), count = $("#coll-count");
     grid.innerHTML = new Array(7).join('<div class="card"><div class="ph skeleton"></div></div>');
     loadCatalog().then(function (cat) {
       var cols = cat.collections;
@@ -354,10 +353,6 @@
       tabs.innerHTML = cols.length > 1 ? cols.map(function (c) { return '<button class="tab" type="button" data-h="' + esc(c.handle) + '">' + esc(c.title.replace(/ collection$/i, "")) + '</button>'; }).join("") : "";
       tabs.addEventListener("click", function (e) { var t = e.target.closest(".tab"); if (t) show(cols.filter(function (c) { return c.handle === t.getAttribute("data-h"); })[0]); });
       show(start);
-      /* Collections that are planned but not stocked yet: named, never shown as products. */
-      var have = cols.map(function (c) { return c.handle; });
-      var planned = (C.collectionOrder || []).filter(function (h) { return have.indexOf(h) === -1; });
-      if (soon && planned.length) soon.innerHTML = "Coming later" + planned.map(function (h) { return "<span>" + esc(h.charAt(0).toUpperCase() + h.slice(1)) + "</span>"; }).join("");
       /* Hero imagery comes from Shopify too. */
       $$("[data-hero]").forEach(function (fig) {
         var spec = fig.getAttribute("data-hero").split(":"), p = cat.products.filter(function (x) { return x.handle === spec[0]; })[0] || cat.products[+spec[2] || 0];
@@ -368,16 +363,6 @@
       grid.innerHTML = '<p>The shop could not load just now. Please refresh, or email <a href="mailto:' + esc(C.contactEmail) + '">' + esc(C.contactEmail) + '</a>.</p>';
       if (window.console) console.error(err);
     });
-  }
-
-  function reviewNotes(p, d) {
-    if (CHECKOUT) return "";
-    var notes = [];
-    if (/on-demand printing|personalize it/i.test(d.intro)) notes.push("This description is the supplier's stock text. Replace it with Heritage copy in Shopify.");
-    if (!d.size) notes.push("No size chart in Shopify for this product yet. Restore the supplier's chart in the product description and it appears here automatically.");
-    if (!d.sections.length) notes.push("No fabric or care details in Shopify yet. Restore the supplier's specs and they appear here automatically.");
-    if (/snow-washed|essential|heavyweight|unisex|two-tone/.test(p.handle)) notes.push("Web address uses the supplier's name (" + p.handle + "). Optional: change the handle in Shopify to something like the product name.");
-    return notes.map(function (n) { return '<div class="review">' + esc(n) + "</div>"; }).join("");
   }
 
   function initProduct() {
@@ -421,7 +406,6 @@
           '<div class="add-row"><button class="btn btn-gold block" type="button" id="add">Select a size</button></div>' +
           '<div class="assure"><div><b>Made for you</b>Made to order</div><div><b>Secure</b>Shopify checkout</div><div><b>Club</b>Proceeds to Umoja</div></div>' +
           '<a class="circle-note" href="' + esc(C.circleUrl || "/circle") + '"><img src="/shop/assets/crest.png" alt="" width="34" height="34"><span><b>Members of The Umoja Circle</b> earn exclusive pieces that are never sold in the shop. Join from $10 a month.</span><i aria-hidden="true">&rarr;</i></a>' +
-          reviewNotes(p, d) +
           '<div class="acc">' +
             '<details open><summary>Details</summary><div class="in">' + (d.intro || "<p>Part of the Umoja Club Shop.</p>") + '</div></details>' +
             (specs ? '<details><summary>Fabric &amp; care</summary><div class="in">' + specs + '</div></details>' : "") +
@@ -537,16 +521,6 @@
       if (d.shop.refundPolicy) ret.innerHTML = '<div class="policy">' + d.shop.refundPolicy.body + '</div>';
     }).catch(links);
   }
-
-  document.addEventListener("shop:source", function () {
-    var n = document.getElementById("src-note"); if (!n) return;
-    n.textContent = {
-      live: "Live data from Shopify. The bag is a real Shopify cart; checkout is switched off until launch.",
-      empty: "Connected to Shopify. Products are still drafts, so this shows a snapshot of them. Checkout is off.",
-      error: "Couldn\u2019t reach Shopify just now, so this shows a snapshot of the products. Checkout is off.",
-      snapshot: "Snapshot of the draft products. Checkout is off."
-    }[SOURCE_NOTE] || "";
-  });
 
   /* ---------------- boot ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
