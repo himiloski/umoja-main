@@ -613,6 +613,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
 .coll .art.cover img{height:100%;width:auto;max-width:100%;object-fit:contain;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);transform:rotate(-2deg)}
 .mcard.img-card{background:#0E0D0C}
 .mcard.img-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+body.no-shop .shop-only{display:none!important}
 
 
 </style>
@@ -638,7 +639,6 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
   <symbol id="uc-mark" viewBox="0 0 200 200"><use href="#uc-outer"/><use href="#uc-core"/></symbol>
 </svg>
 
-<div class="pv-ribbon pv-only" role="note"><b>Preview</b>For Juliana's review. Payments are switched off and this page is not public yet.</div>
 <div class="utility"><div class="wrap">
   <span>Clarkston, Georgia <span class="dot">&bull;</span> Youth Soccer <span class="dot">&bull;</span> Est. 2025</span>
   <span class="u-r"><a href="https://instagram.com/UmojaSoka" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@umojasc" target="_blank" rel="noopener">YouTube</a><span>US Club Soccer Sanctioned</span></span>
@@ -663,7 +663,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
         <li class="has-sub"><a href="/circle" class="active">Give<span class="caret">&#9660;</span></a>
           <ul class="submenu">
           <li><a href="/circle" class="active">The Umoja Circle</a></li>
-          <li><a href="/shop/">Club Shop</a></li>
+          <li class="shop-only"><a href="/shop/">Club Shop</a></li>
           <li><a href="/sponsors.html">Community Partners</a></li>
           </ul></li>
         <li class="m-only"><a href="/tryouts.html" id="nav-cta-m"></a></li>
@@ -772,10 +772,9 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
     </div>
     <div class="scarf-cap">
       <div><h3>The 2027 Founding Edition</h3><p>Every Founding Member gets a numbered founding card and certificate in a design used only this season. Eligible levels add founding-edition pieces like the Circle T-shirt and personalized jersey. None of it will be made again.</p></div>
-      <span class="draft-tag">Card design is a placeholder</span>
     </div>
 
-    <p class="ph-note"><b>Exclusive member merchandise is in development.</b> The Founding Member Tee, founding certificate, matchday program and season yearbook are shown in their final designs. The member card design is a placeholder, and the personalized jersey will be shown once it is ready.</p>
+    <p class="ph-note"><b>More members-only pieces are on the way.</b> The personalized jersey and future collection items will appear here as they are ready.</p>
     <div class="coll-grid">
       <article class="coll rv coll-photo"><div class="art photo"><img loading="lazy" class="f" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/69f4fd86e3f644968f944e7f90ba394f.png?v=1795884708&amp;width=800" alt="The Umoja Circle Founding Member Tee, front: club crest on the chest"><img loading="lazy" class="bk" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/0f23dd65b50e43c6858693fd9d068df6.png?v=1795884708&amp;width=800" alt="The Umoja Circle Founding Member Tee, back: founding-season graphic"></div>
         <div class="meta"><div class="k">Starting XI and up</div><h4>Founding Member Tee</h4><p>Club crest on the chest, Circle sleeve lettering and a founding-season graphic on the back. Heavyweight snow-washed black cotton, oversized fit. Members only.</p></div></article>
@@ -810,7 +809,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
 </section>
 
 <!-- ============ HERITAGE (public shop) ============ -->
-<section class="c-sec heritage" id="shop" aria-labelledby="h-h">
+<section class="c-sec heritage shop-only" id="shop" aria-labelledby="h-h">
   <div class="wrap">
     <div class="her-head">
       <div>
@@ -909,7 +908,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
       <div class="tl-step rv"><div class="dot">1 yr</div><h4>Anniversary</h4><p>Commemorative gifts and new collectibles, once per membership year.</p></div>
       <div class="tl-step rv"><div class="dot">&#9733;</div><h4>Events</h4><p>Member events and receptions follow the club calendar.</p></div>
     </div>
-    <div class="tl-note rv"><span style="font-family:Anton,sans-serif;color:var(--gold);font-size:1.4rem;line-height:1">A</span><span><b>Prepaying the year?</b> Annual members qualify for their level's physical rewards right away. They ship within 30 to 60 days, depending on production. <b>Prefer digital only?</b> Every member can decline physical gifts at checkout or anytime after.</span></div>
+    <div class="tl-note rv"><span style="font-family:Anton,sans-serif;color:var(--gold);font-size:1.4rem;line-height:1">A</span><span><b>Prepaying the year?</b> Annual members qualify for their level's physical rewards right away. Each piece is made to order and usually arrives within 2 to 4 weeks, with tracking by email. <b>Prefer digital only?</b> Every member can decline physical gifts at checkout or anytime after.</span></div>
   </div>
 </section>
 
@@ -963,19 +962,18 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
       <span class="c-eyebrow">Membership terms</span>
       <h2 id="q-h" class="c-h2">Good <em>to know</em></h2>
       <p class="c-lede">The short version of how membership works. Questions? Email <a href="mailto:fundraising@umojasoka.com" style="color:var(--gold)">fundraising@umojasoka.com</a>.</p>
-      <p class="pv-only" style="margin-top:20px"><span class="draft-tag" style="margin-left:0">Proposed terms for Juliana's review</span></p>
     </div>
     <div class="faq">
       <details><summary>Who can join?</summary><p>Anyone, anywhere, who believes in Umoja. You do not need a player in the club or a connection to Clarkston. Physical rewards ship within the United States at launch. Members outside the U.S. receive the full digital membership, and we will share international shipping options as they become available.</p></details>
       <details><summary>Can I cancel or change my level?</summary><p>Yes, anytime. Cancel and your membership benefits continue through the period you have already paid for. Move up a level and your new benefits begin with your next payment, with your completed payments still counting toward rewards. Move down and the change takes effect on your next billing date.</p></details>
       <details><summary>What if a payment does not go through?</summary><p>We will send you a note so you can update your card. Your membership stays active for 14 days while that happens. Reward progress picks up where it left off once payments resume.</p></details>
-      <details><summary>When do physical rewards arrive?</summary><p>Monthly members receive their welcome package after three completed monthly payments and their level's annual merchandise package after six. Annual members qualify right away, with delivery in 30 to 60 days depending on production. Commemorative gifts come once per membership year, and a new annual package is earned each membership year.</p></details>
+      <details><summary>When do physical rewards arrive?</summary><p>Monthly members receive their welcome package after three completed monthly payments and their level's annual merchandise package after six. Annual members qualify right away. Rewards are made to order and usually arrive within 2 to 4 weeks, with tracking by email. Commemorative gifts come once per membership year, and a new annual package is earned each membership year.</p></details>
       <details><summary>Can I choose digital only?</summary><p>Absolutely. Tick "digital only" at checkout or let us know anytime. You keep every digital benefit, every event invitation and your founding status.</p></details>
       <details><summary>Is my membership tax-deductible?</summary><p>Umoja Soccer Club, Inc. is a 501(c)(3) nonprofit. Your membership is deductible to the extent allowed by law, which means the amount you give minus the fair market value of any goods or services you receive. Your receipt will show that value. Members who choose digital only receive a receipt that reflects it.</p></details>
       <details><summary>What does Founding Member status include?</summary><p>Everyone who joins before August 1, 2027 is a Founding Member for life, with a founding number assigned in order of joining. The designation stays with you permanently, even if your paid membership ends. Paid membership benefits continue while your membership is active.</p></details>
       <details><summary>How do gift memberships work?</summary><p>Gift memberships are annual. You choose the level and we send a digital gift certificate on the date you pick. The recipient activates their membership with their own shipping details, and gift memberships made before August 1, 2027 carry founding status.</p></details>
       <details><summary>What can members vote on?</summary><p>Members help choose things like merchandise designs. These votes are just for fun. They do not create voting rights in the nonprofit corporation, governance rights or any ownership interest.</p></details>
-      <details><summary>Refunds?</summary><p>If something is not right, email us within 30 days of a payment and we will refund it, as long as that payment's physical rewards have not shipped yet.</p></details>
+      <details><summary>Refunds?</summary><p>If something is not right, email us within 30 days of a payment and we will refund it, as long as that payment's physical rewards have not shipped yet. Rewards are complimentary, so they are not returned or refunded, but if one arrives damaged, defective or wrong, email clubshop@umojasoka.com and we will replace it. <span class="shop-only">Club Shop purchases follow the Club Shop's own <a href="/shop/help.html" style="color:var(--gold)">shipping and returns policies</a>.</span></p></details>
       <details><summary>How is my information used?</summary><p>Payments are handled securely by Givebutter. Umoja never sees or stores your card details. We never sell or share member information, and your name only appears in public with your permission. We do not identify individual players or scholarship recipients in member content.</p></details>
     </div>
   </div>
@@ -1012,7 +1010,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
         </div>
         <div class="foot-col"><h5>Support Umoja</h5>
           <a href="/circle">The Umoja Circle</a>
-          <a href="/shop/">Club Shop</a>
+          <a class="shop-only" href="/shop/">Club Shop</a>
           <a href="/sponsors.html">Community Partners</a>
           <a href="/contact.html">Contact</a>
         </div>
@@ -1076,6 +1074,7 @@ paint();var t;window.addEventListener("resize",function(){clearTimeout(t);t=setT
    =================================================================== */
 window.CIRCLE = window.CIRCLE || {
   mode: "preview",
+  shopLive: false,  /* true once the Club Shop (PR #9) is live at /shop */
   foundingCount: 0,
   foundingDeadline: "2027-08-01T00:00:00-04:00",
   wall: [],
@@ -1083,13 +1082,14 @@ window.CIRCLE = window.CIRCLE || {
     account: "pjIhzptMh71wOY8x",
     membership: "the-umoja-circle",   /* Givebutter "The Umoja Circle" (E9ATXU), monthly + yearly */
     gift: "give-the-umoja-circle",    /* Givebutter "Give The Umoja Circle" (6VPZKS), one-time */
-    oneTime: "LW5OS7" /* general campaign: LW5OS7 was deleted, swap in "Support Umoja" when created */
+    oneTime: "support-umoja" /* Givebutter "Support Umoja" (XXJKOQ), general giving */
   }
 };
 
 (function(){
   var C = window.CIRCLE;
   if (C.mode !== "live") document.body.classList.add("is-preview");
+  if (!C.shopLive) document.body.classList.add("no-shop");
 
   var TIERS = [
     {id:"fan",       name:"The Fan",          m:10,   g:"F",  hook:"Your card, your number, and the Circle Insider every month.",
@@ -1325,7 +1325,7 @@ window.CIRCLE = window.CIRCLE || {
       h+='<p style="color:var(--gray);font-size:.92rem">Your digital welcome package is on its way to your inbox.</p>';
       h+='<div class="welcome-card"><div class="mcard img-card" id="w-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&width=1000" width="1400" height="883" alt="The Umoja Circle membership card"><span class="shine" aria-hidden="true"></span></div></div>';
       h+='<div class="wpk"><div>Digital membership card</div><div>Welcome email</div><div>Phone and desktop wallpapers</div><div>'+(isFounding()?"Founding certificate":"Member certificate")+'</div></div>';
-      h+='<p class="co-fine" style="margin-top:16px">'+(o.digital?"Digital only, as you asked.":o.mode==="annual"?"Your physical rewards ship within 30 to 60 days.":"Your physical welcome package ships after your third monthly payment.")+'</p>';
+      h+='<p class="co-fine" style="margin-top:16px">'+(o.digital?"Digital only, as you asked.":o.mode==="annual"?"Your physical rewards are made to order and usually arrive within 2 to 4 weeks.":"Your physical welcome package ships after your third monthly payment.")+'</p>';
       h+='<button type="button" class="c-btn ghost" id="co-done">Back to the Circle</button>';
       body.innerHTML=h;
       paintCard($("#w-card"),t,{no:pad(C.foundingCount+1)+(C.mode!=="live"?"*":""),who:o.name||"Your name"});

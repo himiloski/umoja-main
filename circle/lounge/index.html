@@ -614,6 +614,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
 .coll .art.cover img{height:100%;width:auto;max-width:100%;object-fit:contain;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);transform:rotate(-2deg)}
 .mcard.img-card{background:#0E0D0C}
 .mcard.img-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+body.no-shop .shop-only{display:none!important}
 
 /* ---------- CIRCLE LOUNGE (Phase 2 design preview) ---------- */
 .lg{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1320px;margin:0 auto;padding:0 28px 90px;gap:36px}
@@ -751,7 +752,6 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
   <symbol id="uc-mark" viewBox="0 0 200 200"><use href="#uc-outer"/><use href="#uc-core"/></symbol>
 </svg>
 
-<div class="pv-ribbon" role="note"><b>Phase 2 design preview</b>The Circle Lounge is not open yet. Everything below is a sample member and sample content, for review only.</div>
 <div class="utility"><div class="wrap">
   <span>Clarkston, Georgia <span class="dot">&bull;</span> Youth Soccer <span class="dot">&bull;</span> Est. 2025</span>
   <span class="u-r"><a href="https://instagram.com/UmojaSoka" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@umojasc" target="_blank" rel="noopener">YouTube</a><span>US Club Soccer Sanctioned</span></span>
@@ -776,7 +776,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
         <li class="has-sub"><a href="/circle" class="active">Give<span class="caret">&#9660;</span></a>
           <ul class="submenu">
           <li><a href="/circle" class="active">The Umoja Circle</a></li>
-          <li><a href="/shop/">Club Shop</a></li>
+          <li class="shop-only"><a href="/shop/">Club Shop</a></li>
           <li><a href="/sponsors.html">Community Partners</a></li>
           </ul></li>
         <li class="m-only"><a href="/tryouts.html" id="nav-cta-m"></a></li>
@@ -803,7 +803,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
     <div class="field"><label for="si-email">Email</label><input id="si-email" type="email" placeholder="you@example.com" autocomplete="email"></div>
     <button type="button" class="c-btn" id="si-go" style="width:100%">Send my sign-in link</button>
     <p class="si-fine">Not a member yet? <a href="/circle#join">Join the Circle</a></p>
-    <p class="si-note">Preview: sign-in is not connected. <button type="button" class="linkish" id="si-skip">Open the sample Lounge</button></p>
+    <p class="si-note">Member sign-in opens soon. <button type="button" class="linkish" id="si-skip">Take a look inside</button></p>
   </div>
 </section>
 
@@ -811,7 +811,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
   <aside class="lg-side" aria-label="Lounge sections">
     <div class="lg-me">
       <div class="av" aria-hidden="true">SM</div>
-      <div><b>Sample Member</b><span>The Captain &middot; No. 0042</span></div>
+      <div><b>Your Name</b><span>The Captain &middot; No. 0042</span></div>
     </div>
     <nav><ul>
       <li><a href="#home" class="on">Home</a></li>
@@ -833,7 +833,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
     <section id="home" class="lg-hero">
       <div>
         <span class="c-eyebrow">Matchday 0 &middot; Founding season</span>
-        <h1>Welcome back, <span>Sample.</span></h1>
+        <h1>Welcome back, <span>friend.</span></h1>
         <p>Here is everything happening in the Circle this month.</p>
         <div class="badges"><span class="bdg gold">Founding Member</span><span class="bdg">The Captain</span><span class="bdg">Monthly &middot; $100</span><span class="bdg">Member since Dec 2026</span></div>
       </div>
@@ -869,7 +869,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
       </div>
 
       <div class="ship">
-        <h3>My rewards &middot; shipments <span class="pv-chip">Preview</span></h3>
+        <h3>My rewards &middot; shipments</h3>
         <div class="sh-row"><div><b>Physical welcome package</b><small>Earned after payment 3 &middot; complimentary, no purchase needed</small></div><span class="st del">Delivered</span><span class="trk">Tracking 9400 0000 0000 SAMPLE</span></div>
         <div class="sh-row"><div><b>Captain annual package</b><small>Earns at payment 6 &middot; claimed once per membership year</small></div><span class="st">Not yet earned</span><span class="trk">&nbsp;</span></div>
         <p class="fine" style="margin-top:10px">In the live Lounge, rewards come from Givebutter payment records, ship through the club's fulfillment partners, and each reward can be claimed once per membership year.</p>
@@ -894,23 +894,23 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
       <section id="insider" class="lg-sec">
         <div class="sec-h"><h2>The Circle Insider</h2><span>Monthly newsletter archive</span></div>
         <ul class="issues">
-          <li><span class="ino">01</span><div><b>Sample issue: Welcome to the founding season</b><small>Monthly &middot; sample title</small></div><span class="arr">&rarr;</span></li>
-          <li><span class="ino">02</span><div><b>Sample issue: Merch design vote opens</b><small>Monthly &middot; sample title</small></div><span class="arr">&rarr;</span></li>
-          <li><span class="ino">03</span><div><b>Sample issue: Quarterly club update</b><small>Quarterly &middot; sample title</small></div><span class="arr">&rarr;</span></li>
+          <li><span class="ino">01</span><div><b>Welcome to the founding season</b><small>Monthly</small></div><span class="arr">&rarr;</span></li>
+          <li><span class="ino">02</span><div><b>Merch design vote opens</b><small>Monthly</small></div><span class="arr">&rarr;</span></li>
+          <li><span class="ino">03</span><div><b>Quarterly club update</b><small>Quarterly</small></div><span class="arr">&rarr;</span></li>
         </ul>
       </section>
       <section id="behind" class="lg-sec">
         <div class="sec-h"><h2>Behind the scenes</h2><span>Members-only video</span></div>
         <div class="vids">
-          <div class="vid"><div class="vt" style="background-image:url('/scrimmage.jpg')"><span class="play">&#9654;</span></div><b>Sample: Inside a training night</b></div>
-          <div class="vid"><div class="vt" style="background-image:url('/line-up.jpg')"><span class="play">&#9654;</span></div><b>Sample: Building the academy</b></div>
+          <div class="vid"><div class="vt" style="background-image:url('/scrimmage.jpg')"><span class="play">&#9654;</span></div><b>Inside a training night</b></div>
+          <div class="vid"><div class="vt" style="background-image:url('/line-up.jpg')"><span class="play">&#9654;</span></div><b>Building the academy</b></div>
         </div>
       </section>
     </div>
 
     <!-- VOTE -->
     <section id="vote" class="lg-sec">
-      <div class="sec-h"><h2>Design vote: next Circle T-shirt</h2><span>Sample vote &middot; just for fun</span></div>
+      <div class="sec-h"><h2>Design vote: next Circle T-shirt</h2><span>Just for fun</span></div>
       <div class="vote-grid" role="radiogroup" aria-label="T-shirt concepts"><button type="button" class="vo" role="radio" aria-checked="false"><svg viewBox="0 0 300 160"><rect width="300" height="160" fill="#141210"/><path d="M120 18 L96 28 L80 58 L98 68 L104 58 L104 146 L196 146 L196 58 L202 68 L220 58 L204 28 L180 18 Q150 36 120 18Z" fill="#131211" stroke="#3a3632"/><path d="M80 58 L98 68 L101 62 L84 52Z M220 58 L202 68 L199 62 L216 52Z" fill="#F5C205"/><g style="color:#F5C205"><use href="#uc-mark" x="132" y="48" width="36" height="36"/></g></svg><b>Concept A &middot; Ink</b></button><button type="button" class="vo" role="radio" aria-checked="false"><svg viewBox="0 0 300 160"><rect width="300" height="160" fill="#141210"/><path d="M120 18 L96 28 L80 58 L98 68 L104 58 L104 146 L196 146 L196 58 L202 68 L220 58 L204 28 L180 18 Q150 36 120 18Z" fill="#F5C205" stroke="#3a3632"/><path d="M80 58 L98 68 L101 62 L84 52Z M220 58 L202 68 L199 62 L216 52Z" fill="#131211"/><g style="color:#131211"><use href="#uc-mark" x="132" y="48" width="36" height="36"/></g></svg><b>Concept B &middot; Gold</b></button><button type="button" class="vo" role="radio" aria-checked="false"><svg viewBox="0 0 300 160"><rect width="300" height="160" fill="#141210"/><path d="M120 18 L96 28 L80 58 L98 68 L104 58 L104 146 L196 146 L196 58 L202 68 L220 58 L204 28 L180 18 Q150 36 120 18Z" fill="#F3EEE2" stroke="#3a3632"/><path d="M80 58 L98 68 L101 62 L84 52Z M220 58 L202 68 L199 62 L216 52Z" fill="#131211"/><g style="color:#9a7a00"><use href="#uc-mark" x="132" y="48" width="36" height="36"/></g></svg><b>Concept C &middot; Bone</b></button></div>
       <p class="fine">Design votes are recreational. They do not create voting rights in the nonprofit corporation, governance rights or ownership interests.</p>
     </section>
@@ -920,14 +920,14 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
       <section id="events" class="lg-sec">
         <div class="sec-h"><h2>Events</h2><span>Invitations for your level</span></div>
         <div class="ev"><div class="dt"><b>AUG</b><span>2027</span></div><div><b>Inaugural academy celebration</b><small>Founding Members &middot; date to come</small></div><button type="button" class="mini rsvp">RSVP</button></div>
-        <div class="ev"><div class="dt"><b>Q&amp;A</b><span>2x yr</span></div><div><b>Virtual club update and Q&amp;A</b><small>All members &middot; sample event</small></div><button type="button" class="mini rsvp">RSVP</button></div>
-        <div class="ev"><div class="dt"><b>REC</b><span>yearly</span></div><div><b>Annual club reception</b><small>Captain and up &middot; sample event</small></div><button type="button" class="mini rsvp">RSVP</button></div>
+        <div class="ev"><div class="dt"><b>Q&amp;A</b><span>2x yr</span></div><div><b>Virtual club update and Q&amp;A</b><small>All members</small></div><button type="button" class="mini rsvp">RSVP</button></div>
+        <div class="ev"><div class="dt"><b>REC</b><span>yearly</span></div><div><b>Annual club reception</b><small>Captain and up</small></div><button type="button" class="mini rsvp">RSVP</button></div>
       </section>
       <section id="club" class="lg-sec">
         <div class="sec-h"><h2>Club milestones</h2><span>Building Umoja together</span></div>
         <ol class="mstone">
           <li class="ok"><b>The Umoja Circle opens</b><small>Founding membership begins</small></li>
-          <li class="ok"><b>The First Ten</b><small>Sample milestone</small></li>
+          <li class="ok"><b>The First Ten</b><small>Milestone</small></li>
           <li><b>The Founding Hundred</b><small>Founding campaign</small></li>
           <li><b>Academy opens</b><small>August 2027</small></li>
         </ol>
@@ -941,8 +941,8 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
         <div class="mg"><small>Level</small><b>The Captain &middot; $100 a month</b><button type="button" class="mini">Change level</button></div>
         <div class="mg"><small>Payment</small><b>Managed securely by Givebutter</b><button type="button" class="mini">Update card</button></div>
         <div class="mg"><small>Rewards</small><b>Digital and physical</b><label class="tg"><input type="checkbox"> Digital only</label></div>
-        <div class="mg"><small>Founding Members Wall</small><b>Name shown as "Sample M."</b><label class="tg"><input type="checkbox" checked> Show my name</label></div>
-        <div class="mg"><small>Shipping</small><b>Sample address on file</b><button type="button" class="mini">Edit</button></div>
+        <div class="mg"><small>Founding Members Wall</small><b>Name shown as "Your N."</b><label class="tg"><input type="checkbox" checked> Show my name</label></div>
+        <div class="mg"><small>Shipping</small><b>Address on file</b><button type="button" class="mini">Edit</button></div>
         <div class="mg"><small>Membership</small><b>Renews monthly</b><button type="button" class="mini ghosty">Cancel membership</button></div>
       </div>
       <p class="fine">In the live Lounge, every number on this page comes from confirmed Givebutter payment records, not manual entry.</p>
@@ -970,7 +970,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
         </div>
         <div class="foot-col"><h5>Support Umoja</h5>
           <a href="/circle">The Umoja Circle</a>
-          <a href="/shop/">Club Shop</a>
+          <a class="shop-only" href="/shop/">Club Shop</a>
           <a href="/sponsors.html">Community Partners</a>
           <a href="/contact.html">Contact</a>
         </div>
