@@ -18,7 +18,7 @@
    which is designed to sit in browser code. Never paste the private token.
 ------------------------------------------------------------------- */
 window.SHOP_CONFIG = {
-  checkoutEnabled: false,
+  checkoutEnabled: true,
   dataSource: "shopify",
 
   storeDomain: "u0kspi-sv.myshopify.com",
