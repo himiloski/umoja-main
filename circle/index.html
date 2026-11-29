@@ -820,9 +820,9 @@ body.no-shop .shop-only{display:none!important}
       <a href="/shop/" class="c-btn ghost">Shop the collection <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="her-grid">
-      <a class="her" href="/shop/"><div class="her-img"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/ea8871d608c8490ab688a6343e69e5b0.png?v=1795835452&amp;width=800" alt="Umoja Heritage Collection jacket"></div><b>Jacket</b></a>
-      <a class="her" href="/shop/"><div class="her-img"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/41cea5711503496c8989adc51a5f7711.png?v=1795890185&amp;width=800" alt="Umoja Heritage Collection hoodie"></div><b>Hoodie</b></a>
-      <a class="her" href="/shop/"><div class="her-img"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/6061a739145f4bbe89c549f3f0469a54.png?v=1795835505&amp;width=800" alt="Umoja Heritage Collection jersey"></div><b>Jersey</b></a>
+      <a class="her" href="/shop/" data-handle="two-tone-fleeced-varsity-jacket"><div class="her-img"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/ea8871d608c8490ab688a6343e69e5b0.png?v=1795835452&amp;width=800" alt="Umoja Heritage Collection jacket"></div><b>Jacket</b></a>
+      <a class="her" href="/shop/" data-handle="essential-oversized-boxy-fit-fleece-hoodie"><div class="her-img"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/dcdd4072340a41a28356ae5eef035e12.png?v=1795976185&amp;width=800" alt="Umoja Heritage Collection hoodie"></div><b>Hoodie</b></a>
+      <a class="her" href="/shop/" data-handle="unisex-striped-boxy-soccer-jersey"><div class="her-img"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/6061a739145f4bbe89c549f3f0469a54.png?v=1795835505&amp;width=800" alt="Umoja Heritage Collection jersey"></div><b>Jersey</b></a>
     </div>
   </div>
 </section>
@@ -1368,6 +1368,23 @@ window.CIRCLE = window.CIRCLE || {
 
   paintPrices(); setMode("monthly"); select("squad"); paintGift(); barCheck();
 })();
+
+/* Heritage tiles: always show each product's CURRENT photo from the Club Shop,
+   so replacing a photo in Shopify never leaves a blank tile. The photo in the
+   HTML is only a fallback. */
+(function(){
+  var tiles=[].slice.call(document.querySelectorAll(".her[data-handle]"));
+  if(!tiles.length||!window.fetch) return;
+  var q="query{"+tiles.map(function(t,i){return "p"+i+':product(handle:"'+t.getAttribute("data-handle")+'"){featuredImage{url}}'}).join(" ")+"}";
+  fetch("https://u0kspi-sv.myshopify.com/api/2026-10/graphql.json",{method:"POST",
+    headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":"2dc97c20650c12ff445d43df14e0f473"},
+    body:JSON.stringify({query:q})}).then(function(r){return r.json()}).then(function(j){
+      tiles.forEach(function(t,i){var p=j&&j.data&&j.data["p"+i];
+        if(p&&p.featuredImage&&p.featuredImage.url){var img=t.querySelector("img");
+          img.src=p.featuredImage.url+(p.featuredImage.url.indexOf("?")>-1?"&":"?")+"width=800";}});
+    }).catch(function(){});
+})();
+
 
 </script>
 </body>
