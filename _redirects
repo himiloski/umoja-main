@@ -22,8 +22,12 @@
 # Renamed pages (Oct 26 2026). Old links still work.
 /pricing.html  /programs  301
 /pricing  /programs  301
-/scholarship.html  /scholarships  301
-/scholarship  /scholarships  301
+/scholarship.html  /access  301
+/scholarship  /access  301
+
+# Scholarships page renamed Access (Nov 29 2026). Old links still work.
+/scholarships.html  /access  301!
+/scholarships  /access  301!
 
 # Pages not in use. Anyone opening them directly is sent to the homepage.
 # To bring a page back, delete its two lines below.
