@@ -344,6 +344,9 @@ body:not(.is-preview) .pv-only{display:none!important}
 .compare-wrap summary .pl{font-family:"Anton",sans-serif;font-size:1.3rem;color:var(--gold);transition:transform .3s}
 .compare-wrap[open] summary .pl{transform:rotate(45deg)}
 .cmp-scroll{overflow-x:auto}
+#give-once{scroll-margin-top:120px}
+.cmp-note{margin:0 0 18px;font-size:.86rem;color:var(--gray);max-width:80ch}.cmp-note a{color:var(--gold)}
+table.cmp tr.grp td small{display:block;margin-top:4px;font-size:.72rem;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--gray)}
 table.cmp{width:100%;border-collapse:collapse;min-width:880px;font-size:.86rem}
 table.cmp th,table.cmp td{padding:12px 12px;border-bottom:1px solid var(--line-2);text-align:center}
 table.cmp th:first-child,table.cmp td:first-child{text-align:left;position:sticky;left:0;background:#161513;min-width:250px;color:var(--gray)}
@@ -693,6 +696,7 @@ body.no-shop .shop-only{display:none!important}
       <div class="ctas">
         <a href="#join" class="c-btn">Join the Circle <span aria-hidden="true">&rarr;</span></a>
         <a href="#founding" class="c-btn ghost">Become a Founding Member</a>
+        <a href="#give-once" class="c-btn ghost">Make a one-time gift</a>
       </div>
       <div class="found-note"><span class="found-dot" aria-hidden="true"></span><span><b>Founding membership is open.</b> Everyone who joins before August 1, 2027 is a Founding Member for life.</span></div>
     </div>
@@ -747,13 +751,14 @@ body.no-shop .shop-only{display:none!important}
           <div class="price-line" id="sel-price"></div>
           <ul id="sel-list"></ul>
           <button type="button" class="c-btn" id="sel-join">Join</button>
-          <div class="fine">Cancel anytime. Founding status is yours for life.</div>
+          <div class="fine" id="sel-fine">Cancel anytime. Founding status is yours for life.</div>
         </div>
       </aside>
     </div>
 
     <details class="compare-wrap rv">
       <summary>Compare every membership <span class="pl" aria-hidden="true">+</span></summary>
+      <p class="cmp-note">Digital benefits arrive the day you join. Physical rewards are earned over time: monthly members receive the welcome package after three payments and the annual package after six, and annual members qualify right away. Events follow the club calendar. <a href="#rewards">How rewards work</a></p>
       <div class="cmp-scroll"><table class="cmp" id="cmp"></table></div>
     </details>
   </div>
@@ -900,7 +905,7 @@ body.no-shop .shop-only{display:none!important}
   <div class="wrap">
     <span class="c-eyebrow">How rewards work</span>
     <h2 id="r-h" class="c-h2">Digital today. <em>Gear as you go.</em></h2>
-    <p class="c-lede">Your digital membership arrives the moment you join. Physical rewards are earned along the way, so every gift is paid for by the membership behind it.</p>
+    <p class="c-lede">Your digital membership arrives the moment you join. Physical rewards are earned along the way.</p>
     <div class="tl">
       <div class="tl-step rv"><div class="dot">Day 1</div><h4>Welcome</h4><p>Welcome email, digital card, founding number and wallpapers, right away.</p></div>
       <div class="tl-step rv"><div class="dot">3</div><h4>Welcome package</h4><p>After three monthly payments, your physical welcome package ships.</p></div>
@@ -936,7 +941,7 @@ body.no-shop .shop-only{display:none!important}
         <div class="field"><label for="g-msg">Short note (optional)</label><input id="g-msg" maxlength="90" placeholder="Welcome to the Circle."></div>
         <button type="button" class="c-btn" id="gift-go" style="width:100%">Give this membership</button>
       </div>
-      <div class="panel onetime">
+      <div class="panel onetime" id="give-once">
         <span class="c-eyebrow">One-time gift</span>
         <h3>Give any amount</h3>
         <p class="s">Not looking for a membership? A one-time gift of any size goes straight to the academy. No sign-up needed.</p>
@@ -1108,6 +1113,23 @@ window.CIRCLE = window.CIRCLE || {
       b:["Annual personalized commemorative gift","Private annual meeting with club leadership","Distinguished legacy recognition"]}
   ];
   var DIGITAL = ["Personalized digital membership card","The Circle Insider newsletter","Phone and desktop wallpapers","Digital season yearbook","Behind-the-scenes videos","Early access to club announcements","Digital matchday programs","Votes on merchandise designs"];
+  /* when each benefit arrives (matches How rewards work); every level includes everything before it */
+  var WHEN = [
+    {id:"now",     title:"Member benefits from day one", sub:"Start when your first payment is confirmed"},
+    {id:"welcome", title:"Welcome package", sub:"Ships after three monthly payments. Annual members qualify right away."},
+    {id:"annual",  title:"Annual merchandise package", sub:"Ships after six monthly payments, and is earned again each membership year. Annual members qualify right away."},
+    {id:"yearly",  title:"Commemorative gifts", sub:"Once per membership year, on your anniversary"},
+    {id:"events",  title:"Events and experiences", sub:"Follow the club calendar"}
+  ];
+  var BENEFIT_WHEN = {
+    "Digital membership card":"now","Exclusive Circle newsletter":"now","Early access to club merchandise":"now",
+    "Personalized welcome letter":"welcome","Optional recognition on the supporter wall":"now",
+    "Exclusive Circle T-shirt":"annual","Invitations to member events":"events",
+    "Annual premium merchandise package":"annual","Invitation to the annual club reception":"events",
+    "Personalized Umoja jersey":"annual","Exclusive club experiences":"events","Invitation to an annual leadership briefing":"events",
+    "Premium annual supporter gift":"annual","Private club leadership reception":"events","Distinguished donor recognition":"now",
+    "Annual personalized commemorative gift":"yearly","Private annual meeting with club leadership":"events","Distinguished legacy recognition":"now"
+  };
   var MILESTONES = [[10,"The First Ten"],[50,"Building the Community"],[100,"The Founding Hundred"],[250,"Growing Together"],[500,"Halfway There"],[1000,"One Thousand Strong"]];
 
   var state = {mode:"monthly", tier:"squad"};
@@ -1168,6 +1190,7 @@ window.CIRCLE = window.CIRCLE || {
     else {var li0=document.createElement("li");li0.className="inherit";li0.textContent="Every digital member benefit, plus:";ul.appendChild(li0);}
     t.b.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
     $("#sel-join").textContent="Join as "+t.name;
+    $("#sel-fine").textContent=(state.mode==="annual"?"Digital benefits start the day you join, and physical rewards qualify right away.":"Digital benefits start the day you join. Physical rewards are earned over time, starting after your third monthly payment.")+" Cancel anytime. Founding status is yours for life.";
     $("#jb-t").innerHTML="<b>"+t.name+"</b>"+money(amt)+per(state.mode);
     $("#jb-go").textContent="Join";
   }
@@ -1188,12 +1211,16 @@ window.CIRCLE = window.CIRCLE || {
   /* ---------- comparison table ---------- */
   (function(){
     var h='<thead><tr><th scope="col">Benefit</th>'+TIERS.map(function(t){return '<th scope="col">'+t.name.replace("The ","The<br>")+'<small>'+money(t.m)+'/mo</small></th>'}).join("")+'</tr></thead><tbody>';
-    h+='<tr class="grp"><td colspan="8">Digital membership, every level</td></tr>';
-    DIGITAL.forEach(function(d){h+='<tr><td>'+d+'</td>'+TIERS.map(function(){return '<td class="y" aria-label="Included">&#10003;</td>'}).join("")+'</tr>';});
-    h+='<tr class="grp"><td colspan="8">Membership benefits, cumulative</td></tr>';
-    TIERS.forEach(function(t,ti){t.b.forEach(function(x){
-      h+='<tr><td>'+x+'</td>'+TIERS.map(function(_,ci){return ci>=ti?'<td class="y" aria-label="Included">&#10003;</td>':'<td class="n" aria-label="Not included">&ndash;</td>'}).join("")+'</tr>';});});
-    h+='<tr class="grp"><td colspan="8">Before August 1, 2027</td></tr><tr><td>Founding Member status for life</td>'+TIERS.map(function(){return '<td class="y" aria-label="Included">&#10003;</td>'}).join("")+'</tr>';
+    var row=function(x,ti){return '<tr><td>'+x+'</td>'+TIERS.map(function(_,ci){return ci>=ti?'<td class="y" aria-label="Included">&#10003;</td>':'<td class="n" aria-label="Not included">&ndash;</td>'}).join("")+'</tr>';};
+    var grp=function(t,sub){return '<tr class="grp"><td colspan="8">'+t+(sub?'<small>'+sub+'</small>':'')+'</td></tr>';};
+    h+=grp("Digital membership, every level","Arrives the day you join");
+    DIGITAL.forEach(function(d){h+=row(d,0);});
+    WHEN.forEach(function(g){
+      var rows="";
+      TIERS.forEach(function(t,ti){t.b.forEach(function(x){if(BENEFIT_WHEN[x]===g.id) rows+=row(x,ti);});});
+      if(rows) h+=grp(g.title,g.sub)+rows;
+    });
+    h+=grp("Before August 1, 2027","Given when you join")+row("Founding Member status for life",0);
     $("#cmp").innerHTML=h+'</tbody>';
   })();
 
