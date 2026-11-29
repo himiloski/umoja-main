@@ -30,6 +30,8 @@
 /scholarships  /access  301!
 
 # Pages not in use. Anyone opening them directly is sent to the homepage.
+# Removed Nov 29 2026 (archived in project archive): recruiting-draft, player-spotlights-draft,
+# player-profiles-draft, where-to-see-us-draft. Their lines stay so old links go to the homepage.
 # To bring a page back, delete its two lines below.
 /campaign-draft.html  /  302!
 /campaign-draft  /  302!
