@@ -183,10 +183,11 @@
   .logo-wall .slot:hover{background:var(--ink-2)}
   .partners .center{text-align:center;margin-top:34px}
   .home-elite{text-align:center;max-width:900px;margin:0 auto}
-  .home-elite .he-lvl{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-2)}
-  .home-elite .he-wms{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 50px;margin-top:22px}
+  .home-elite .he-lvl{padding-left:.16em;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-2)}
+  .home-elite .he-wms{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;justify-items:center;gap:18px clamp(22px,3.2vw,44px);margin-top:22px}
+  @media(max-width:760px){.home-elite .he-wms{grid-template-columns:repeat(2,auto)}}
   .home-elite .he-note{margin-top:20px;color:var(--gray);font-weight:300;font-style:italic;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.4}
-  .home-elite .wm{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(1.8rem,4vw,2.9rem);color:var(--gray);line-height:1;transition:color .2s var(--ease);cursor:default}
+  .home-elite .wm{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(1.6rem,3.6vw,2.6rem);color:var(--gray);line-height:1;transition:color .2s var(--ease);cursor:default}
   .home-elite .wm:hover{color:var(--gold)}
   .home-elite .he-founding{margin-top:30px;padding-top:22px;border-top:1px solid var(--line-2);color:var(--gray-2);font-size:.92rem;letter-spacing:.02em}
   .home-elite .he-founding strong{color:var(--gold);font-weight:700}
@@ -446,7 +447,7 @@
   <div class="wrap">
     <span class="eyebrow reveal"><span class="pipe"></span> Breaking Barriers. Building Champions.</span>
     <h1 class="reveal">Built to <span class="g">change the game.</span></h1>
-    <p class="lede reveal">A Clarkston soccer club built so that potential, not circumstance, sets the ceiling.</p>
+    <p class="lede reveal">A Clarkston soccer club built so that potential sets the ceiling.</p>
     <div class="hero-actions reveal">
       <a href="tryouts.html" class="btn btn-gold">Join the Club <span class="a">&rarr;</span></a>
       <a href="programs.html" class="btn btn-ghost">The Academy <span class="a">&rarr;</span></a>
@@ -459,8 +460,8 @@
     <div class="reveal">
       <span class="eyebrow">Welcome to Umoja</span>
       <h2>A soccer club, first.</h2>
-      <p>Umoja Soccer Club is rooted in Clarkston, Georgia, and was created to serve players across the metro Atlanta area.</p>
-      <p>One free academy for boys U10&ndash;U19. Spring 2027: U12, U14 and U19. From August 2027, about 150 players from U10 to U19.</p>
+      <p>Umoja Soccer Club is rooted in Clarkston, Georgia.</p>
+      <p>One free academy for boys. Spring 2027: U12, U14 and U19. From August 2027, we will open our doors to players U10 to U19.</p>
       <p><strong>We were designed with intention.</strong> Every session has a developmental reason behind it. Our standard is consistent regardless of level or age group.</p>
     </div>
     <div class="photo reveal"><img src="u19-group.jpg" alt="Umoja U18/19 squad together on the field" style="width:100%;height:100%;object-fit:cover;object-position:center 38%"></div>
@@ -489,7 +490,7 @@
       <a class="step" href="programs.html#academy">
         <div class="bar" style="--w:94%">
           <div><span class="nm">U10&ndash;U19</span>
-            <span class="ds">The full academy, about 150 players. Study hall will come before every session.</span></div>
+            <span class="ds">The full academy opens.</span></div>
           <span class="st">From August 2027</span></div></a>
     </div>
 
@@ -508,7 +509,6 @@
     <div class="he-wms">
       <span class="wm">Technique</span><span class="wm">Decisions</span><span class="wm">Competition</span><span class="wm">Exposure</span>
     </div>
-    <p class="he-note">At the appropriate pace for each player.</p>
   </div></div>
 </section>
 
@@ -516,7 +516,7 @@
   <div class="hs-crest" aria-hidden="true"></div>
   <div class="wrap"><div class="hs-inner reveal">
     <span class="eyebrow">Access</span>
-    <h2>Free to play. All of it.</h2>
+    <h2>Free to play.</h2>
     <p>Every Umoja player takes part at no cost: coaching, kit, equipment, meals, rides, travel, study hall and summer activities.</p>
     <a href="scholarships.html" class="btn btn-gold">What every player receives <span class="a">&rarr;</span></a>
   </div></div>
