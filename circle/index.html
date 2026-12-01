@@ -428,6 +428,20 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
 body.no-shop .shop-only{display:none!important}
 
 /* ---------- SIMPLIFIED LAYOUT (Dec 2026) ---------- */
+.deadline{display:inline-flex;gap:18px;align-items:center;margin-top:30px;padding:14px 20px;border:1px solid rgba(245,194,5,.4);border-radius:14px;background:rgba(245,194,5,.05)}
+.deadline .d{font-family:"Anton",sans-serif;font-size:2rem;line-height:1;color:var(--gold)}
+.deadline .t{font-size:.8rem;color:var(--gray);line-height:1.35}
+.deadline .t b{color:var(--white);display:block;font-size:.88rem}
+.joinbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:80;background:rgba(20,18,16,.94);backdrop-filter:blur(14px);border:1px solid rgba(245,194,5,.4);border-radius:999px;padding:8px 8px 8px 24px;display:flex;align-items:center;gap:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);transition:transform .45s var(--ease);max-width:calc(100% - 24px)}
+.joinbar.show{transform:translate(-50%,0)}
+.joinbar .jb-t{font-size:.84rem;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.joinbar .jb-t b{color:var(--white);font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:1.05rem;letter-spacing:.02em;margin-right:6px}
+.joinbar .c-btn{padding:13px 22px;white-space:nowrap}
+@media(max-width:640px){
+  .joinbar{padding-left:18px;gap:10px;bottom:12px}
+  .joinbar .jb-t{font-size:.74rem}
+  .joinbar .jb-t b{font-size:.92rem;display:block}
+}
 .c-hero .found-note{display:block}
 .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .f-perks{list-style:none;display:grid;gap:10px;margin-top:26px}
@@ -603,7 +617,8 @@ body.no-shop .shop-only{display:none!important}
         <li>Founding-edition merchandise for eligible levels</li>
         <li>An invitation to the inaugural academy celebration</li>
       </ul>
-      <p class="f-meta"><b id="days">--</b> days of founding membership left. <span id="f-goal">The goal is 1,000 Founding Members, and it is a goal, not a limit.</span></p>
+      <div class="deadline"><div class="d" id="days">--</div><div class="t"><b>days of founding membership left</b>Closes July 31, 2027, as the academy opens.</div></div>
+      <p class="f-meta" id="f-goal">The goal is 1,000 Founding Members, and it is a goal, not a limit.</p>
     </div>
     <div class="fe-stage" aria-label="The 2027 Founding Edition: numbered founding card and founding certificate">
       <div class="mcard img-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&amp;width=1000" width="1400" height="883" loading="lazy" alt="The Umoja Circle Founding Member card with the club crest, member name, level and member number"></div>
@@ -735,6 +750,12 @@ function paint(){var n=window.innerWidth<=640;["nav-cta","nav-cta-m"].forEach(fu
 paint();var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(paint,120);});})();
 </script>
 
+
+<!-- sticky join bar -->
+<div class="joinbar" id="joinbar" aria-hidden="true">
+  <div class="jb-t" id="jb-t"></div>
+  <button type="button" class="c-btn" id="jb-go" tabindex="-1">Join</button>
+</div>
 
 <!-- checkout -->
 <dialog class="co" id="co" aria-labelledby="co-h">
@@ -874,6 +895,7 @@ window.CIRCLE = window.CIRCLE || {
     else {var li0=document.createElement("li");li0.className="inherit";li0.textContent="Every digital member benefit, plus:";ul.appendChild(li0);}
     t.b.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
     $("#sel-join").textContent="Join as "+t.name;
+    $("#jb-t").innerHTML="<b>"+t.name+"</b>"+money(amt)+per(state.mode);
     $("#sel-fine").textContent=(state.mode==="annual"?"Digital benefits start the day you join, and physical rewards qualify right away.":"Digital benefits start the day you join. Physical rewards are earned over time, starting after your third monthly payment.")+" Cancel anytime. Founding status is yours for life.";
   }
 
@@ -1018,9 +1040,20 @@ window.CIRCLE = window.CIRCLE || {
   }
 
   $("#sel-join").addEventListener("click",function(){open({kind:"member",tier:state.tier,mode:state.mode})});
+  $("#jb-go").addEventListener("click",function(){open({kind:"member",tier:state.tier,mode:state.mode})});
+
+  /* ---------- sticky join bar: follows the scroll after the level picker, hides at the footer ---------- */
+  var bar=$("#joinbar"), joinSec=$("#join"), endEl=$(".stripe.thin");
+  function barCheck(){
+    var jr=joinSec.getBoundingClientRect(), er=endEl.getBoundingClientRect();
+    var show = jr.top < -200 && er.top > window.innerHeight && !dlg.open;
+    bar.classList.toggle("show",show); bar.setAttribute("aria-hidden",!show); $("#jb-go").tabIndex=show?0:-1;
+  }
+  window.addEventListener("scroll",barCheck,{passive:true});
+  dlg.addEventListener("close",barCheck);
   $("#gift-go").addEventListener("click",function(){open({kind:"gift",tier:gSel.value,to:$("#g-to").value.trim()})});
 
-  paintPrices(); setMode("monthly"); select("squad");
+  paintPrices(); setMode("monthly"); select("squad"); barCheck();
 })();
 
 </script>
