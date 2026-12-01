@@ -428,6 +428,14 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
 body.no-shop .shop-only{display:none!important}
 
 /* ---------- SIMPLIFIED LAYOUT (Dec 2026) ---------- */
+/* hero and member card animations (restored at Juliana's request) */
+.found-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(245,194,5,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,194,5,.55)}70%{box-shadow:0 0 0 14px rgba(245,194,5,0)}100%{box-shadow:0 0 0 0 rgba(245,194,5,0)}}
+.ring-hero .spin{animation:spin 60s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mcard .shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%);transform:translateX(-100%);animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.ring-hero .spin,.mcard .shine,.found-dot{animation:none}}
 .deadline{display:inline-flex;gap:18px;align-items:center;margin-top:30px;padding:14px 20px;border:1px solid rgba(245,194,5,.4);border-radius:14px;background:rgba(245,194,5,.05)}
 .deadline .d{font-family:"Anton",sans-serif;font-size:2rem;line-height:1;color:var(--gold)}
 .deadline .t{font-size:.8rem;color:var(--gray);line-height:1.35}
@@ -442,7 +450,6 @@ body.no-shop .shop-only{display:none!important}
   .joinbar .jb-t{font-size:.74rem}
   .joinbar .jb-t b{font-size:.92rem;display:block}
 }
-.c-hero .found-note{display:block}
 .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .f-perks{list-style:none;display:grid;gap:10px;margin-top:26px}
 .f-perks li,.dig-list li{display:flex;gap:12px;color:var(--gray);font-size:.95rem;line-height:1.45}
@@ -551,10 +558,10 @@ body.no-shop .shop-only{display:none!important}
         <a href="#join" class="c-btn">Join the Circle <span aria-hidden="true">&rarr;</span></a>
         <a href="/give" class="c-btn ghost">Make a donation</a>
       </div>
-      <p class="found-note"><b>Founding membership is open.</b> Everyone who joins before August 1, 2027 is a Founding Member for life.</p>
+      <div class="found-note"><span class="found-dot" aria-hidden="true"></span><span><b>Founding membership is open.</b> Everyone who joins before August 1, 2027 is a Founding Member for life.</span></div>
     </div>
     <div class="ring-hero" aria-hidden="true">
-      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#0C0B0A" fill-opacity=".72"/><g style="color:#F5C205"><use href="#uc-outer"/></g><g style="color:#EDEAE3"><use href="#uc-core"/></g></svg>
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#0C0B0A" fill-opacity=".72"/><g class="spin" style="color:#F5C205"><use href="#uc-outer"/></g><g style="color:#EDEAE3"><use href="#uc-core"/></g></svg>
     </div>
   </div>
 </section>
@@ -583,7 +590,7 @@ body.no-shop .shop-only{display:none!important}
       <div class="tiers" id="tiers" role="radiogroup" aria-label="Membership level"></div>
       <aside class="sel" aria-live="polite">
         <div>
-          <div class="mcard img-card" id="sel-card" aria-label="Membership card preview"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&amp;width=1000" width="1400" height="883" alt="The Umoja Circle membership card"></div>
+          <div class="mcard img-card" id="sel-card" aria-label="Membership card preview"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&amp;width=1000" width="1400" height="883" alt="The Umoja Circle membership card"><span class="shine" aria-hidden="true"></span></div>
         </div>
         <div>
           <div class="lbl" style="margin-top:22px">Your membership</div>
@@ -622,7 +629,7 @@ body.no-shop .shop-only{display:none!important}
       <p class="f-meta" id="f-goal">The goal is 1,000 Founding Members, and it is a goal, not a limit.</p>
     </div>
     <div class="fe-stage" aria-label="The 2027 Founding Edition: numbered founding card and founding certificate">
-      <div class="mcard img-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&amp;width=1000" width="1400" height="883" loading="lazy" alt="The Umoja Circle Founding Member card with the club crest, member name, level and member number"></div>
+      <div class="mcard img-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&amp;width=1000" width="1400" height="883" loading="lazy" alt="The Umoja Circle Founding Member card with the club crest, member name, level and member number"><span class="shine" aria-hidden="true"></span></div>
       <img class="cert-img" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-founding-certificate.png?v=1795885613&amp;width=1400" width="2000" height="1545" loading="lazy" alt="The Umoja Circle Founding Member certificate">
     </div>
   </div>
@@ -1023,7 +1030,7 @@ window.CIRCLE = window.CIRCLE || {
       var t=tierById(o.tier);
       h+='<span class="c-eyebrow">Welcome to the Circle</span><h3 id="co-h">You are in'+(o.name?", "+esc(o.name.split(" ")[0]):"")+'.</h3>';
       h+='<p style="color:var(--gray);font-size:.92rem">Your digital welcome package is on its way to your inbox.</p>';
-      h+='<div class="welcome-card"><div class="mcard img-card" id="w-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&width=1000" width="1400" height="883" alt="The Umoja Circle membership card"></div></div>';
+      h+='<div class="welcome-card"><div class="mcard img-card" id="w-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&width=1000" width="1400" height="883" alt="The Umoja Circle membership card"><span class="shine" aria-hidden="true"></span></div></div>';
       h+='<div class="wpk"><div>Digital membership card</div><div>Welcome email</div><div>Phone and desktop wallpapers</div><div>'+(isFounding()?"Founding certificate":"Member certificate")+'</div></div>';
       h+='<p class="co-fine" style="margin-top:16px">'+(o.digital?"Digital only, as you asked.":o.mode==="annual"?"Your physical rewards are made to order and usually arrive within 2 to 4 weeks.":"Your physical welcome package ships after your third monthly payment.")+'</p>';
       h+='<button type="button" class="c-btn ghost" id="co-done">Back to the Circle</button>';
