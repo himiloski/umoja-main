@@ -123,3 +123,8 @@
 # Funder page drafted Nov 25, 2026. Hidden until Juliana approves it; delete these two lines to publish.
 /for-funders.html  /  302!
 /for-funders  /  302!
+
+# Perspectives (Dec 1 2026). The article template is a working file, not a page.
+# To publish a piece, copy the folder (see PERSPECTIVES-HOW-TO.txt); never delete these lines.
+/perspectives/_template/*  /perspectives/  302!
+/perspectives/_template  /perspectives/  302!
