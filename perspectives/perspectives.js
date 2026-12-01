@@ -27,6 +27,7 @@ var TRYOUT_WINDOW = "closed";
   var t; window.addEventListener("resize", function(){ clearTimeout(t); t=setTimeout(paint,120); });
 })();
 
+
 /* 2. Perspectives: cards, empty state, reading time, copy link. */
 (function(){
   var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
