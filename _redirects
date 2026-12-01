@@ -4,10 +4,8 @@
 /playmetrics   /playmetrics.html  200
 /PlayMetrics   /playmetrics  301
 
-# The Umoja Circle replaced the Give page (Nov 27 2026). Old giving links still work.
-# Archived copy of the old page: project archive, give.html (live before The Umoja Circle, 2026-11-27).
-/give.html  /circle  301!
-/give  /circle  301!
+# /give is the donation page again (Dec 2026), alongside The Umoja Circle at /circle.
+# The Nov 27 2026 redirect of /give to /circle was removed. Archived copies are in the project archive.
 
 # The Circle Lounge (member area) is designed but not built yet. Hidden until it opens.
 /circle/lounge/*  /circle  302!

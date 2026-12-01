@@ -230,13 +230,12 @@ body{background:var(--terrace)}
 .c-sec + .c-sec{border-top:1px solid var(--line-2)}
 .stripe{height:10px;background:repeating-linear-gradient(90deg,var(--gold) 0 46px,var(--terrace) 46px 54px,var(--bone) 54px 62px,var(--terrace) 62px 70px)}
 .stripe.thin{height:5px}
-.c-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:17px 30px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:var(--ink);cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s;font-family:inherit}
-.c-btn:hover{background:var(--gold-2);border-color:var(--gold-2);transform:translateY(-2px)}
+.c-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:17px 30px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s;font-family:inherit}
+.c-btn:hover{background:var(--gold-2);border-color:var(--gold-2)}
 .c-btn.ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.28)}
 .c-btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .c-btn.ink{background:var(--ink);border-color:var(--ink);color:var(--gold)}
-.c-btn:focus-visible,.tier:focus-visible,.seg button:focus-visible,.chip:focus-visible{outline:3px solid var(--banner);outline-offset:3px}
-
+.c-btn:focus-visible,.tier:focus-visible,.seg button:focus-visible,
 /* preview ribbon */
 .pv-ribbon{background:var(--banner);color:var(--ink);font-size:.74rem;font-weight:700;letter-spacing:.04em;text-align:center;padding:9px 16px}
 .pv-ribbon b{font-weight:800;text-transform:uppercase;letter-spacing:.14em;margin-right:8px}
@@ -245,7 +244,7 @@ body:not(.is-preview) .pv-only{display:none!important}
 [hidden]{display:none!important}
 
 /* ---------- HERO ---------- */
-.c-hero{position:relative;overflow:hidden;min-height:min(92vh,880px);display:flex;align-items:center;padding:110px 0 90px;isolation:isolate}
+.c-hero{position:relative;overflow:hidden;min-height:min(80vh,760px);display:flex;align-items:center;padding:110px 0 90px;isolation:isolate}
 .c-hero-photo{position:absolute;inset:0;z-index:-3;background:url("/huddle.jpg") center 35%/cover no-repeat;filter:grayscale(.35) contrast(1.05)}
 .c-hero-scrim{position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 80% at 78% 40%,rgba(245,194,5,.18),transparent 60%),linear-gradient(90deg,rgba(12,11,10,.97) 0%,rgba(12,11,10,.86) 46%,rgba(12,11,10,.55) 100%),linear-gradient(0deg,var(--terrace) 0%,transparent 35%)}
 .c-hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;width:100%}
@@ -257,25 +256,11 @@ body:not(.is-preview) .pv-only{display:none!important}
 .c-hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .c-hero .found-note{margin-top:30px;display:flex;align-items:center;gap:14px;color:var(--gray);font-size:.9rem}
 .c-hero .found-note b{color:var(--white)}
-.found-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(245,194,5,.6);animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,194,5,.55)}70%{box-shadow:0 0 0 14px rgba(245,194,5,0)}100%{box-shadow:0 0 0 0 rgba(245,194,5,0)}}
-.ring-hero{position:relative;justify-self:center;width:min(440px,100%);aspect-ratio:1}
+.ring-hero{position:relative;justify-self:center;width:min(380px,100%);aspect-ratio:1}
 .ring-hero svg{width:100%;height:100%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
-.ring-hero .spin{animation:spin 60s linear infinite;transform-origin:50% 50%}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* ---------- MANIFESTO ---------- */
-.manifesto{background:var(--terrace)}
-.manifesto .big{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(2rem,4.6vw,3.7rem);line-height:1.02;max-width:20ch}
-.manifesto .big em{font-style:normal;color:var(--gold)}
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
-.pillar{border-top:3px solid var(--gold);padding-top:22px}
-.pillar .n{font-family:"Anton",sans-serif;color:var(--gold);font-size:1rem;letter-spacing:.2em}
-.pillar h3{font-size:1.9rem;margin:8px 0 10px}
-.pillar p{color:var(--gray);font-weight:300;font-size:.98rem}
 
 /* ---------- JOIN / TIERS ---------- */
-.join{background:linear-gradient(180deg,var(--terrace),#141210 40%,var(--terrace))}
+
 .join-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:38px}
 .seg{display:inline-flex;background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:5px;position:relative}
 .seg button{position:relative;z-index:1;background:none;border:0;color:var(--gray);font:inherit;font-weight:800;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;padding:12px 24px;border-radius:999px;cursor:pointer;transition:color .25s}
@@ -284,8 +269,8 @@ body:not(.is-preview) .pv-only{display:none!important}
 .seg-note{font-size:.8rem;color:var(--gray-2);margin-top:10px;text-align:right}
 .join-grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:44px;align-items:start}
 .tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.tier{position:relative;text-align:left;font:inherit;color:inherit;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;cursor:pointer;transition:border-color .2s,transform .25s var(--ease),background .2s;display:flex;flex-direction:column;gap:6px;min-height:150px}
-.tier:hover{border-color:rgba(245,194,5,.55);transform:translateY(-2px)}
+.tier{position:relative;text-align:left;font:inherit;color:inherit;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;cursor:pointer;transition:border-color .2s,background .2s;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.tier:hover{border-color:rgba(245,194,5,.55)}
 .tier[aria-checked="true"]{border-color:var(--gold);background:linear-gradient(160deg,rgba(245,194,5,.13),var(--ink-2) 60%);box-shadow:0 0 0 1px var(--gold) inset}
 .tier .glyph{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:"Anton",sans-serif;font-size:1rem;color:var(--gold);border:1.5px solid rgba(245,194,5,.5)}
 .tier[aria-checked="true"] .glyph{background:var(--gold);color:var(--ink)}
@@ -295,7 +280,6 @@ body:not(.is-preview) .pv-only{display:none!important}
 .tier .t-alt{font-size:.76rem;color:var(--gray-2)}
 .tier .t-hook{padding-right:46px;font-size:.86rem;color:var(--gray);font-weight:300;line-height:1.4}
 .tier.wide{grid-column:1/-1;min-height:0}
-.tier .pop{position:absolute;top:-10px;left:20px;background:var(--gold);color:var(--ink);font-size:.6rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
 /* selection panel */
 .sel{position:sticky;top:120px;background:var(--ink-2);border:1px solid var(--line);border-radius:24px;padding:26px;overflow:hidden}
 .sel .lbl{font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-2)}
@@ -314,8 +298,6 @@ body:not(.is-preview) .pv-only{display:none!important}
 .mcard{--c1:#1D1B1A;--c2:#0E0D0C;--fg:var(--white);--ac:var(--gold);--pat:rgba(245,194,5,.10);position:relative;aspect-ratio:1.586;border-radius:16px;overflow:hidden;color:var(--fg);background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08) inset;padding:6.5% 7%;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;transition:background .4s,color .4s;user-select:none}
 .mcard::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 22px,var(--pat) 22px 24px)}
 .mcard::after{content:"";position:absolute;z-index:-1;right:-18%;bottom:-40%;width:78%;aspect-ratio:1;border-radius:50%;border:clamp(10px,2.6vw,18px) solid var(--pat)}
-.mcard .shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%);transform:translateX(-100%);animation:shine 6s ease-in-out infinite}
-@keyframes shine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .mcard .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .mcard .mk{width:16%;aspect-ratio:1;color:var(--ac)}
 .mcard .mk svg{width:100%;height:100%}
@@ -344,7 +326,6 @@ body:not(.is-preview) .pv-only{display:none!important}
 .compare-wrap summary .pl{font-family:"Anton",sans-serif;font-size:1.3rem;color:var(--gold);transition:transform .3s}
 .compare-wrap[open] summary .pl{transform:rotate(45deg)}
 .cmp-scroll{overflow-x:auto}
-#give-once{scroll-margin-top:120px}
 .cmp-note{margin:0;padding:18px 24px;border-bottom:1px solid var(--line-2);font-size:.86rem;color:var(--gray)}.cmp-note a{color:var(--gold)}
 table.cmp tr.grp td small{display:block;margin-top:4px;font-size:.72rem;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--gray)}
 table.cmp{width:100%;border-collapse:collapse;min-width:880px;font-size:.86rem}
@@ -356,100 +337,11 @@ table.cmp td.y{color:var(--gold);font-weight:800}
 table.cmp td.n{color:#3c3936}
 table.cmp tr.grp td{background:var(--ink-3);font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:left}
 
-/* ---------- COLLECTION ---------- */
-.collection{background:radial-gradient(70% 60% at 50% 0%,rgba(245,194,5,.08),transparent 60%),var(--terrace)}
-.scarf-stage{margin:44px -28px 0;padding:46px 0 30px;overflow:hidden;position:relative}
-.scarf-stage svg{width:min(1180px,128%);margin-left:50%;transform:translateX(-50%) rotate(-3deg);display:block;filter:drop-shadow(0 26px 34px rgba(0,0,0,.6))}
-.scarf-cap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:26px;align-items:flex-end}
-.scarf-cap h3{font-size:2rem}
-.scarf-cap p{color:var(--gray);max-width:58ch;font-weight:300}
-.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
-.coll{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
-.coll .art{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(80% 80% at 50% 30%,#2a2724,#141311);position:relative}
-.coll .art svg{width:70%;height:78%}
-.coll .meta{padding:18px 20px 22px}
-.coll .meta .k{font-size:.64rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.coll .meta h4{font-size:1.35rem;margin:6px 0 6px}
-.coll .meta p{color:var(--gray);font-size:.88rem;font-weight:300;line-height:1.45}
-.digital{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:90px;align-items:center}
-.dig-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.dig{display:flex;gap:12px;align-items:flex-start;padding:14px 14px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:12px;font-size:.88rem;color:var(--gray);line-height:1.35}
-.dig svg{flex:0 0 22px;color:var(--gold)}
-.dig b{display:block;color:var(--white);font-weight:700;font-size:.9rem}
-.devices{position:relative;height:440px}
-.phone{position:absolute;left:4%;top:0;width:200px;height:420px;border-radius:34px;background:#000;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.6);transform:rotate(-6deg);z-index:2}
-.phone .scr{width:100%;height:100%;border-radius:26px;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,rgba(245,194,5,.22),transparent 70%),linear-gradient(180deg,#191715,#0b0a09);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:44px 14px 26px;text-align:center}
-.phone .tm{font-family:"Anton",sans-serif;font-size:2.6rem;line-height:1;color:var(--bone)}
-.phone .scr svg{width:120px;color:var(--gold)}
-.phone .ln{font-family:"Anton",sans-serif;font-size:.8rem;letter-spacing:.14em;color:var(--gold)}
-.laptop{position:absolute;right:0;top:40px;width:78%;aspect-ratio:16/10;border-radius:14px;background:#000;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
-.laptop .scr{width:100%;height:100%;border-radius:6px;overflow:hidden;position:relative;background:linear-gradient(120deg,#0c0b0a 30%,#1e1a12);display:flex;align-items:center;justify-content:flex-end;padding:0 8% 0 34%;text-align:right}
-.laptop .scr .stripe{position:absolute;left:0;right:0;bottom:16%;height:12%;opacity:.9}
-.laptop .scr h5{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(1.2rem,2.6vw,2.1rem);line-height:.95;text-transform:uppercase;color:var(--bone);position:relative}
-.laptop .scr h5 em{font-style:normal;color:var(--gold)}
-
-/* ---------- FOUNDING ---------- */
-.founding{background:linear-gradient(180deg,#14110a,var(--terrace));overflow:hidden}
-.founding::before{content:"";position:absolute;right:-12%;top:-20%;width:62vw;max-width:820px;aspect-ratio:1;border-radius:50%;border:2px solid rgba(245,194,5,.12);box-shadow:0 0 0 60px rgba(245,194,5,.03),0 0 0 140px rgba(245,194,5,.02)}
-.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative}
-.counter{display:flex;gap:6px;margin:26px 0 8px}
-.counter span{font-family:"Anton",sans-serif;font-size:clamp(3.2rem,8vw,5.6rem);line-height:1;width:1.05em;text-align:center;background:linear-gradient(180deg,#24211d,#161412);border:1px solid var(--line);border-radius:10px;padding:10px 0;color:var(--gold);position:relative}
-.counter span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
-.counter-cap{color:var(--gray);font-size:.95rem}
-.counter-cap b{color:var(--white)}
-.f-perks{list-style:none;display:grid;gap:12px;margin-top:30px}
-.f-perks li{display:flex;gap:14px;align-items:flex-start;color:var(--gray);font-size:.95rem;line-height:1.45}
-.f-perks li .ic{flex:0 0 30px;height:30px;border-radius:50%;background:rgba(245,194,5,.12);color:var(--gold);display:grid;place-items:center;font-family:"Anton",sans-serif;font-size:.8rem}
-.f-perks li b{color:var(--white)}
-.deadline{display:inline-flex;gap:18px;align-items:center;margin-top:30px;padding:14px 20px;border:1px solid rgba(245,194,5,.4);border-radius:14px;background:rgba(245,194,5,.05)}
-.deadline .d{font-family:"Anton",sans-serif;font-size:2rem;line-height:1;color:var(--gold)}
-.deadline .t{font-size:.8rem;color:var(--gray);line-height:1.35}
-.deadline .t b{color:var(--white);display:block;font-size:.88rem}
-.milestones{margin-top:80px;position:relative}
-.ms-track{position:relative;height:6px;background:var(--ink-3);border-radius:99px;margin:0 3% 0}
-.ms-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:99px;width:0}
-.ms-row{display:grid;grid-template-columns:repeat(6,1fr);margin-top:-21px;position:relative}
-.ms{text-align:center;padding:0 6px}
-.ms .pt{width:36px;height:36px;margin:0 auto 14px;border-radius:50%;background:var(--terrace);border:2px solid var(--ink-3);display:grid;place-items:center;font-family:"Anton",sans-serif;font-size:.72rem;color:var(--gray-2)}
-.ms.next .pt{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 6px rgba(245,194,5,.12)}
-.ms.done .pt{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.ms .num{font-family:"Anton",sans-serif;font-size:1.5rem;line-height:1}
-.ms .nm{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-2);margin-top:4px}
-.ms.next .nm{color:var(--gold)}
-
 /* ---------- WALL ---------- */
 .wall-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:40px}
 .plate{aspect-ratio:1.5;border-radius:10px;border:1px solid var(--line);background:linear-gradient(160deg,#1c1a18,#121110);display:flex;flex-direction:column;justify-content:space-between;padding:12px 13px;position:relative;overflow:hidden}
 .plate .pn{font-family:"Anton",sans-serif;color:var(--gold);font-size:1.05rem;letter-spacing:.08em}
 .plate .pname{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-2)}
-.plate.open{border-style:dashed;border-color:rgba(245,194,5,.35);background:transparent}
-.plate.open .pname{color:rgba(245,194,5,.7)}
-.plate.first{border:1.5px solid var(--gold);background:linear-gradient(160deg,rgba(245,194,5,.16),#121110)}
-.plate.first .pname{color:var(--white)}
-.wall-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px;color:var(--gray-2);font-size:.86rem}
-.wall-foot .lock{display:inline-flex;gap:10px;align-items:center}
-
-/* ---------- IMPACT ---------- */
-.impact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.impact-photo{aspect-ratio:4/5;border-radius:24px;background:url("/hp-273.jpg") center 30%/cover;position:relative;overflow:hidden}
-.impact-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,10,.7),transparent 50%)}
-.impact-photo .cap{position:absolute;left:22px;bottom:20px;z-index:1;font-family:"Anton",sans-serif;font-size:1.4rem;text-transform:uppercase;line-height:1}
-.impact-photo .cap span{color:var(--gold)}
-.uses{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-.use{padding:20px;border-radius:14px;background:var(--ink-2);border:1px solid var(--line-2)}
-.use .n{font-family:"Anton",sans-serif;color:var(--gold);font-size:.85rem;letter-spacing:.18em}
-.use h4{font-size:1.25rem;margin:6px 0 4px}
-.use p{font-size:.86rem;color:var(--gray);font-weight:300;line-height:1.45}
-
-/* ---------- REWARDS TIMELINE ---------- */
-.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:46px;position:relative}
-.tl::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--gold),rgba(245,194,5,.15))}
-.tl-step{padding-right:18px;position:relative}
-.tl-step .dot{width:56px;height:56px;border-radius:50%;background:var(--terrace);border:2px solid var(--gold);display:grid;place-items:center;font-family:"Anton",sans-serif;color:var(--gold);font-size:.95rem;position:relative;z-index:1}
-.tl-step h4{font-size:1.15rem;margin:18px 0 6px}
-.tl-step p{font-size:.84rem;color:var(--gray);font-weight:300;line-height:1.45}
-.tl-note{margin-top:34px;padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:var(--ink-2);font-size:.9rem;color:var(--gray);display:flex;gap:16px;align-items:flex-start}
-.tl-note b{color:var(--white)}
 
 /* ---------- GIFT + ONE-TIME ---------- */
 .gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -461,24 +353,6 @@ table.cmp tr.grp td{background:var(--ink-3);font-size:.66rem;font-weight:800;let
 .field input,.field select,.field textarea{font:inherit;font-size:.95rem;color:var(--white);background:var(--terrace);border:1px solid var(--line);border-radius:10px;padding:13px 14px;width:100%}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,194,5,.18)}
 .field .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cert{margin:6px 0 20px;aspect-ratio:1.414;border-radius:6px;background:var(--bone);color:var(--ink);position:relative;padding:7% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.5)}
-.cert::before{content:"";position:absolute;inset:10px;border:1.5px solid #b8962a;border-radius:3px}
-.cert::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--gold) 0 40px,var(--ink) 40px 46px,var(--bone) 46px 52px,var(--ink) 52px 58px)}
-.cert .ck{font-size:clamp(.5rem,1.2vw,.64rem);font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#8a6d00}
-.cert .ct{font-family:"Anton",sans-serif;font-size:clamp(1.2rem,3vw,2rem);text-transform:uppercase;line-height:1;margin:6px 0}
-.cert .cto{font-size:clamp(.6rem,1.4vw,.8rem);color:#4b4740}
-.cert .cname{font-family:"Anton",sans-serif;font-size:clamp(1.1rem,2.8vw,1.8rem);text-transform:uppercase;margin:4px 0;letter-spacing:.02em;border-bottom:1px solid #b8962a;padding:0 16px 4px}
-.cert .cmsg{font-size:clamp(.56rem,1.3vw,.78rem);font-style:italic;color:#4b4740;max-width:40ch;margin-top:6px;min-height:1.2em}
-.cert .cfrom{font-size:clamp(.5rem,1.2vw,.68rem);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;color:#8a6d00}
-.cert .seal{position:absolute;right:7%;bottom:9%;width:15%;color:#9a7a00}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.chip{font:inherit;font-weight:800;font-size:.95rem;padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--white);cursor:pointer;transition:.2s}
-.chip:hover{border-color:var(--gold)}
-.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.amt{display:flex;align-items:center;background:var(--terrace);border:1px solid var(--line);border-radius:10px;padding:0 14px}
-.amt span{font-family:"Anton",sans-serif;color:var(--gold);font-size:1.3rem}
-.amt input{border:0!important;background:transparent!important;box-shadow:none!important;font-family:"Anton",sans-serif!important;font-size:1.3rem!important;padding:12px 8px!important}
-.onetime{background:linear-gradient(160deg,#1d1b19,#141210)}
 
 /* ---------- FAQ ---------- */
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
@@ -489,19 +363,6 @@ table.cmp tr.grp td{background:var(--ink-3);font-size:.66rem;font-weight:800;let
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--gray);font-weight:300;font-size:.95rem;padding:0 30px 22px 0;line-height:1.6}
 .faq details p + p{margin-top:-10px}
-
-/* ---------- CLOSER ---------- */
-.closer{text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(245,194,5,.16),transparent 70%),var(--terrace)}
-.closer .ring-sm{width:150px;margin:0 auto 26px;color:var(--gold)}
-.closer h2{font-size:clamp(2.6rem,7vw,5.6rem);line-height:.9}
-.closer p{color:var(--gray);max-width:52ch;margin:18px auto 34px;font-weight:300}
-
-/* ---------- STICKY BAR ---------- */
-.joinbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:80;background:rgba(20,18,16,.94);backdrop-filter:blur(14px);border:1px solid rgba(245,194,5,.4);border-radius:999px;padding:8px 8px 8px 24px;display:flex;align-items:center;gap:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);transition:transform .45s var(--ease);max-width:calc(100% - 24px)}
-.joinbar.show{transform:translate(-50%,0)}
-.joinbar .jb-t{font-size:.84rem;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.joinbar .jb-t b{color:var(--white);font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:1.05rem;letter-spacing:.02em;margin-right:6px}
-.joinbar .c-btn{padding:13px 22px;white-space:nowrap}
 
 /* ---------- CHECKOUT DIALOG ---------- */
 dialog.co{margin:auto;border:0;padding:0;background:transparent;color:var(--white);max-width:min(560px,calc(100% - 24px));width:100%;max-height:calc(100dvh - 24px)}
@@ -529,83 +390,31 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
 .gb-stage dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:12px;font-size:.86rem}
 .gb-stage dt{color:var(--gray-2)}
 .gb-stage dd{color:var(--white);font-weight:600}
-.welcome-card{margin:18px 0 8px;transform:rotate(-2deg)}
 .wpk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .wpk div{font-size:.8rem;color:var(--gray);padding:10px 12px;border-radius:10px;background:var(--terrace);border:1px solid var(--line-2)}
 .wpk div::before{content:"\2713  ";color:var(--gold);font-weight:800}
-
-/* ---------- REVEAL ---------- */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rv.in{opacity:1;transform:none}
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:1080px){
   .join-grid{grid-template-columns:1fr}
   .sel{position:relative;top:0;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-  .coll-grid{grid-template-columns:1fr 1fr}
   .wall-grid{grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:900px){
-  .c-hero .wrap,.f-grid,.digital,.impact,.faq-grid,.gift-grid{grid-template-columns:1fr}
-  .ring-hero{width:min(300px,80%);order:-1}
+  .c-hero .wrap,.f-grid,.faq-grid,.gift-grid{grid-template-columns:1fr}
+  .ring-hero{display:none}
   .c-hero{min-height:0;padding:60px 0 70px}
-  .pillars{grid-template-columns:1fr}
-  .tl{grid-template-columns:1fr;gap:26px}
-  .tl::before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(245,194,5,.15))}
-  .tl-step{display:grid;grid-template-columns:56px 1fr;gap:0 18px}
-  .tl-step h4{margin:4px 0 4px}
-  .tl-step .dot{grid-row:span 2}
-  .devices{height:380px}
-  .impact-photo{aspect-ratio:16/10}
 }
 @media(max-width:640px){
   .tiers{grid-template-columns:1fr}
   .sel{grid-template-columns:1fr}
-  .coll-grid{grid-template-columns:1fr}
   .dig-list{grid-template-columns:1fr}
   .wall-grid{grid-template-columns:repeat(2,1fr)}
-  .uses{grid-template-columns:1fr}
-  .ms-row{grid-template-columns:repeat(3,1fr);row-gap:26px;margin-top:20px}
-  .ms-track{display:none}
   .seg button{padding:11px 18px}
   .join-head .seg-wrap{width:100%}
   .seg-note{text-align:left}
-  .phone{width:160px;height:336px}
-  .devices{height:330px}
-  .joinbar{padding-left:18px;gap:10px;bottom:12px}
-  .joinbar .jb-t{font-size:.74rem}
-  .joinbar .jb-t b{font-size:.92rem;display:block}
   .field .row2{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){.ring-hero .spin,.mcard .shine,.found-dot{animation:none}.rv{opacity:1;transform:none}}
-
-/* placeholder labels + heritage (public shop) */
-.ph-note{margin-top:46px;padding:14px 18px;border:1px dashed rgba(248,218,96,.55);border-radius:12px;background:rgba(248,218,96,.05);color:var(--gray);font-size:.9rem}
-.ph-note b{color:var(--banner)}
-.coll-grid{margin-top:22px}
-.ph-badge{position:absolute;top:12px;left:12px;font-size:.58rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--banner);border:1px dashed var(--banner);border-radius:99px;padding:3px 9px;background:rgba(12,11,10,.7)}
-.heritage{background:var(--terrace)}
-.her-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.her-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
-.her{display:block;border-radius:var(--r);overflow:hidden;background:var(--ink-2);border:1px solid var(--line);transition:transform .25s var(--ease),border-color .2s}
-.her:hover{transform:translateY(-3px);border-color:rgba(245,194,5,.5)}
-.her-img{aspect-ratio:1;background:#EDEAE3;display:grid;place-items:center}
-.her-img img{width:100%;height:100%;object-fit:contain}
-.her b{display:block;padding:16px 18px;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:1.2rem;letter-spacing:.02em}
-@media(max-width:640px){.her-grid{grid-template-columns:1fr 1fr}.her-grid .her:last-child{grid-column:1/-1}}
-
-/* founding edition stage (replaces scarf, Nov 28 2026) */
-.fe-stage{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:46px}
-.fe-card{transform:rotate(-3deg)}
-.fe-cert{transform:rotate(2deg)}
-.fe-cert .cert-img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 24px 50px -18px rgba(0,0,0,.55)}
-.fe-card .mcard .tname{font-size:clamp(1.4rem,3.4vw,2.6rem)}
-.coll-grid{grid-template-columns:repeat(3,1fr)}
-@media(max-width:900px){.coll-grid{grid-template-columns:1fr}}
-@media(max-width:760px){.fe-stage{grid-template-columns:1fr;gap:28px}}
-@media(max-width:640px){.coll-grid{grid-template-columns:1fr}}
-
-/* real product photo card (Founding Member Tee) */
 .coll .art.photo{background:#EDEAE3;overflow:hidden}
 .coll .art.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s var(--ease)}
 .coll .art.photo .bk{opacity:0}
@@ -613,10 +422,55 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
 .coll-photo:hover .art.photo .f{opacity:0}
 
 .coll .art.cover{padding:16px}
-.coll .art.cover img{height:100%;width:auto;max-width:100%;object-fit:contain;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);transform:rotate(-2deg)}
+.coll .art.cover img{height:100%;width:auto;max-width:100%;object-fit:contain;box-shadow:0 14px 30px -12px rgba(0,0,0,.7)}
 .mcard.img-card{background:#0E0D0C}
 .mcard.img-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 body.no-shop .shop-only{display:none!important}
+
+/* ---------- SIMPLIFIED LAYOUT (Dec 2026) ---------- */
+.deadline{display:inline-flex;gap:18px;align-items:center;margin-top:30px;padding:14px 20px;border:1px solid rgba(245,194,5,.4);border-radius:14px;background:rgba(245,194,5,.05)}
+.deadline .d{font-family:"Anton",sans-serif;font-size:2rem;line-height:1;color:var(--gold)}
+.deadline .t{font-size:.8rem;color:var(--gray);line-height:1.35}
+.deadline .t b{color:var(--white);display:block;font-size:.88rem}
+.joinbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:80;background:rgba(20,18,16,.94);backdrop-filter:blur(14px);border:1px solid rgba(245,194,5,.4);border-radius:999px;padding:8px 8px 8px 24px;display:flex;align-items:center;gap:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);transition:transform .45s var(--ease);max-width:calc(100% - 24px)}
+.joinbar.show{transform:translate(-50%,0)}
+.joinbar .jb-t{font-size:.84rem;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.joinbar .jb-t b{color:var(--white);font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:1.05rem;letter-spacing:.02em;margin-right:6px}
+.joinbar .c-btn{padding:13px 22px;white-space:nowrap}
+@media(max-width:640px){
+  .joinbar{padding-left:18px;gap:10px;bottom:12px}
+  .joinbar .jb-t{font-size:.74rem}
+  .joinbar .jb-t b{font-size:.92rem;display:block}
+}
+.c-hero .found-note{display:block}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.f-perks{list-style:none;display:grid;gap:10px;margin-top:26px}
+.f-perks li,.dig-list li{display:flex;gap:12px;color:var(--gray);font-size:.95rem;line-height:1.45}
+.f-perks li::before,.dig-list li::before{content:"";flex:0 0 7px;height:7px;margin-top:8px;border-radius:50%;background:var(--gold)}
+.f-meta{margin-top:26px;color:var(--gray-2);font-size:.9rem}
+.f-meta b{color:var(--gold);font-weight:800}
+.fe-stage{display:grid;gap:18px}
+.fe-stage .mcard{width:76%}
+.fe-stage .cert-img{display:block;width:76%;height:auto;margin-left:auto;border-radius:4px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6)}
+.wall-h{font-size:1.5rem;margin:64px 0 0}
+.wall-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:20px}
+.plate{border-radius:10px;border:1px solid var(--line);background:var(--ink-2);display:flex;flex-direction:column;gap:6px;padding:12px 13px}
+.plate .pn{font-family:"Anton",sans-serif;color:var(--gold);font-size:1rem;letter-spacing:.08em}
+.plate .pname{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
+.dig-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 28px;margin-top:30px}
+.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.coll{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.coll .art{aspect-ratio:4/3;display:grid;place-items:center;background:#161513;position:relative}
+.coll .meta{padding:18px 20px 22px}
+.coll .meta .k{font-size:.64rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.coll .meta h4{font-size:1.35rem;margin:6px 0}
+.coll .meta p{color:var(--gray);font-size:.88rem;font-weight:300;line-height:1.45}
+.gift-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.gift-grid .c-h2{margin-top:16px}
+.more-ways{margin-top:22px;color:var(--gray-2);font-size:.9rem}
+.more-ways a{color:var(--gold)}
+@media(max-width:900px){.f-grid,.gift-grid{grid-template-columns:1fr}.dig-list{grid-template-columns:1fr 1fr}.coll-grid{grid-template-columns:1fr 1fr}.wall-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.dig-list,.coll-grid{grid-template-columns:1fr}.wall-grid{grid-template-columns:repeat(2,1fr)}}
 
 
 </style>
@@ -625,8 +479,6 @@ body.no-shop .shop-only{display:none!important}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <path id="uc-rp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/>
-    <pattern id="knit" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2 L4 6 L8 2" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.2"/></pattern>
-    <linearGradient id="goldfoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".5" stop-color="#F5C205"/><stop offset="1" stop-color="#B98C00"/></linearGradient>
   </defs>
   <symbol id="uc-outer" viewBox="0 0 200 200">
     <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-width="3"/>
@@ -660,15 +512,16 @@ body.no-shop .shop-only{display:none!important}
           </ul></li>
         <li class="has-sub"><a href="/programs.html">Play<span class="caret">&#9660;</span></a>
           <ul class="submenu">
-          <li><a href="/programs.html">Programs</a></li>
+          <li><a href="/programs.html">The Academy</a></li>
           <li><a href="/access.html">Free to Play</a></li>
           <li><a href="/tryouts.html">Tryouts</a></li>
           </ul></li>
-        <li class="has-sub"><a href="/circle" class="active">Give<span class="caret">&#9660;</span></a>
+        <li class="has-sub"><a href="/give" class="active">Give<span class="caret">&#9660;</span></a>
           <ul class="submenu">
+          <li><a href="/give">Make a Donation</a></li>
           <li><a href="/circle" class="active">The Umoja Circle</a></li>
-          <li class="shop-only"><a href="/shop/">Club Shop</a></li>
           <li><a href="/sponsors.html">Community Partners</a></li>
+          <li class="shop-only"><a href="/shop/">Club Shop</a></li>
           </ul></li>
         <li class="m-only"><a href="/tryouts.html" id="nav-cta-m"></a></li>
         <li class="m-only"><a href="https://app.playmetrics.com/login">Login &middot; PlayMetrics</a></li>
@@ -693,33 +546,19 @@ body.no-shop .shop-only{display:none!important}
       <span class="c-eyebrow">Umoja Soccer Club Supporters</span>
       <h1 id="hero-h"><span class="the">The Umoja</span>Circle</h1>
       <div class="tag">One club. <span>One community.</span> A shared future.</div>
-      <p class="lede">Umoja is a free-to-play football academy in Clarkston, Georgia, opening its doors in Spring 2027 and opening to all age groups in August 2027. The Circle is its supporter community: people everywhere who love the game and want to see what it can become. Join, take your number, and help build the club from day one.</p>
+      <p class="lede">Umoja is a free-to-play football academy in Clarkston, Georgia, opening its doors in Spring 2027 and opening to all age groups in August 2027. The Circle is its supporter community. Join, take your number, and help build the club from day one.</p>
       <div class="ctas">
         <a href="#join" class="c-btn">Join the Circle <span aria-hidden="true">&rarr;</span></a>
-        <a href="#founding" class="c-btn ghost">Become a Founding Member</a>
-        <a href="#give-once" class="c-btn ghost">Make a one-time gift</a>
+        <a href="/give" class="c-btn ghost">Make a donation</a>
       </div>
-      <div class="found-note"><span class="found-dot" aria-hidden="true"></span><span><b>Founding membership is open.</b> Everyone who joins before August 1, 2027 is a Founding Member for life.</span></div>
+      <p class="found-note"><b>Founding membership is open.</b> Everyone who joins before August 1, 2027 is a Founding Member for life.</p>
     </div>
     <div class="ring-hero" aria-hidden="true">
-      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#0C0B0A" fill-opacity=".72"/><g class="spin" style="color:#F5C205"><use href="#uc-outer"/></g><g style="color:#EDEAE3"><use href="#uc-core"/></g></svg>
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#0C0B0A" fill-opacity=".72"/><g style="color:#F5C205"><use href="#uc-outer"/></g><g style="color:#EDEAE3"><use href="#uc-core"/></g></svg>
     </div>
   </div>
 </section>
 <div class="stripe" aria-hidden="true"></div>
-
-<!-- ============ MANIFESTO ============ -->
-<section class="c-sec manifesto" aria-labelledby="man-h">
-  <div class="wrap">
-    <span class="c-eyebrow">What the Circle is</span>
-    <h2 id="man-h" class="big rv">Every great club starts with the people in the stands. <em>This is ours.</em></h2>
-    <div class="pillars">
-      <div class="pillar rv"><div class="n">01</div><h3>Belong</h3><p>A membership card with your number on it, the Circle Insider every month, and a club that keeps you close to everything it is building.</p></div>
-      <div class="pillar rv"><div class="n">02</div><h3>Collect</h3><p>A numbered membership card, founding-edition pieces, certificates and digital collectibles that build into a collection over the years.</p></div>
-      <div class="pillar rv"><div class="n">03</div><h3>Build</h3><p>Your membership is unrestricted support for a free academy. Coaching, fields, kits, food and rides for players who take part at no cost.</p></div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ JOIN ============ -->
 <section class="c-sec join" id="join" aria-labelledby="join-h">
@@ -728,7 +567,7 @@ body.no-shop .shop-only{display:none!important}
       <div>
         <span class="c-eyebrow">Memberships</span>
         <h2 id="join-h" class="c-h2">Pick your <em>place</em> in the Circle</h2>
-        <p class="c-lede">Seven ways to belong. Every level includes everything before it. Pay monthly, or prepay the year.</p>
+        <p class="c-lede">Seven levels, and each one includes everything before it. Every membership is unrestricted support for a free academy and will fund coaching, fields, kits, meals and rides for its players.</p>
       </div>
       <div class="seg-wrap">
         <div class="seg" role="group" aria-label="Billing">
@@ -744,7 +583,7 @@ body.no-shop .shop-only{display:none!important}
       <div class="tiers" id="tiers" role="radiogroup" aria-label="Membership level"></div>
       <aside class="sel" aria-live="polite">
         <div>
-          <div class="mcard img-card" id="sel-card" aria-label="Membership card preview"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&amp;width=1000" width="1400" height="883" alt="The Umoja Circle membership card"><span class="shine" aria-hidden="true"></span></div>
+          <div class="mcard img-card" id="sel-card" aria-label="Membership card preview"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&amp;width=1000" width="1400" height="883" alt="The Umoja Circle membership card"></div>
         </div>
         <div>
           <div class="lbl" style="margin-top:22px">Your membership</div>
@@ -757,206 +596,81 @@ body.no-shop .shop-only{display:none!important}
       </aside>
     </div>
 
-    <details class="compare-wrap rv">
+    <details class="compare-wrap">
       <summary>Compare every membership <span class="pl" aria-hidden="true">+</span></summary>
-      <p class="cmp-note">Digital benefits arrive the day you join. Physical rewards are earned over time: monthly members receive the welcome package after three payments and the annual package after six, and annual members qualify right away. Events follow the club calendar. <a href="#rewards">How rewards work</a></p>
+      <p class="cmp-note">Digital benefits arrive the day you join, and physical rewards are earned over time. <a href="#rewards">How rewards work</a></p>
       <div class="cmp-scroll"><table class="cmp" id="cmp"></table></div>
     </details>
   </div>
 </section>
 
-<!-- ============ COLLECTION ============ -->
-<section class="c-sec collection" aria-labelledby="col-h">
-  <div class="wrap">
-    <span class="c-eyebrow">The collection</span>
-    <h2 id="col-h" class="c-h2">Wear it. <em>Keep it.</em> Collect the seasons.</h2>
-    <p class="c-lede">Members-only pieces you will not find in a shop. Every season has its own edition, and the founding season's is made once and never again.</p>
-
-    <div class="fe-stage" aria-label="The 2027 Founding Edition: numbered founding card and founding certificate">
-      <div class="fe-card"><div class="mcard img-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&amp;width=1000" width="1400" height="883" loading="lazy" alt="The Umoja Circle Founding Member card with the club crest, member name, level and member number"><span class="shine" aria-hidden="true"></span></div></div>
-      <div class="fe-cert"><img class="cert-img" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-founding-certificate.png?v=1795885613&amp;width=1400" width="2000" height="1545" loading="lazy" alt="The Umoja Circle Founding Member certificate"></div>
-    </div>
-    <div class="scarf-cap">
-      <div><h3>The 2027 Founding Edition</h3><p>Every Founding Member gets a numbered founding card and certificate in a design used only this season. Eligible levels add founding-edition pieces like the Circle T-shirt and personalized jersey.</p></div>
-    </div>
-
-    <p class="ph-note"><b>More members-only pieces are on the way.</b> The personalized jersey and future collection items will appear here as they are ready.</p>
-    <div class="coll-grid">
-      <article class="coll rv coll-photo"><div class="art photo"><img loading="lazy" class="f" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/69f4fd86e3f644968f944e7f90ba394f.png?v=1795884708&amp;width=800" alt="The Umoja Circle Founding Member Tee, front: club crest on the chest"><img loading="lazy" class="bk" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/0f23dd65b50e43c6858693fd9d068df6.png?v=1795884708&amp;width=800" alt="The Umoja Circle Founding Member Tee, back: founding-season graphic"></div>
-        <div class="meta"><div class="k">Starting XI and up</div><h4>Founding Member Tee</h4><p>Club crest on the chest, Circle sleeve lettering and a founding-season graphic on the back. Heavyweight snow-washed black cotton, oversized fit. Members only.</p></div></article>
-      <article class="coll rv"><div class="art cover"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-matchday-programme.png?v=1795889318&amp;width=700" width="1200" height="1553" alt="The Umoja Circle matchday programme cover"></div>
-        <div class="meta"><div class="k">Every member, digital</div><h4>Matchday programs</h4><p>Members-only digital programs with lineups, stories and club notes.</p></div></article>
-      <article class="coll rv"><div class="art cover"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-season-yearbook.png?v=1795889318&amp;width=700" width="1200" height="1553" alt="The Umoja Circle season yearbook cover"></div>
-        <div class="meta"><div class="k">Every member, digital</div><h4>Season yearbook</h4><p>The whole season in one download, at the end of every year.</p></div></article>
-    </div>
-
-    <div class="digital">
-      <div class="devices" aria-hidden="true">
-        <div class="laptop"><div class="scr"><h5>One club.<br><em>One community.</em><br>A shared future.</h5><div class="stripe"></div></div></div>
-        <div class="phone"><div class="scr"><div class="tm">7:30</div><svg viewBox="0 0 200 200"><use href="#uc-mark"/></svg><div class="ln">THE SQUAD &#183; NO. 0001</div></div></div>
-      </div>
-      <div>
-        <span class="c-eyebrow">Your digital membership</span>
-        <h2 class="c-h2" style="font-size:clamp(2rem,4.4vw,3.4rem)">In your pocket <em>the moment you join</em></h2>
-        <p class="c-lede">The digital side of the Circle is a big part of the experience, and every member gets it.</p>
-        <div class="dig-list">
-          <div class="dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span><b>Membership card</b>Personalized, with your number</span></div>
-          <div class="dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>The Circle Insider</b>Members-only monthly newsletter</span></div>
-          <div class="dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>Wallpapers</b>Phone and desktop, every season</span></div>
-          <div class="dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 3 14 9-14 9V3z"/></svg><span><b>Behind the scenes</b>Videos from inside the club</span></div>
-          <div class="dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8v18L3 13z"/><path d="M7 13v6"/></svg><span><b>First to know</b>Early access to club announcements</span></div>
-          <div class="dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m8 12 3 3 5-6"/></svg><span><b>Design votes</b>Help choose future merch designs</span></div>
-          <div class="dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h12l4 4v14H4z"/><path d="M8 11h8M8 15h8"/></svg><span><b>Matchday programs</b>Digital editions for members</span></div>
-          <div class="dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/></svg><span><b>Founding certificate</b>For every Founding Member</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HERITAGE (public shop) ============ -->
-<section class="c-sec heritage shop-only" id="shop" aria-labelledby="h-h">
-  <div class="wrap">
-    <div class="her-head">
-      <div>
-        <span class="c-eyebrow">Club Shop &middot; Open to everyone</span>
-        <h2 id="h-h" class="c-h2">The Heritage <em>Collection</em></h2>
-        <p class="c-lede">Club wear for everyone, available in the Umoja Club Shop. This is separate from membership rewards, which are made only for Circle members and never sold.</p>
-      </div>
-      <a href="/shop/" class="c-btn ghost">Shop the collection <span aria-hidden="true">&rarr;</span></a>
-    </div>
-    <div class="her-grid">
-      <a class="her" href="/shop/" data-handle="two-tone-fleeced-varsity-jacket"><div class="her-img"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/ea8871d608c8490ab688a6343e69e5b0.png?v=1795835452&amp;width=800" alt="Umoja Heritage Collection jacket"></div><b>Jacket</b></a>
-      <a class="her" href="/shop/" data-handle="essential-oversized-boxy-fit-fleece-hoodie"><div class="her-img"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/dcdd4072340a41a28356ae5eef035e12.png?v=1795976185&amp;width=800" alt="Umoja Heritage Collection hoodie"></div><b>Hoodie</b></a>
-      <a class="her" href="/shop/" data-handle="unisex-striped-boxy-soccer-jersey"><div class="her-img"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/6061a739145f4bbe89c549f3f0469a54.png?v=1795835505&amp;width=800" alt="Umoja Heritage Collection jersey"></div><b>Jersey</b></a>
-    </div>
-  </div>
-</section>
-
 <!-- ============ FOUNDING ============ -->
 <section class="c-sec founding" id="founding" aria-labelledby="f-h">
-  <div class="wrap">
-    <div class="f-grid">
-      <div>
-        <span class="c-eyebrow">Founding Members</span>
-        <h2 id="f-h" class="c-h2">Be there <em>from the first whistle</em></h2>
-        <p class="c-lede">Join at any level before August 1, 2027 and you become a Founding Member of The Umoja Circle. Permanently. Your number is assigned in the order you join and it is yours forever.</p>
-        <div class="deadline"><div class="d" id="days">--</div><div class="t"><b>days of founding membership left</b>Closes July 31, 2027, as the academy opens.</div></div>
-      </div>
-      <div>
-        <div class="lbl" style="font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-2)">Next founding number</div>
-        <div class="counter" id="counter" aria-live="polite"></div>
-        <div class="counter-cap" id="counter-cap"></div>
-        <ul class="f-perks">
-          <li><span class="ic">#</span><span><b>A founding number</b>, assigned in the order members join.</span></li>
-          <li><span class="ic">&#8734;</span><span><b>Founding Member for life</b>, a permanent part of club history.</span></li>
-          <li><span class="ic">&#9635;</span><span><b>Founding digital card</b> and certificate, in a design used only this season.</span></li>
-          <li><span class="ic">&#9733;</span><span><b>Your name on the Founding Members Wall</b>, if you would like it there.</span></li>
-          <li><span class="ic">&#10022;</span><span><b>Founding edition merchandise</b> for eligible levels, never reproduced.</span></li>
-          <li><span class="ic">&#9873;</span><span><b>An invitation to the inaugural academy celebration.</b></span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="milestones rv" aria-label="Founding campaign milestones">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px">
-        <h3 style="font-size:1.9rem">The road to One Thousand Strong</h3>
-        <p style="color:var(--gray-2);font-size:.88rem;max-width:46ch">A goal of 1,000 Founding Members, celebrated together at every milestone. It is a goal, not a limit.</p>
-      </div>
-      <div class="ms-track"><div class="ms-fill" id="ms-fill"></div></div>
-      <div class="ms-row" id="ms-row"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WALL ============ -->
-<section class="c-sec" id="wall" aria-labelledby="w-h">
-  <div class="wrap">
-    <span class="c-eyebrow">Founding Members Wall</span>
-    <h2 id="w-h" class="c-h2">A wall that starts <em>with you</em></h2>
-    <p class="c-lede">Founding Members who opt in get a permanent place here, in the order they joined. Your name, your number. Nothing appears without your say-so.</p>
-    <div class="wall-grid" id="wall-grid"></div>
-    <div class="wall-foot">
-      <span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Names appear only with permission, once payment is confirmed.</span>
-      <a class="link-gold" href="#join">Claim your number <span class="a">&rarr;</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ IMPACT ============ -->
-<section class="c-sec" aria-labelledby="i-h">
-  <div class="wrap impact">
-    <div class="impact-photo rv" role="img" aria-label="Two Umoja players looking up the field"><div class="cap">Free to play.<br><span>Built by its supporters.</span></div></div>
+  <div class="wrap f-grid">
     <div>
-      <span class="c-eyebrow">What your membership builds</span>
-      <h2 id="i-h" class="c-h2">A free academy, <em>opening Spring 2027</em></h2>
-      <p class="c-lede">Every Umoja player takes part free. Circle memberships are unrestricted support, so the club can put them where the season needs them most.</p>
-      <div class="uses">
-        <div class="use"><div class="n">01</div><h4>Coaching</h4><p>Licensed coaches at every session.</p></div>
-        <div class="use"><div class="n">02</div><h4>Fields</h4><p>Training and match time on good grass.</p></div>
-        <div class="use"><div class="n">03</div><h4>Kits and gear</h4><p>Uniforms and equipment for every player.</p></div>
-        <div class="use"><div class="n">04</div><h4>Rides and meals</h4><p>Getting players to the field, fed and ready.</p></div>
-      </div>
+      <span class="c-eyebrow">Founding Members</span>
+      <h2 id="f-h" class="c-h2">Be there <em>from the first whistle</em></h2>
+      <p class="c-lede">Join at any level before August 1, 2027 and you are a Founding Member for life, with a number assigned in the order you join.</p>
+      <ul class="f-perks">
+        <li>A founding number that is yours for good</li>
+        <li>The founding card and certificate, in a design used only this season</li>
+        <li>Your name on the Founding Members Wall, if you would like it there</li>
+        <li>Founding-edition merchandise for eligible levels</li>
+        <li>An invitation to the inaugural academy celebration</li>
+      </ul>
+      <div class="deadline"><div class="d" id="days">--</div><div class="t"><b>days of founding membership left</b>Closes July 31, 2027, as the academy opens.</div></div>
+      <p class="f-meta" id="f-goal">The goal is 1,000 Founding Members, and it is a goal, not a limit.</p>
     </div>
+    <div class="fe-stage" aria-label="The 2027 Founding Edition: numbered founding card and founding certificate">
+      <div class="mcard img-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&amp;width=1000" width="1400" height="883" loading="lazy" alt="The Umoja Circle Founding Member card with the club crest, member name, level and member number"></div>
+      <img class="cert-img" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-founding-certificate.png?v=1795885613&amp;width=1400" width="2000" height="1545" loading="lazy" alt="The Umoja Circle Founding Member certificate">
+    </div>
+  </div>
+  <div class="wrap" id="wall" hidden>
+    <h3 class="wall-h">Founding Members Wall</h3>
+    <div class="wall-grid" id="wall-grid"></div>
   </div>
 </section>
 
-<!-- ============ HOW REWARDS WORK ============ -->
+<!-- ============ WHAT MEMBERS RECEIVE ============ -->
 <section class="c-sec" id="rewards" aria-labelledby="r-h">
   <div class="wrap">
-    <span class="c-eyebrow">How rewards work</span>
-    <h2 id="r-h" class="c-h2">Digital today. <em>Gear as you go.</em></h2>
-    <p class="c-lede">Your digital membership arrives the moment you join. Physical rewards are earned along the way.</p>
-    <div class="tl">
-      <div class="tl-step rv"><div class="dot">Day 1</div><h4>Welcome</h4><p>Welcome email, digital card, founding number and wallpapers, right away.</p></div>
-      <div class="tl-step rv"><div class="dot">3</div><h4>Welcome package</h4><p>After three monthly payments, your physical welcome package ships.</p></div>
-      <div class="tl-step rv"><div class="dot">6</div><h4>Annual package</h4><p>After six monthly payments, your level's annual merchandise ships.</p></div>
-      <div class="tl-step rv"><div class="dot">1 yr</div><h4>Anniversary</h4><p>Commemorative gifts and new collectibles, once per membership year.</p></div>
-      <div class="tl-step rv"><div class="dot">&#9733;</div><h4>Events</h4><p>Member events and receptions follow the club calendar.</p></div>
+    <span class="c-eyebrow">What members receive</span>
+    <h2 id="r-h" class="c-h2">Digital from day one. <em>Gear as you go.</em></h2>
+    <p class="c-lede">Every member gets the digital membership the day they join. Physical rewards are earned over time: monthly members receive the welcome package after three payments and their level's annual package after six. Annual members qualify right away.</p>
+    <ul class="dig-list">
+      <li>Membership card with your number</li>
+      <li>The Circle Insider, every month</li>
+      <li>Phone and desktop wallpapers</li>
+      <li>Behind-the-scenes videos</li>
+      <li>Early access to club announcements</li>
+      <li>Votes on merchandise designs</li>
+    </ul>
+    <div class="coll-grid">
+      <article class="coll coll-photo"><div class="art photo"><img loading="lazy" class="f" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/69f4fd86e3f644968f944e7f90ba394f.png?v=1795884708&amp;width=800" alt="The Umoja Circle Founding Member Tee, front: club crest on the chest"><img loading="lazy" class="bk" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/0f23dd65b50e43c6858693fd9d068df6.png?v=1795884708&amp;width=800" alt="The Umoja Circle Founding Member Tee, back: founding-season graphic"></div>
+        <div class="meta"><div class="k">Starting XI and up</div><h4>Founding Member Tee</h4><p>Club crest on the chest, Circle sleeve lettering and a founding-season graphic on the back. Heavyweight snow-washed black cotton, oversized fit. Members only.</p></div></article>
+      <article class="coll"><div class="art cover"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-matchday-programme.png?v=1795889318&amp;width=700" width="1200" height="1553" alt="The Umoja Circle matchday programme cover"></div>
+        <div class="meta"><div class="k">Every member, digital</div><h4>Matchday programs</h4><p>Members-only digital programs with lineups, stories and club notes.</p></div></article>
+      <article class="coll"><div class="art cover"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-season-yearbook.png?v=1795889318&amp;width=700" width="1200" height="1553" alt="The Umoja Circle season yearbook cover"></div>
+        <div class="meta"><div class="k">Every member, digital</div><h4>Season yearbook</h4><p>The whole season in one download, at the end of every year.</p></div></article>
     </div>
-    <div class="tl-note rv"><span style="font-family:Anton,sans-serif;color:var(--gold);font-size:1.4rem;line-height:1">A</span><span><b>Prepaying the year?</b> Annual members qualify for their level's physical rewards right away. Each piece is made to order and usually arrives within 2 to 4 weeks, with tracking by email. <b>Prefer digital only?</b> Every member can decline physical gifts at checkout or anytime after.</span></div>
   </div>
 </section>
 
-<!-- ============ GIFT + ONE-TIME ============ -->
+<!-- ============ GIFT ============ -->
 <section class="c-sec" id="gift" aria-labelledby="g-h">
-  <div class="wrap">
-    <span class="c-eyebrow">More ways to support</span>
-    <h2 id="g-h" class="c-h2">Give the Circle. <em>Or give once.</em></h2>
-    <div class="gift-grid" style="margin-top:34px">
-      <div class="panel">
-        <span class="c-eyebrow">Gift membership</span>
-        <h3>A year in the Circle</h3>
-        <p class="s">Give a full annual membership to a football fan in your life. They get everything the level includes, plus a digital gift certificate from you.</p>
-        <div class="cert" id="gift-cert" aria-label="Gift certificate preview">
-          <div class="ck">The Umoja Circle &#183; Gift Membership</div>
-          <div class="ct" id="gc-tier">The Squad</div>
-          <div class="cto">One year of membership, presented to</div>
-          <div class="cname" id="gc-to">Their name</div>
-          <div class="cmsg" id="gc-msg">Welcome to the Circle.</div>
-          <div class="cfrom" id="gc-from">With love from you</div>
-          <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><use href="#uc-mark"/></svg>
-        </div>
-        <div class="field"><label for="g-tier">Membership</label><select id="g-tier"></select></div>
-        <div class="field"><div class="row2"><div class="field" style="margin:0"><label for="g-to">Their name</label><input id="g-to" autocomplete="off" placeholder="Jordan"></div><div class="field" style="margin:0"><label for="g-from">From</label><input id="g-from" autocomplete="name" placeholder="Your name"></div></div></div>
-        <div class="field"><label for="g-msg">Short note (optional)</label><input id="g-msg" maxlength="90" placeholder="Welcome to the Circle."></div>
-        <button type="button" class="c-btn" id="gift-go" style="width:100%">Give this membership</button>
-      </div>
-      <div class="panel onetime" id="give-once">
-        <span class="c-eyebrow">One-time gift</span>
-        <h3>Give any amount</h3>
-        <p class="s">Not looking for a membership? A one-time gift of any size goes straight to the academy. No sign-up needed.</p>
-        <div class="chips" role="group" aria-label="Gift amount">
-          <button type="button" class="chip" data-amt="25" aria-pressed="false">$25</button>
-          <button type="button" class="chip" data-amt="50" aria-pressed="false">$50</button>
-          <button type="button" class="chip" data-amt="100" aria-pressed="true">$100</button>
-          <button type="button" class="chip" data-amt="250" aria-pressed="false">$250</button>
-          <button type="button" class="chip" data-amt="500" aria-pressed="false">$500</button>
-        </div>
-        <div class="field"><label for="ot-amt">Or enter an amount</label><div class="amt"><span>$</span><input id="ot-amt" inputmode="decimal" value="100" aria-label="Gift amount in dollars"></div></div>
-        <button type="button" class="c-btn" id="ot-go" style="width:100%;margin-top:6px">Give once</button>
-        <p class="co-fine" style="text-align:left;margin-top:18px">Prefer to give gear or supplies? Email <a href="mailto:fundraising@umojasoka.com" style="color:var(--gold)">fundraising@umojasoka.com</a>. Businesses can explore <a href="/sponsors.html" style="color:var(--gold)">community partnerships</a> or write to <a href="mailto:partnerships@umojasoka.com" style="color:var(--gold)">partnerships@umojasoka.com</a>.</p>
-      </div>
+  <div class="wrap gift-grid">
+    <div>
+      <span class="c-eyebrow">Gift membership</span>
+      <h2 id="g-h" class="c-h2">Give a year <em>in the Circle</em></h2>
+      <p class="c-lede">Give a full annual membership to a football fan in your life. They get everything the level includes, plus a digital gift certificate from you.</p>
+      <p class="more-ways">To give once without a membership, use the <a href="/give">donation page</a>. Businesses can explore <a href="/sponsors.html">community partnerships</a>.</p>
+    </div>
+    <div class="panel">
+      <div class="field"><label for="g-tier">Membership</label><select id="g-tier"></select></div>
+      <div class="field"><div class="row2"><div class="field" style="margin:0"><label for="g-to">Their name</label><input id="g-to" autocomplete="off" placeholder="Jordan"></div><div class="field" style="margin:0"><label for="g-from">From</label><input id="g-from" autocomplete="name" placeholder="Your name"></div></div></div>
+      <div class="field"><label for="g-msg">Short note (optional)</label><input id="g-msg" maxlength="90" placeholder="Welcome to the Circle."></div>
+      <button type="button" class="c-btn" id="gift-go" style="width:100%">Give this membership</button>
     </div>
   </div>
 </section>
@@ -980,20 +694,11 @@ body.no-shop .shop-only{display:none!important}
       <details><summary>How do gift memberships work?</summary><p>Gift memberships are annual. You choose the level and we send a digital gift certificate on the date you pick. The recipient activates their membership with their own shipping details, and gift memberships made before August 1, 2027 carry founding status.</p></details>
       <details><summary>What can members vote on?</summary><p>Members help choose things like merchandise designs. These votes are just for fun. They do not create voting rights in the nonprofit corporation, governance rights or any ownership interest.</p></details>
       <details><summary>Refunds?</summary><p>If something is not right, email us within 30 days of a payment and we will refund it, as long as that payment's physical rewards have not shipped yet. Rewards are complimentary, so they are not returned or refunded, but if one arrives damaged, defective or wrong, email clubshop@umojasoka.com and we will replace it. <span class="shop-only">Club Shop purchases follow the Club Shop's own <a href="/shop/help.html" style="color:var(--gold)">shipping and returns policies</a>.</span></p></details>
-      <details><summary>How is my information used?</summary><p>Payments are handled securely by Givebutter. Umoja never sees or stores your card details. We never sell or share member information, and your name only appears in public with your permission. We do not identify individual players or scholarship recipients in member content.</p></details>
+      <details><summary>How is my information used?</summary><p>Payments are handled securely by Givebutter. Umoja never sees or stores your card details. We never sell or share member information, and your name only appears in public with your permission. We do not identify individual players in member content.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ CLOSER ============ -->
-<section class="c-sec closer" aria-labelledby="c-h">
-  <div class="wrap">
-    <div class="ring-sm" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#uc-mark"/></svg></div>
-    <h2 id="c-h">Your club is <span style="color:var(--gold)">waiting.</span></h2>
-    <p>One club. One community. A shared future. Take your number and help build it.</p>
-    <a href="#join" class="c-btn">Join the Circle <span aria-hidden="true">&rarr;</span></a>
-  </div>
-</section>
 </main>
 <div class="stripe thin" aria-hidden="true"></div>
 <footer><div class="wrap">
@@ -1011,14 +716,15 @@ body.no-shop .shop-only{display:none!important}
           <a href="/perspectives/">Perspectives</a>
         </div>
         <div class="foot-col"><h5>Play</h5>
-          <a href="/programs.html">Programs</a>
+          <a href="/programs.html">The Academy</a>
           <a href="/access.html">Free to Play</a>
           <a href="/tryouts.html">Tryouts</a>
         </div>
-        <div class="foot-col"><h5>Support Umoja</h5>
+        <div class="foot-col"><h5>Give</h5>
+          <a href="/give">Make a Donation</a>
           <a href="/circle">The Umoja Circle</a>
-          <a class="shop-only" href="/shop/">Club Shop</a>
           <a href="/sponsors.html">Community Partners</a>
+          <a class="shop-only" href="/shop/">Club Shop</a>
           <a href="/contact.html">Contact</a>
         </div>
         <div class="foot-col"><h5>Reach Us</h5>
@@ -1132,7 +838,6 @@ window.CIRCLE = window.CIRCLE || {
     "Premium annual supporter gift":"annual","Private club leadership reception":"events","Distinguished donor recognition":"now",
     "Annual personalized commemorative gift":"yearly","Private annual meeting with club leadership":"events","Distinguished legacy recognition":"now"
   };
-  var MILESTONES = [[10,"The First Ten"],[50,"Building the Community"],[100,"The Founding Hundred"],[250,"Growing Together"],[500,"Halfway There"],[1000,"One Thousand Strong"]];
 
   var state = {mode:"monthly", tier:"squad"};
   var $ = function(s,r){return (r||document).querySelector(s)};
@@ -1192,9 +897,8 @@ window.CIRCLE = window.CIRCLE || {
     else {var li0=document.createElement("li");li0.className="inherit";li0.textContent="Every digital member benefit, plus:";ul.appendChild(li0);}
     t.b.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
     $("#sel-join").textContent="Join as "+t.name;
-    $("#sel-fine").textContent=(state.mode==="annual"?"Digital benefits start the day you join, and physical rewards qualify right away.":"Digital benefits start the day you join. Physical rewards are earned over time, starting after your third monthly payment.")+" Cancel anytime. Founding status is yours for life.";
     $("#jb-t").innerHTML="<b>"+t.name+"</b>"+money(amt)+per(state.mode);
-    $("#jb-go").textContent="Join";
+    $("#sel-fine").textContent=(state.mode==="annual"?"Digital benefits start the day you join, and physical rewards qualify right away.":"Digital benefits start the day you join. Physical rewards are earned over time, starting after your third monthly payment.")+" Cancel anytime. Founding status is yours for life.";
   }
 
   /* ---------- monthly / annual ---------- */
@@ -1226,53 +930,20 @@ window.CIRCLE = window.CIRCLE || {
     $("#cmp").innerHTML=h+'</tbody>';
   })();
 
-  /* ---------- founding: countdown, counter, milestones, wall ---------- */
+  /* ---------- founding: countdown and wall ---------- */
   (function(){
     var ms=new Date(C.foundingDeadline).getTime()-Date.now();
     $("#days").textContent = ms>0 ? Math.ceil(ms/864e5) : "0";
-    var next=pad(C.foundingCount+1);
-    $("#counter").innerHTML=next.split("").map(function(d){return "<span>"+d+"</span>"}).join("");
-    $("#counter").setAttribute("aria-label","Next founding number: "+(C.foundingCount+1));
-    var cap=$("#counter-cap");
-    cap.innerHTML = C.foundingCount>0
-      ? "<b>"+C.foundingCount.toLocaleString()+" Founding Members</b> so far. Counted from confirmed payments."
-      : "<b>Founding number 0001 is still available.</b> The count updates from confirmed payments.";
-    var row=$("#ms-row"), nextSet=false;
-    MILESTONES.forEach(function(m){
-      var cls = C.foundingCount>=m[0] ? "done" : (!nextSet ? (nextSet=true,"next") : "");
-      row.insertAdjacentHTML("beforeend",'<div class="ms '+cls+'"><div class="pt">'+(cls==="done"?"&#10003;":"")+'</div><div class="num">'+m[0].toLocaleString()+'</div><div class="nm">'+m[1]+'</div></div>');
-    });
-    /* fill: milestones sit at equal spacing, interpolate within segments */
-    var pct=0, n=C.foundingCount, pts=[0].concat(MILESTONES.map(function(m){return m[0]}));
-    for(var i=1;i<pts.length;i++){ if(n>=pts[i]) pct=i/(pts.length-1); else {pct=(i-1+(n-pts[i-1])/(pts[i]-pts[i-1]))/(pts.length-1);break;} }
-    $("#ms-fill").style.width = Math.max(0,Math.min(1,pct))*100+"%";
-    var wall=$("#wall-grid"), named={};
-    (C.wall||[]).forEach(function(w){named[w.no]=w.name});
-    var total=Math.max(18, Math.ceil((C.foundingCount+6)/6)*6);
-    for(var k=1;k<=total;k++){
-      var nm=named[k], taken=k<=C.foundingCount;
-      var cls = nm ? "" : taken ? "" : (k===C.foundingCount+1 ? "first" : "open");
-      var label = nm ? esc(nm) : taken ? "Founding Member" : (k===C.foundingCount+1 ? "Could be you" : "Available");
-      wall.insertAdjacentHTML("beforeend",'<div class="plate '+cls+'"><span class="pn">No. '+pad(k)+'</span><span class="pname">'+label+'</span></div>');
-    }
+    if(C.foundingCount>0) $("#f-goal").textContent = C.foundingCount.toLocaleString()+" Founding Members so far, on the way to a goal of 1,000.";
+    var names=(C.wall||[]).slice().sort(function(a,b){return a.no-b.no});
+    if(!names.length) return;
+    $("#wall-grid").innerHTML=names.map(function(w){return '<div class="plate"><span class="pn">No. '+pad(w.no)+'</span><span class="pname">'+esc(w.name)+'</span></div>'}).join("");
+    $("#wall").hidden=false;
   })();
 
   /* ---------- gift ---------- */
   var gSel=$("#g-tier");
   TIERS.forEach(function(t){var o=document.createElement("option");o.value=t.id;o.textContent=t.name+" · "+money(t.m*12)+" for one year";if(t.id==="squad")o.selected=true;gSel.appendChild(o);});
-  function paintGift(){
-    var t=tierById(gSel.value);
-    $("#gc-tier").textContent=t.name;
-    $("#gc-to").textContent=$("#g-to").value.trim()||"Their name";
-    $("#gc-msg").textContent=$("#g-msg").value.trim()||"Welcome to the Circle.";
-    $("#gc-from").textContent=$("#g-from").value.trim()?"From "+$("#g-from").value.trim():"With love from you";
-  }
-  ["#g-tier","#g-to","#g-from","#g-msg"].forEach(function(s){$(s).addEventListener("input",paintGift)});
-
-  /* ---------- one-time ---------- */
-  $$(".chip").forEach(function(c){c.addEventListener("click",function(){
-    $$(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===c)}); $("#ot-amt").value=c.dataset.amt;})});
-  $("#ot-amt").addEventListener("input",function(){var v=this.value;$$(".chip").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.amt===v)})});
 
   /* ---------- checkout ---------- */
   var dlg=$("#co"), body=$("#co-body"), order=null;
@@ -1352,7 +1023,7 @@ window.CIRCLE = window.CIRCLE || {
       var t=tierById(o.tier);
       h+='<span class="c-eyebrow">Welcome to the Circle</span><h3 id="co-h">You are in'+(o.name?", "+esc(o.name.split(" ")[0]):"")+'.</h3>';
       h+='<p style="color:var(--gray);font-size:.92rem">Your digital welcome package is on its way to your inbox.</p>';
-      h+='<div class="welcome-card"><div class="mcard img-card" id="w-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&width=1000" width="1400" height="883" alt="The Umoja Circle membership card"><span class="shine" aria-hidden="true"></span></div></div>';
+      h+='<div class="welcome-card"><div class="mcard img-card" id="w-card"><img src="https://cdn.shopify.com/s/files/1/1046/9838/0564/files/umoja-circle-member-card.png?v=1795890503&width=1000" width="1400" height="883" alt="The Umoja Circle membership card"></div></div>';
       h+='<div class="wpk"><div>Digital membership card</div><div>Welcome email</div><div>Phone and desktop wallpapers</div><div>'+(isFounding()?"Founding certificate":"Member certificate")+'</div></div>';
       h+='<p class="co-fine" style="margin-top:16px">'+(o.digital?"Digital only, as you asked.":o.mode==="annual"?"Your physical rewards are made to order and usually arrive within 2 to 4 weeks.":"Your physical welcome package ships after your third monthly payment.")+'</p>';
       h+='<button type="button" class="c-btn ghost" id="co-done">Back to the Circle</button>';
@@ -1361,7 +1032,7 @@ window.CIRCLE = window.CIRCLE || {
       if(C.mode!=="live") body.insertAdjacentHTML("beforeend",'<p class="co-fine">* Sample number. Real numbers are assigned from confirmed payments.</p>');
     } else if(o.kind==="gift"){
       h+='<span class="c-eyebrow">Gift sent</span><h3 id="co-h">That is a great gift.</h3><p style="color:var(--gray);font-size:.92rem">'+esc(o.to||"Your recipient")+'\'s certificate goes out '+(o.date?"on "+esc(o.date):"right away")+'. You will get a copy too.</p>';
-      h+='<div style="margin-top:16px">'+$("#gift-cert").outerHTML.replace('id="gift-cert"','')+'</div><button type="button" class="c-btn ghost" id="co-done">Back to the Circle</button>';
+      h+='<button type="button" class="c-btn ghost" id="co-done">Back to the Circle</button>';
       body.innerHTML=h;
     } else {
       h+='<span class="c-eyebrow">Thank you</span><h3 id="co-h">Your gift is in.</h3><p style="color:var(--gray);font-size:.92rem">Your receipt is on its way. Want to stay close to the club? Memberships start at $10 a month.</p><a class="c-btn ghost" id="co-done" href="#join">See memberships</a>';
@@ -1372,48 +1043,20 @@ window.CIRCLE = window.CIRCLE || {
 
   $("#sel-join").addEventListener("click",function(){open({kind:"member",tier:state.tier,mode:state.mode})});
   $("#jb-go").addEventListener("click",function(){open({kind:"member",tier:state.tier,mode:state.mode})});
-  $("#gift-go").addEventListener("click",function(){open({kind:"gift",tier:gSel.value,to:$("#g-to").value.trim()})});
-  $("#ot-go").addEventListener("click",function(){
-    var v=parseFloat(String($("#ot-amt").value).replace(/[^0-9.]/g,""));
-    if(!(v>=1)){$("#ot-amt").focus();$("#ot-amt").setAttribute("aria-invalid","true");return;}
-    $("#ot-amt").removeAttribute("aria-invalid");
-    open({kind:"once",amount:Math.round(v*100)/100});
-  });
 
-  /* ---------- sticky join bar ---------- */
-  var bar=$("#joinbar"), joinSec=$("#join"), closer=$(".closer");
+  /* ---------- sticky join bar: follows the scroll after the level picker, hides at the footer ---------- */
+  var bar=$("#joinbar"), joinSec=$("#join"), endEl=$(".stripe.thin");
   function barCheck(){
-    var jr=joinSec.getBoundingClientRect(), cr=closer.getBoundingClientRect(), dOpen=dlg.open;
-    var show = jr.top < -200 && cr.top > window.innerHeight*.6 && !dOpen;
+    var jr=joinSec.getBoundingClientRect(), er=endEl.getBoundingClientRect();
+    var show = jr.top < -200 && er.top > window.innerHeight && !dlg.open;
     bar.classList.toggle("show",show); bar.setAttribute("aria-hidden",!show); $("#jb-go").tabIndex=show?0:-1;
   }
   window.addEventListener("scroll",barCheck,{passive:true});
+  dlg.addEventListener("close",barCheck);
+  $("#gift-go").addEventListener("click",function(){open({kind:"gift",tier:gSel.value,to:$("#g-to").value.trim()})});
 
-  /* ---------- reveal ---------- */
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
-    $$(".rv").forEach(function(el){io.observe(el)});
-  } else $$(".rv").forEach(function(el){el.classList.add("in")});
-
-  paintPrices(); setMode("monthly"); select("squad"); paintGift(); barCheck();
+  paintPrices(); setMode("monthly"); select("squad"); barCheck();
 })();
-
-/* Heritage tiles: always show each product's CURRENT photo from the Club Shop,
-   so replacing a photo in Shopify never leaves a blank tile. The photo in the
-   HTML is only a fallback. */
-(function(){
-  var tiles=[].slice.call(document.querySelectorAll(".her[data-handle]"));
-  if(!tiles.length||!window.fetch) return;
-  var q="query{"+tiles.map(function(t,i){return "p"+i+':product(handle:"'+t.getAttribute("data-handle")+'"){featuredImage{url}}'}).join(" ")+"}";
-  fetch("https://u0kspi-sv.myshopify.com/api/2026-10/graphql.json",{method:"POST",
-    headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":"2dc97c20650c12ff445d43df14e0f473"},
-    body:JSON.stringify({query:q})}).then(function(r){return r.json()}).then(function(j){
-      tiles.forEach(function(t,i){var p=j&&j.data&&j.data["p"+i];
-        if(p&&p.featuredImage&&p.featuredImage.url){var img=t.querySelector("img");
-          img.src=p.featuredImage.url+(p.featuredImage.url.indexOf("?")>-1?"&":"?")+"width=800";}});
-    }).catch(function(){});
-})();
-
 
 </script>
 </body>
