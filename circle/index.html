@@ -675,9 +675,8 @@ body.no-shop .shop-only{display:none!important}
     </div>
     <div class="panel">
       <div class="field"><label for="g-tier">Membership</label><select id="g-tier"></select></div>
-      <div class="field"><div class="row2"><div class="field" style="margin:0"><label for="g-to">Their name</label><input id="g-to" autocomplete="off" placeholder="Jordan"></div><div class="field" style="margin:0"><label for="g-from">From</label><input id="g-from" autocomplete="name" placeholder="Your name"></div></div></div>
-      <div class="field"><label for="g-msg">Short note (optional)</label><input id="g-msg" maxlength="90" placeholder="Welcome to the Circle."></div>
       <button type="button" class="c-btn" id="gift-go" style="width:100%">Give this membership</button>
+      <p class="co-fine" style="text-align:left;margin-top:14px">At checkout you will add their name and email, the date to send the certificate and a short note.</p>
     </div>
   </div>
 </section>
@@ -802,7 +801,8 @@ window.CIRCLE = window.CIRCLE || {
     account: "pjIhzptMh71wOY8x",
     membership: "the-umoja-circle",   /* Givebutter "The Umoja Circle" (E9ATXU), monthly + yearly */
     gift: "give-the-umoja-circle",    /* Givebutter "Give The Umoja Circle" (6VPZKS), one-time */
-    oneTime: "support-umoja" /* Givebutter "Support Umoja" (XXJKOQ), general giving */
+    oneTime: "support-umoja", /* Givebutter "Support Umoja" (XXJKOQ), general giving */
+    codes: {"the-umoja-circle":"E9ATXU","give-the-umoja-circle":"6VPZKS","support-umoja":"XXJKOQ"} /* campaign codes for the on-page pop-up */
   }
 };
 
@@ -955,7 +955,9 @@ window.CIRCLE = window.CIRCLE || {
   /* ---------- checkout ---------- */
   var dlg=$("#co"), body=$("#co-body"), order=null;
   function steps(n){$$("#co-steps i").forEach(function(s,i){s.classList.toggle("on",i<n)})}
-  function open(o){order=o; stepDetails(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");}
+  /* Live: go straight to the Givebutter pop-up (one step, details asked once).
+     Preview: show our summary dialog and the demo welcome screen. */
+  function open(o){order=o; if(C.mode==="live"){handoff();return;} stepDetails(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");}
   $("#co-x").addEventListener("click",function(){dlg.close()});
   dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
 
@@ -966,17 +968,14 @@ window.CIRCLE = window.CIRCLE || {
       var t=tierById(o.tier);
       h+='<span class="c-eyebrow">Join the Circle</span><h3 id="co-h">'+t.name+'</h3>';
       h+='<div class="co-sum"><div class="l"><b>'+(o.mode==="annual"?"Annual membership":"Monthly membership")+'</b>'+(isFounding()?"Founding Member":"Member")+' &middot; renews '+(o.mode==="annual"?"yearly":"monthly")+'</div><div class="a">'+money(amountFor(t,o.mode))+'<small style="font-size:.5em;color:var(--gray-2)">'+per(o.mode)+'</small></div></div>';
-      h+='<div class="field"><label for="co-name">Name for your card</label><input id="co-name" autocomplete="name" placeholder="As you would like it printed"></div>';
-      h+='<label class="opt"><input type="checkbox" id="co-wall"><span><b>Add my name to the '+(isFounding()?"Founding Members Wall":"supporter wall")+'.</b> Optional. You can change this anytime.</span></label>';
-      h+='<label class="opt"><input type="checkbox" id="co-digital"><span><b>Digital only, please.</b> Skip physical gifts and keep every digital benefit.</span></label>';
+      h+='<p class="co-fine" style="text-align:left;margin:14px 0 16px">Secure checkout opens next, right here. You will add the name for your card, choose whether to join the '+(isFounding()?"Founding Members Wall":"supporter wall")+' and pick digital only if you prefer, then pay.</p>';
       h+='<button type="button" class="c-btn" id="co-next">Continue to secure checkout <span aria-hidden="true">&rarr;</span></button>';
       h+='<p class="co-fine">Payment is handled by Givebutter. Umoja never sees your card details. Deductible to the extent allowed by law, less the value of benefits received.</p>';
     } else if(o.kind==="gift"){
       var g=tierById(o.tier);
       h+='<span class="c-eyebrow">Gift membership</span><h3 id="co-h">'+g.name+' for a year</h3>';
-      h+='<div class="co-sum"><div class="l"><b>For '+esc(o.to||"your recipient")+'</b>One-year membership &middot; digital certificate</div><div class="a">'+money(g.m*12)+'</div></div>';
-      h+='<div class="field"><label for="co-email">Their email, for the certificate</label><input id="co-email" type="email" autocomplete="off" placeholder="name@example.com"></div>';
-      h+='<div class="field"><label for="co-date">Send it on</label><input id="co-date" type="date"></div>';
+      h+='<div class="co-sum"><div class="l"><b>One-year gift membership</b>Digital gift certificate on the date you choose</div><div class="a">'+money(g.m*12)+'</div></div>';
+      h+='<p class="co-fine" style="text-align:left;margin:14px 0 16px">Secure checkout opens next, right here. You will add their name and email, the send date and a note, then pay.</p>';
       h+='<button type="button" class="c-btn" id="co-next">Continue to secure checkout <span aria-hidden="true">&rarr;</span></button>';
       h+='<p class="co-fine">The recipient activates the membership and adds shipping details themselves.</p>';
     } else {
@@ -986,27 +985,52 @@ window.CIRCLE = window.CIRCLE || {
       h+='<p class="co-fine">Payment is handled by Givebutter. Deductible to the extent allowed by law.</p>';
     }
     body.innerHTML=h;
-    var nm=$("#co-name"); if(nm) nm.focus();
-    $("#co-next").addEventListener("click",function(){
-      if(o.kind==="member"){o.name=$("#co-name").value.trim();o.wall=$("#co-wall").checked;o.digital=$("#co-digital").checked;}
-      if(o.kind==="gift"){o.email=$("#co-email").value.trim();o.date=$("#co-date").value;}
-      handoff();
-    });
+    $("#co-next").focus();
+    $("#co-next").addEventListener("click",handoff);
   }
 
   function campaignFor(o){var g=C.givebutter;return o.kind==="member"?g.membership:o.kind==="gift"?g.gift:g.oneTime}
   function amountOf(o){return o.kind==="member"?amountFor(tierById(o.tier),o.mode):o.kind==="gift"?tierById(o.tier).m*12:o.amount}
   function freqOf(o){return o.kind==="member"?(o.mode==="annual"?"yearly":"monthly"):"once"}
 
+  /* ---------- Givebutter pop-up checkout ---------- */
+  if(C.mode==="live" && !document.querySelector('script[src*="widgets.givebutter.com"]')){
+    var gs=document.createElement("script"); gs.async=true;
+    gs.src="https://widgets.givebutter.com/latest.umd.cjs?acct="+encodeURIComponent(C.givebutter.account)+"&p=other";
+    document.head.appendChild(gs);
+  }
+  function gbPopup(camp, embedUrl, fallbackUrl){
+    var old=document.getElementById("gb-pop"); if(old) old.remove();
+    var b=document.createElement("givebutter-button");
+    b.id="gb-pop";
+    b.setAttribute("account",C.givebutter.account);
+    b.setAttribute("campaign",(C.givebutter.codes||{})[camp]||"");
+    b.setAttribute("embed-url",embedUrl);
+    b.setAttribute("hide-button","true");
+    document.body.appendChild(b);
+    var tries=0;
+    (function go(){
+      var btn=b.shadowRoot&&b.shadowRoot.querySelector("button");
+      if(btn){ dlg.close(); btn.click(); return; }
+      if(++tries>25){ window.location.href=fallbackUrl; return; }
+      setTimeout(go,200);
+    })();
+  }
+
   function handoff(){
     steps(2);
     var o=order, camp=campaignFor(o);
     if(C.mode==="live" && camp){
-      /* Givebutter checkout. Amount and frequency are prefilled; the
-         membership level travels as the campaign "level" field. Verify
-         parameter names against the Givebutter campaign before launch. */
-      var url="https://givebutter.com/"+encodeURIComponent(camp)+"?amount="+amountOf(o)+(freqOf(o)!=="once"?"&frequency="+freqOf(o):"");
-      window.location.href=url; return;
+      /* Givebutter checkout opens as a pop-up on this page with the amount
+         and frequency preselected (the level is the amount option). Card
+         name, Wall consent, digital only and gift recipient details are
+         Givebutter custom fields on the campaigns, so they are asked once,
+         inside the checkout. If the Givebutter library has not loaded, the
+         donor goes to the campaign page with the same prefill instead. */
+      var q="amount="+amountOf(o)+(freqOf(o)!=="once"?"&frequency="+freqOf(o):"");
+      var url="https://givebutter.com/"+encodeURIComponent(camp)+"?"+q;
+      gbPopup(camp, "https://givebutter.com/embed/c/"+encodeURIComponent(camp)+"?goalBar=false&closeButton=true&"+q, url);
+      return;
     }
     var h='<span class="c-eyebrow">Secure checkout</span><h3 id="co-h">Givebutter opens here</h3>';
     h+='<div class="gb-stage"><div class="k">Preview mode &middot; no payment is taken</div><p style="color:var(--gray);font-size:.88rem;margin-top:8px">In the live page, Givebutter\'s secure checkout opens at this step with these details already filled in:</p><dl>';
@@ -1060,7 +1084,7 @@ window.CIRCLE = window.CIRCLE || {
   }
   window.addEventListener("scroll",barCheck,{passive:true});
   dlg.addEventListener("close",barCheck);
-  $("#gift-go").addEventListener("click",function(){open({kind:"gift",tier:gSel.value,to:$("#g-to").value.trim()})});
+  $("#gift-go").addEventListener("click",function(){open({kind:"gift",tier:gSel.value})});
 
   paintPrices(); setMode("monthly"); select("squad"); barCheck();
 })();
