@@ -222,8 +222,62 @@ footer a{color:var(--gray)}footer a:hover{color:var(--gold)}
  .mbar.on{transform:none}.mbar .btn{width:100%;box-shadow:0 14px 40px -8px rgba(0,0,0,.7)}
  footer{padding-bottom:90px}
 }
+
+/* opening card (film-style intro) */
+#intro{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center;padding:40px 28px;cursor:pointer;transition:opacity 1.8s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro .reel{position:relative;width:100%;max-width:760px;min-height:14em}
+#intro p{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0 auto;max-width:34ch;text-align:center;font-weight:300;font-size:clamp(1.25rem,2.7vw,1.95rem);line-height:1.55;color:#EDEAE3;letter-spacing:.005em;text-wrap:balance;opacity:0;transition:opacity 1.4s ease}
+#intro p.first{font-size:clamp(1.45rem,3.3vw,2.45rem);line-height:1.4}
+#intro p.on{opacity:1}
+#intro .skip{position:absolute;right:22px;bottom:22px;background:transparent;border:1px solid rgba(255,255,255,.25);color:rgba(237,234,227,.7);font:700 .7rem/1 "Archivo",sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:11px 16px;border-radius:999px;cursor:pointer;transition:color .2s,border-color .2s}
+#intro .skip:hover,#intro .skip:focus-visible{color:#F5C205;border-color:#F5C205;outline:none}
+#intro .hint{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,234,227,.35);pointer-events:none}
+html.intro,html.intro body{overflow:hidden}
+html.intro .hero *,html.intro .hero .bg img{animation-play-state:paused!important}
+#intro.still{cursor:default}
+#intro.still .reel{min-height:0}
+#intro.still p{position:static;transform:none;opacity:1;max-width:44ch;margin:0 auto 1.1em;font-size:clamp(1.05rem,2vw,1.35rem)}
+#intro.still p.first{font-size:clamp(1.2rem,2.4vw,1.6rem)}
+#intro.still{overflow-y:auto;flex-direction:column;align-items:center;justify-content:flex-start}
+#intro.still .reel{margin:auto}
+#intro.still .skip{position:static;display:block;margin:28px auto 0}
+@media(max-width:600px){#intro .skip{right:16px;bottom:16px}#intro .hint{bottom:74px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade{opacity:1;transform:none}.hero h1 span b{transform:none}}
 </style></head><body>
+<div id="intro" role="region" aria-label="Opening">
+<div class="reel">
+<p class="first">Some of the most ambitious soccer players in America live in a world where they cannot play.</p>
+<p>Clarkston, Georgia, is unique in its diversity; its lack of a status quo seeps through every pore of the city. The one common thread that weaves through every household is soccer.</p>
+<p>Umoja was built to amplify a community long overlooked. Players in Clarkston do not want for talent; they crave a fair shot and a system that considers them.</p>
+<p>Our programming is holistic in an effort to level the playing field. Our players, time and time again, have proven what they can accomplish on their own; we’re simply asking what happens when they no longer have to do it alone.</p>
+</div>
+<button type="button" class="skip">Skip intro</button>
+<div class="hint" aria-hidden="true">Tap to continue</div>
+</div>
+<script>
+(function(){
+var box=document.getElementById('intro');if(!box)return;
+var ps=box.querySelectorAll('p'),btn=box.querySelector('.skip'),hint=box.querySelector('.hint'),root=document.documentElement;
+var seen=false;try{seen=sessionStorage.getItem('ye-intro')==='1'}catch(e){}
+if(seen){box.parentNode.removeChild(box);return}
+root.classList.add('intro');
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,i=-1,t=null,done=false;
+function finish(){if(done)return;done=true;clearTimeout(t);try{sessionStorage.setItem('ye-intro','1')}catch(e){}
+for(var k=0;k<ps.length;k++)ps[k].classList.remove('on');
+var fade=function(){root.classList.remove('intro');if(location.hash){var el=document.querySelector(location.hash);if(el)el.scrollIntoView()}box.classList.add('out');setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box)},1900)};
+if(still){box.style.transition='none';fade();if(box.parentNode)box.parentNode.removeChild(box)}else t=setTimeout(fade,1300)}
+function hold(p){var w=p.textContent.split(/\s+/).length;return Math.max(4200,w*270+1800)}
+function next(){clearTimeout(t);if(i>=0)ps[i].classList.remove('on');i++;
+if(i>=ps.length){finish();return}
+var gap=i===0?700:1500;t=setTimeout(function(){ps[i].classList.add('on');t=setTimeout(next,hold(ps[i]))},gap)}
+btn.addEventListener('click',function(e){e.stopPropagation();finish()});
+if(still){box.classList.add('still');hint.style.display='none';btn.textContent='Continue';btn.focus();return}
+box.addEventListener('click',function(){if(!done)next()});
+document.addEventListener('keydown',function(e){if(done)return;if(e.key==='Escape'){finish()}else if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();next()}});
+next();
+})();
+</script>
 <header><div class="wrap nav"><a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span class="name">UMOJA<small>Soccer Club</small></span></a><a class="give" href="#give">Give now</a></div></header>
 
 <section class="hero" id="top">
