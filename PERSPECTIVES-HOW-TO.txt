@@ -5,12 +5,13 @@ Each piece is one folder with one page in it. The list page fills itself from
 perspectives/articles.js, so publishing is: make the folder, add one entry.
 
 Files
-  perspectives/index.html           the Perspectives page (list of pieces, or
-                                    "The first pieces will be published soon")
+  perspectives/index.html           the Perspectives page (cards, or the
+                                    "first pieces will be published soon"
+                                    panel while there are none)
   perspectives/articles.js          THE LIST: one entry per published piece
   perspectives/_template/index.html the article template (hidden on the site)
   perspectives/perspectives.css     editorial styles
-  perspectives/perspectives.js      builds the list from articles.js
+  perspectives/perspectives.js      cards, reading time, copy-link button
   perspectives/site.css             site header/footer styles, copied from
                                     about.html (recopy if the site chrome changes)
 
@@ -18,30 +19,33 @@ Publishing a new piece
   1. Pick a slug: short, lowercase, dashes. e.g. why-we-play-free
   2. Copy perspectives/_template/ to perspectives/<slug>/
   3. In perspectives/<slug>/index.html replace every [BRACKETED] value:
-       [SLUG] [TITLE] [EXCERPT] [DEK] [AUTHOR] [ROLE]
+       [SLUG] [TITLE] [EXCERPT] [DEK] [TOPIC] [AUTHOR] [ROLE]
        [YYYY-MM-DD] (machine date)  [Month D, YYYY] (date as written)
-     Delete the dek or role if not used, and the lead <figure> and og:image
-     line if there is no photo.
-  4. Paste the piece into <div class="pa-body"> as plain paragraphs (<p>).
-     Use <h2>, <blockquote>, lists, an in-text <figure> or <hr> only where
-     the piece itself calls for them. Keep it plain: no pull quotes or
-     decorative extras. Search the file for "[" at the end: nothing
-     bracketed should remain.
-  5. Photos: real club photography only, in the piece's own folder
-     (cover.jpg, photo-1.jpg ...), about 2000px wide, compressed JPG.
-     Every photo needs alt text.
-  6. Add the entry to perspectives/articles.js (fields explained at the top
+     Delete the [TOPIC] or [ROLE] line if not used.
+  4. Paste the piece into <div class="p-body">. Building blocks:
+       <p class="lede">     first paragraph (gold drop capital)
+       <h2>                 section heading
+       <h3>                 small gold subheading
+       <blockquote><p>      quoting someone else
+       <p class="pull">     pull quote from the piece; <span> = gold words
+       <ul>/<ol>            lists
+       <hr>                 short gold divider between movements
+     Delete any block the piece doesn't use. Search the file for "[" at the
+     end: nothing bracketed should remain.
+  5. Add the entry to perspectives/articles.js (fields explained at the top
      of that file). Title, excerpt, author, role and date must match the page.
-  7. Open a pull request. Check the Netlify deploy preview on desktop and
+  6. Open a pull request. Check the Netlify deploy preview on desktop and
      phone, then merge once Juliana approves (new public content).
 
 Editorial rules
-  - The club leads, not the author: the author appears only in the byline.
-  - Every piece keeps the line "Perspectives pieces reflect the views of
-    their authors and do not necessarily represent formal positions of
+  - The "Umoja Perspectives" mark sits above every headline; the author
+    appears in the byline and sign-off only.
+  - Every piece keeps the closing line "The views in this piece are the
+    author's own and do not necessarily represent the formal positions of
     Umoja Soccer Club."
   - Contributors may be founders, coaches, staff or community members. Use
-    the role field ("Head Coach, U14", "Umoja parent").
+    the role field ("Head Coach, U14", "Umoja parent") rather than titles in
+    the headline.
   - Umoja is a free soccer academy. Follow the site's tense rule: the broad
     offer in present tense, specific plans not yet running in future tense.
 
