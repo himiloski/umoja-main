@@ -1,0 +1,136 @@
+/* Umoja design system: shared header, footer, buttons and type.
+   Tokens follow the Umoja Brand Kit (gold on near-black, Anton + Archivo).
+   Below each page's opening screen the site uses three type sizes:
+   heading, body and small. Loaded last on every page so it wins. */
+:root{
+  --ink:#131211; --ink-1:#171615; --ink-2:#1D1B1A; --ink-3:#252322;
+  --gold:#F5C205; --gold-2:#FFD53D; --gold-3:#F8DA60;
+  --white:#EDEAE3; --gray:#C4C2BA; --gray-2:#9C9992;
+  --text-heading:clamp(2.25rem,4.8vw,4.25rem);
+  --text-body:1.0625rem;
+  --text-sm:.875rem;
+  --ux-gutter:clamp(20px,4vw,48px);
+  --ux-hdr:88px;
+  --ux-ease:cubic-bezier(.22,1,.36,1);
+}
+body{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- header: borderless over the opening screen ---------- */
+.ux-hdr{position:fixed!important;top:0;left:0;right:0;z-index:900;background:transparent!important;border:0!important;border-bottom:1px solid transparent!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;transition:background-color .24s var(--ux-ease),border-color .24s var(--ux-ease)}
+.ux-hdr.scrolled,.ux-hdr.menu-open{background:rgba(19,18,17,.94)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(237,234,227,.12)!important}
+.ux-nav{max-width:1280px;margin:0 auto;padding:0 var(--ux-gutter);display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--ux-hdr)}
+.ux-brand{display:flex;align-items:center;gap:14px;flex:0 0 auto;text-decoration:none}
+.ux-mark{width:54px;height:54px;background:var(--crest) center/contain no-repeat;flex:0 0 auto}
+.ux-name{font-family:"Anton",sans-serif;font-size:1.9rem;letter-spacing:.02em;line-height:1;color:var(--white);text-transform:uppercase}
+.ux-menu{display:flex;align-items:center;gap:clamp(22px,2.6vw,40px);list-style:none;margin:0;padding:0;white-space:nowrap}
+.ux-menu>li{position:relative;list-style:none}
+.ux-menu a{font-family:"Archivo",system-ui,sans-serif;font-size:var(--text-sm);font-weight:600;letter-spacing:0;text-transform:none;color:var(--white);opacity:.86;padding:8px 0;text-decoration:none;transition:opacity .2s var(--ux-ease),color .2s var(--ux-ease)}
+.ux-menu a:hover,.ux-menu a[aria-current="page"]{opacity:1;color:var(--gold)}
+.ux-caret{display:inline-block;width:7px;height:7px;margin-left:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s var(--ux-ease)}
+.ux-has-sub:hover .ux-caret{transform:translateY(0) rotate(225deg)}
+.ux-submenu{list-style:none;margin:0;position:absolute;top:calc(100% + 10px);left:-22px;min-width:230px;background:var(--ink-1);border:1px solid rgba(237,234,227,.12);padding:10px 0;opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .2s var(--ux-ease),transform .2s var(--ux-ease),visibility .2s}
+.ux-submenu::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+.ux-has-sub:hover>.ux-submenu,.ux-has-sub:focus-within>.ux-submenu{opacity:1;visibility:visible;transform:none}
+.ux-submenu a{display:block;padding:11px 22px;opacity:.8}
+.ux-cta{display:flex;align-items:center;gap:22px;flex:0 0 auto}
+.ux-login{font-family:"Archivo",system-ui,sans-serif;font-size:var(--text-sm);font-weight:600;color:var(--white);opacity:.86;text-decoration:none;transition:opacity .2s var(--ux-ease),color .2s var(--ux-ease)}
+.ux-login:hover{opacity:1;color:var(--gold)}
+.ux-cta .ux-btn{padding:12px 20px}
+.ux-m-only{display:none!important}
+.ux-burger{display:none;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;background:none;border:none;cursor:pointer;padding:9px}
+.ux-burger span{display:block;height:2px;background:var(--white);transition:transform .22s var(--ux-ease),opacity .2s var(--ux-ease)}
+.ux-burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.ux-burger.open span:nth-child(2){opacity:0}
+.ux-burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ---------- buttons: sentence case, one primary per section ---------- */
+.ux-btn,.btn,.btn-gold,.btn-ghost,.btn-dark{font-family:"Archivo",system-ui,sans-serif!important;font-size:var(--text-sm)!important;font-weight:700!important;letter-spacing:.01em!important;text-transform:none!important;
+  transition:background-color .2s var(--ux-ease),border-color .2s var(--ux-ease),color .2s var(--ux-ease),transform .2s var(--ux-ease)!important}
+.ux-btn{display:inline-flex;align-items:center;gap:.6em;padding:16px 28px;border:2px solid var(--gold);background:var(--gold);color:var(--ink)!important;text-decoration:none;cursor:pointer}
+.ux-btn:hover{background:var(--gold-2);border-color:var(--gold-2);transform:translateY(-2px)}
+
+/* ---------- interior page opening: monumental title from the top edge ---------- */
+.pagehero{padding:calc(var(--ux-hdr) + clamp(56px,10vh,120px)) 0 clamp(56px,8vw,104px)!important;border-bottom:0!important;overflow:hidden}
+.pagehero .crumb{display:none!important}
+.pagehero h1{font-size:clamp(3.5rem,9vw,9rem)!important;line-height:.88!important;letter-spacing:-.025em!important;max-width:14ch;margin:0 0 24px!important}
+.pagehero .sub{font-size:1.25rem!important;line-height:1.45!important;color:var(--gray)!important;max-width:44ch!important;font-weight:400!important}
+.pagehero h1,.pagehero .sub{animation:ux-rise .8s var(--ux-ease) both}
+.pagehero .sub{animation-delay:.12s}
+@keyframes ux-rise{from{transform:translateY(18px)}to{transform:none}}
+
+/* ---------- section labels and type scale ---------- */
+.eyebrow,.kicker,.crumb{display:none!important}
+.sec-head h2,section h2{font-size:var(--text-heading)!important;line-height:.95!important;letter-spacing:-.01em!important}
+.sec-head .sub,.sec-head p{font-size:var(--text-body)!important}
+main p,section p,section li{font-size:var(--text-body)}
+
+/* ---------- footer ---------- */
+.ux-foot{background:var(--ink)!important;border-top:1px solid rgba(237,234,227,.07)!important;padding:clamp(64px,8vw,96px) 0 36px!important;font-family:"Archivo",system-ui,sans-serif;font-size:var(--text-sm);color:var(--gray);text-align:left}
+.ux-foot .ux-in{max-width:1280px;margin:0 auto;padding:0 var(--ux-gutter)}
+.ux-foot-top{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(237,234,227,.07)}
+.ux-foot .ux-brand{margin-bottom:18px}
+.ux-foot-brand p{color:var(--gray-2);max-width:32ch;font-size:var(--text-sm);line-height:1.6;margin:0}
+.ux-foot-col h3{font-family:"Archivo",sans-serif!important;font-size:var(--text-sm)!important;font-weight:700;text-transform:none;letter-spacing:0;line-height:1.4;color:var(--white);margin:0 0 16px}
+.ux-foot-col a,.ux-foot-col p{display:block;color:var(--gray);font-size:var(--text-sm);line-height:1.5;margin:0 0 10px;text-decoration:none;transition:color .2s var(--ux-ease)}
+.ux-foot-col a:hover{color:var(--gold)}
+.ux-socials{display:flex;gap:10px;margin-top:8px}
+.ux-socials a{width:40px;height:40px;border:1px solid rgba(237,234,227,.12);display:grid;place-items:center;font-weight:700;margin:0;transition:border-color .2s var(--ux-ease),color .2s var(--ux-ease)}
+.ux-socials a:hover{border-color:var(--gold);color:var(--gold)}
+.ux-foot-bot{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:28px;color:var(--gray-2);font-size:var(--text-sm)}
+.ux-foot-bot a{color:inherit}
+.ux-foot-bot a:hover{color:var(--gold)}
+
+@media(max-width:1080px){.ux-foot-top{grid-template-columns:1fr 1fr 1fr}.ux-foot-brand{grid-column:1/-1}}
+@media(max-width:980px){
+  :root{--ux-hdr:80px}
+  .ux-menu{display:none}.ux-burger{display:flex}.ux-login{display:none}.ux-m-only{display:block!important}
+  .ux-menu.open{display:flex;position:fixed;top:var(--ux-hdr);left:0;right:0;bottom:0;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);padding:8px 0 40px;overflow-y:auto;white-space:normal}
+  .ux-menu.open>li{border-top:1px solid rgba(237,234,227,.07)}
+  .ux-menu.open a{display:block;padding:16px var(--ux-gutter);font-size:var(--text-body);opacity:1}
+  .ux-menu.open .ux-caret{display:none}
+  .ux-menu.open .ux-submenu{position:static;opacity:1;visibility:visible;transform:none;border:none;padding:0 0 8px;background:transparent;min-width:0}
+  .ux-menu.open .ux-submenu::before{display:none}
+  .ux-menu.open .ux-submenu a{padding:10px var(--ux-gutter) 10px calc(var(--ux-gutter) + 18px);color:var(--gray)}
+}
+@media(max-width:640px){
+  .ux-mark{width:44px;height:44px}.ux-name{font-size:1.6rem}
+  .ux-cta{gap:8px}.ux-cta .ux-btn{padding:11px 14px}
+  .ux-foot-top{grid-template-columns:1fr 1fr}
+  .pagehero h1{font-size:clamp(3rem,15vw,4.75rem)!important}
+  .pagehero .sub{font-size:var(--text-body)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto!important}
+}
+
+/* ---------- page clean-up: no decorative numbering, chips or kickers ---------- */
+.ccard .lbl,.sc-label,.ty-label,.lv-top .lv-num,.lv-top .lv-ages,.lv-foot,.lv-chip,.guide .k,.pt-hero .k,.pt-lbl,.c-eyebrow,.p-card .n,.post-card .n{display:none!important}
+/* a second action reads as a quiet text link, never a second button */
+.btn-ghost,.btn-line,.sc-btn.line{background:transparent!important;border-color:transparent!important;color:var(--gold)!important;padding-left:4px!important;padding-right:4px!important;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.btn-ghost:hover,.btn-line:hover,.sc-btn.line:hover{color:var(--gold-2)!important;transform:none!important}
+.ty-season .tag{background:none!important;border:0!important;padding:0!important;color:var(--gold)!important;font-size:var(--text-sm)!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important}
+.ty-season .tag:not(.now){color:var(--gray-2)!important}
+.ty-btn.line{background:transparent!important;border-color:transparent!important;color:var(--gold)!important;padding:4px!important;text-decoration:underline;text-underline-offset:6px}
+.pt-hero{padding-top:calc(var(--ux-hdr) + clamp(56px,10vh,120px))!important}
+.pt-hero h1{font-size:clamp(3.5rem,8.4vw,8.5rem)!important;max-width:12ch;}
+.wg-hero h1{font-size:clamp(3rem,6.6vw,6.75rem)!important;max-width:16ch!important;line-height:.88!important;letter-spacing:-.025em!important}
+/* primary button everywhere (contact.html never had this rule, so its buttons rendered unstyled) */
+.btn-gold{display:inline-flex;align-items:center;gap:.6em;background:var(--gold)!important;border:2px solid var(--gold)!important;color:var(--ink)!important;padding:15px 28px;cursor:pointer}
+.btn-gold:hover{background:var(--gold-2)!important;border-color:var(--gold-2)!important;transform:translateY(-2px)}
+/* closing strip and staff group titles read as section headings */
+.cstrip h3{font-family:"Anton",sans-serif!important;font-size:var(--text-heading)!important;font-weight:400!important;text-transform:uppercase!important;line-height:.95!important;letter-spacing:-.01em!important;max-width:16ch}
+.grouplbl{font-family:"Anton",sans-serif!important;font-size:var(--text-heading)!important;font-weight:400!important;text-transform:uppercase!important;line-height:.95!important;letter-spacing:-.01em!important;color:var(--white)!important;padding-bottom:20px!important}
+/* Perspectives: topic list without decorative numbers or a box inside a box */
+.p-topics .n{display:none!important}
+.p-empty{border:0!important;background:transparent!important;padding:0!important}
+.p-empty::after{display:none}
+.p-topics{background:none!important;border:0!important;border-top:1px solid rgba(237,234,227,.12)!important;gap:0!important}
+.p-topics li{background:none!important;border-bottom:1px solid rgba(237,234,227,.12);padding:24px 24px 24px 0!important}
+@media(max-width:640px){
+  .wg-hero h1{font-size:clamp(2.5rem,11vw,3.5rem)!important;line-height:.95!important}
+  .pt-hero h1{font-size:clamp(3rem,14vw,4.5rem)!important}
+}

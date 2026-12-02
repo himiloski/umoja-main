@@ -52,36 +52,6 @@ p{max-width:62ch}
 .btn-dark{background:var(--ink);border-color:var(--ink);color:var(--white)}
 .btn-dark:hover{background:#0B0A09;border-color:#0B0A09}
 
-/* header: borderless over the hero photo, gains a surface once scrolled */
-header{position:fixed;top:0;left:0;right:0;z-index:60;border-bottom:1px solid transparent;
-  transition:background-color .24s var(--ease),border-color .24s var(--ease),backdrop-filter .24s var(--ease)}
-header.scrolled{background:rgba(19,18,17,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px}
-.brand{display:flex;align-items:center;gap:14px;flex:0 0 auto}
-.brand .mark{width:54px;height:54px;background:var(--crest) center/contain no-repeat;flex:0 0 auto}
-.brand .name{font-family:"Anton",sans-serif;font-size:1.9rem;letter-spacing:.02em;line-height:1;color:var(--white)}
-.menu{display:flex;align-items:center;gap:clamp(22px,2.6vw,40px);list-style:none;white-space:nowrap}
-.menu>li{position:relative}
-.menu a{font-size:var(--text-sm);font-weight:600;color:var(--white);opacity:.86;padding:8px 0;position:relative;transition:opacity .2s var(--ease),color .2s var(--ease)}
-.menu a:hover{opacity:1;color:var(--gold)}
-.caret{display:inline-block;width:7px;height:7px;margin-left:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s var(--ease)}
-.has-sub:hover .caret{transform:translateY(0) rotate(225deg)}
-.submenu{list-style:none;position:absolute;top:calc(100% + 10px);left:-22px;min-width:230px;background:var(--ink-1);border:1px solid var(--line);padding:10px 0;opacity:0;visibility:hidden;transform:translateY(6px);
-  transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s}
-.submenu::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
-.has-sub:hover>.submenu,.has-sub:focus-within>.submenu{opacity:1;visibility:visible;transform:none}
-.submenu a{display:block;padding:11px 22px;opacity:.8}
-.nav-cta{display:flex;align-items:center;gap:22px;flex:0 0 auto}
-.nav-cta .login{font-size:var(--text-sm);font-weight:600;opacity:.86;transition:opacity .2s var(--ease),color .2s var(--ease)}
-.nav-cta .login:hover{opacity:1;color:var(--gold)}
-.nav-cta .btn{padding:12px 20px}
-.m-only{display:none}
-.burger{display:none;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;background:none;border:none;cursor:pointer;padding:9px}
-.burger span{height:2px;background:var(--white);transition:transform .22s var(--ease),opacity .2s var(--ease)}
-.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-.burger.open span:nth-child(2){opacity:0}
-.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-
 /* hero: full-bleed photo from the top edge, headline on the lower horizon */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .hero-photo{position:absolute;inset:0;z-index:-2;background:url('f-9.jpg') center 30%/cover no-repeat;transform:scale(1.04);animation:settle 1.6s var(--ease) both}
@@ -151,20 +121,6 @@ section{position:relative}
 .cstrip h2{color:var(--ink);max-width:16ch}
 .cstrip p{color:#2a2400;font-weight:600;margin-top:12px}
 
-/* footer */
-footer{background:var(--ink);padding:clamp(64px,8vw,96px) 0 36px;font-size:var(--text-sm)}
-.foot-top{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:40px;padding-bottom:48px;border-bottom:1px solid var(--line-2)}
-.foot-brand .brand{margin-bottom:18px}
-.foot-brand p{color:var(--gray-2);max-width:32ch}
-.foot-col h3{font-family:"Archivo",sans-serif;font-size:var(--text-sm);font-weight:700;text-transform:none;letter-spacing:0;line-height:1.4;color:var(--white);margin-bottom:16px}
-.foot-col a,.foot-col p{display:block;color:var(--gray);margin-bottom:10px;transition:color .2s var(--ease)}
-.foot-col a:hover{color:var(--gold)}
-.socials{display:flex;gap:10px;margin-top:8px}
-.socials a{width:40px;height:40px;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;transition:border-color .2s var(--ease),color .2s var(--ease)}
-.socials a:hover{border-color:var(--gold);color:var(--gold)}
-.foot-bot{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:28px;color:var(--gray-2)}
-.foot-bot a:hover{color:var(--gold)}
-
 @media(max-width:1080px){.foot-top{grid-template-columns:1fr 1fr 1fr}.foot-brand{grid-column:1/-1}}
 @media(max-width:980px){
   .menu{display:none}.burger{display:flex}.nav-cta .login{display:none}.m-only{display:block}
@@ -200,39 +156,37 @@ footer{background:var(--ink);padding:clamp(64px,8vw,96px) 0 36px;font-size:var(-
   html{scroll-behavior:auto}
 }
 </style>
+<link rel="stylesheet" href="/umoja-ds.css">
 </head>
 <body>
-<header id="top"><div class="wrap nav">
-  <a href="index.html" class="brand" aria-label="Umoja Soccer Club home">
-    <span class="mark" role="img" aria-label="Umoja Soccer Club crest"></span>
-    <span class="name">UMOJA</span>
-  </a>
-  <nav aria-label="Main"><ul class="menu" id="menu">
-    <li class="has-sub"><a href="about.html">About<span class="caret"></span></a>
-      <ul class="submenu">
-        <li><a href="about.html">Our Story</a></li>
-        <li><a href="staff.html">Leadership &amp; Board</a></li>
+<header class="ux-hdr" id="ux-hdr"><div class="ux-nav">
+  <a href="/" class="ux-brand" aria-label="Umoja Soccer Club home"><span class="ux-mark" role="img" aria-label="Umoja Soccer Club crest"></span><span class="ux-name">Umoja</span></a>
+  <nav aria-label="Main"><ul class="ux-menu" id="ux-menu">
+    <li class="ux-has-sub"><a href="/about.html">About<span class="ux-caret"></span></a>
+      <ul class="ux-submenu">
+        <li><a href="/about.html">Our Story</a></li>
+        <li><a href="/staff.html">Leadership &amp; Board</a></li>
         <li><a href="/perspectives/">Perspectives</a></li>
       </ul></li>
-    <li class="has-sub"><a href="programs.html">Play<span class="caret"></span></a>
-      <ul class="submenu">
-        <li><a href="programs.html">The Academy</a></li>
-        <li><a href="access.html">Free to Play</a></li>
-        <li><a href="tryouts.html">Tryouts</a></li>
+    <li class="ux-has-sub"><a href="/programs.html">Play<span class="ux-caret"></span></a>
+      <ul class="ux-submenu">
+        <li><a href="/programs.html">The Academy</a></li>
+        <li><a href="/access.html">Free to Play</a></li>
+        <li><a href="/tryouts.html">Tryouts</a></li>
       </ul></li>
-    <li class="has-sub"><a href="/give">Give<span class="caret"></span></a>
-      <ul class="submenu">
+    <li class="ux-has-sub"><a href="/give">Give<span class="ux-caret"></span></a>
+      <ul class="ux-submenu">
         <li><a href="/give">Make a Donation</a></li>
         <li><a href="/circle">The Umoja Circle</a></li>
-        <li><a href="sponsors.html">Community Partners</a></li>
+        <li><a href="/sponsors.html">Community Partners</a></li>
       </ul></li>
     <li><a href="/shop/">Shop</a></li>
-    <li class="m-only"><a href="https://app.playmetrics.com/login">Family login (PlayMetrics)</a></li>
+    <li class="ux-m-only"><a href="https://app.playmetrics.com/login">Family login (PlayMetrics)</a></li>
   </ul></nav>
-  <div class="nav-cta">
-    <a href="https://app.playmetrics.com/login" class="login">Login</a>
-    <a href="tryouts.html" class="btn" id="nav-cta">Request an evaluation</a>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <div class="ux-cta">
+    <a href="https://app.playmetrics.com/login" class="ux-login">Login</a>
+    <a href="/tryouts.html" class="ux-btn" id="ux-nav-cta">Request an evaluation</a>
+    <button class="ux-burger" id="ux-burger" aria-label="Menu" aria-expanded="false" aria-controls="ux-menu"><span></span><span></span><span></span></button>
   </div>
 </div></header>
 
@@ -300,66 +254,46 @@ footer{background:var(--ink);padding:clamp(64px,8vw,96px) 0 36px;font-size:var(-
 </div></section>
 </main>
 
-<footer><div class="wrap">
-  <div class="foot-top">
-    <div class="foot-brand">
-      <a href="index.html" class="brand"><span class="mark" role="img" aria-label="Umoja Soccer Club crest"></span><span class="name">UMOJA</span></a>
+<footer class="ux-foot"><div class="ux-in">
+  <div class="ux-foot-top">
+    <div class="ux-foot-brand">
+      <a href="/" class="ux-brand"><span class="ux-mark" role="img" aria-label="Umoja Soccer Club crest"></span><span class="ux-name">Umoja</span></a>
       <p>A youth soccer club rooted in Clarkston, Georgia. Breaking Barriers. Building Champions.</p>
     </div>
-    <div class="foot-col"><h3>Club</h3>
-      <a href="about.html">Our Story</a>
-      <a href="staff.html">Leadership &amp; Board</a>
+    <div class="ux-foot-col"><h3>Club</h3>
+      <a href="/about.html">Our Story</a>
+      <a href="/staff.html">Leadership &amp; Board</a>
       <a href="/perspectives/">Perspectives</a>
       <a href="/shop/">Club Shop</a>
     </div>
-    <div class="foot-col"><h3>Play</h3>
-      <a href="programs.html">The Academy</a>
-      <a href="access.html">Free to Play</a>
-      <a href="tryouts.html">Tryouts</a>
+    <div class="ux-foot-col"><h3>Play</h3>
+      <a href="/programs.html">The Academy</a>
+      <a href="/access.html">Free to Play</a>
+      <a href="/tryouts.html">Tryouts</a>
     </div>
-    <div class="foot-col"><h3>Give</h3>
+    <div class="ux-foot-col"><h3>Give</h3>
       <a href="/give">Make a Donation</a>
       <a href="/circle">The Umoja Circle</a>
-      <a href="sponsors.html">Community Partners</a>
-      <a href="contact.html">Contact</a>
+      <a href="/sponsors.html">Community Partners</a>
+      <a href="/contact.html">Contact</a>
     </div>
-    <div class="foot-col"><h3>Reach us</h3>
+    <div class="ux-foot-col"><h3>Reach us</h3>
       <p>Clarkston, Georgia</p>
       <a href="mailto:info@umojasoka.com">info@umojasoka.com</a>
       <a href="tel:+17064956390">706-495-6390</a>
       <a href="https://app.playmetrics.com/login" target="_blank" rel="noopener">Family portal</a>
-      <div class="socials">
+      <div class="ux-socials">
         <a href="https://instagram.com/UmojaSoka" target="_blank" rel="noopener" aria-label="Umoja on Instagram">IG</a>
         <a href="https://youtube.com/@umojasc" target="_blank" rel="noopener" aria-label="Umoja on YouTube">YT</a>
       </div>
     </div>
   </div>
-  <div class="foot-bot">
-    <span>&copy; 2026 Umoja Soccer Club, Inc. &middot; A 501(c)(3) nonprofit organization &middot; Clarkston, Georgia &middot; <a href="privacy.html">Privacy</a></span>
+  <div class="ux-foot-bot">
+    <span>&copy; 2026 Umoja Soccer Club, Inc. &middot; A 501(c)(3) nonprofit organization &middot; Clarkston, Georgia &middot; <a href="/privacy.html">Privacy</a></span>
     <span>US Club Soccer Sanctioned</span>
   </div>
 </div></footer>
 
-<script>
-var hdr=document.getElementById('top'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
-function onScroll(){hdr.classList.toggle('scrolled',window.scrollY>24);}
-window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-function setMenu(o){menu.classList.toggle('open',o);burger.classList.toggle('open',o);hdr.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';}
-burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
-menu.addEventListener('click',function(e){if(e.target.tagName==='A'&&!e.target.querySelector('.caret'))setMenu(false);});
-
-/* Seasonal navigation CTA. "open" during the main tryout window. */
-var TRYOUT_WINDOW = "closed";
-(function(){
-  var o=String(TRYOUT_WINDOW).toLowerCase()==="open";
-  var full  = o ? "Register for tryouts" : "Request an evaluation";
-  var short = o ? "Tryouts" : "Evaluation";
-  var href  = o ? "https://app.playmetrics.com/signup?clubToken=TG9naW4tQ2x1Yi52MS0zMTM0LTE3OTQwODUyMjl8czYydVBoTW9OK1BNN2RBSFYzQnkwcFptQUJBREhXZkx3QllTbkZuWXNrTT0=&program_id=120909" : "https://app.playmetrics.com/signup?clubToken=TG9naW4tQ2x1Yi52MS0zMTM0LTE3OTQwODUyMjl8czYydVBoTW9OK1BNN2RBSFYzQnkwcFptQUJBREhXZkx3QllTbkZuWXNrTT0=&program_id=121071";
-  var e=document.getElementById('nav-cta');
-  function paint(){ e.textContent = window.innerWidth <= 640 ? short : full; e.href = href; e.setAttribute('aria-label', full); }
-  paint();
-  var t; window.addEventListener('resize', function(){ clearTimeout(t); t=setTimeout(paint,120); });
-})();
-</script>
+<script src="/umoja-ds.js"></script>
 </body>
 </html>

@@ -1,32 +1,4 @@
-/* Perspectives page behaviour.
-   1. Site chrome: mobile menu and the seasonal nav button, copied from about.html.
-      If TRYOUT_WINDOW changes on the other pages, change it here too. */
-
-var burger=document.getElementById('burger'),menu=document.getElementById('menu');
-burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);});
-menu.addEventListener('click',function(e){if(e.target.tagName==='A'&&!e.target.querySelector('.caret')){menu.classList.remove('open');burger.classList.remove('open');}});
-
-
-/* Seasonal navigation CTA. "open" during the main tryout window. */
-var TRYOUT_WINDOW = "closed";
-(function(){
-  var o=String(TRYOUT_WINDOW).toLowerCase()==="open";
-  /* The full label runs into the brand and the Login button on a phone,
-     so narrow screens get a shorter one. Same destination either way. */
-  var full  = o ? "Register for Tryouts" : "Request an Evaluation";
-  var short = o ? "Tryouts" : "Evaluation";
-  var href  = o ? "https://app.playmetrics.com/signup?clubToken=TG9naW4tQ2x1Yi52MS0zMTM0LTE3OTQwODUyMjl8czYydVBoTW9OK1BNN2RBSFYzQnkwcFptQUJBREhXZkx3QllTbkZuWXNrTT0=&program_id=120909" : "https://app.playmetrics.com/signup?clubToken=TG9naW4tQ2x1Yi52MS0zMTM0LTE3OTQwODUyMjl8czYydVBoTW9OK1BNN2RBSFYzQnkwcFptQUJBREhXZkx3QllTbkZuWXNrTT0=&program_id=121071";
-  function paint(){
-    var narrow = window.innerWidth <= 640;
-    ["nav-cta","nav-cta-m"].forEach(function(id){
-      var e=document.getElementById(id);
-      if(e){ e.textContent = narrow ? short : full; e.href = href;
-             e.setAttribute("aria-label", full); }});
-  }
-  paint();
-  var t; window.addEventListener("resize", function(){ clearTimeout(t); t=setTimeout(paint,120); });
-})();
-
+/* Perspectives page behaviour. Site chrome (menu, nav button) lives in /umoja-ds.js. */
 
 /* 2. Perspectives: cards, empty state, reading time, copy link. */
 (function(){
