@@ -134,3 +134,6 @@ main p,section p,section li{font-size:var(--text-body)}
   .wg-hero h1{font-size:clamp(2.5rem,11vw,3.5rem)!important;line-height:.95!important}
   .pt-hero h1{font-size:clamp(3rem,14vw,4.5rem)!important}
 }
+
+/* Juliana, Dec 2 2026: the navigation menu is set in all caps. */
+.ux-menu a,.ux-login{text-transform:uppercase!important;letter-spacing:.08em!important}
