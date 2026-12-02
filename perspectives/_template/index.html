@@ -10,7 +10,7 @@
      The values marked (1) to (6) must match the piece's entry in
      /perspectives/articles.js.
      ================================================================ -->
-<title>[TITLE] — Perspectives — Umoja Soccer Club</title>
+<title>[TITLE] | Perspectives — Umoja Soccer Club</title>
 <meta name="description" content="[EXCERPT]">
 <link rel="canonical" href="https://umojasoka.com/perspectives/[SLUG]/">
 <meta property="og:type" content="article">
@@ -24,47 +24,38 @@
 </script>
 <link rel="stylesheet" href="/perspectives/site.css">
 <link rel="stylesheet" href="/perspectives/perspectives.css">
+<link rel="stylesheet" href="/umoja-ds.css">
 </head><body>
-<div class="utility"><div class="wrap">
-  <span>Clarkston, Georgia <span class="dot">&bull;</span> Youth Soccer <span class="dot">&bull;</span> Est. 2025</span>
-  <span class="u-r"><a href="https://instagram.com/UmojaSoka" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@umojasc" target="_blank" rel="noopener">YouTube</a><span>US Club Soccer Sanctioned</span></span>
-</div></div>
-<header><div class="wrap nav">
-      <a href="/index.html" class="brand">
-        <span class="mark" role="img" aria-label="Umoja Soccer Club crest"></span>
-        <span class="name">UMOJA<small>Soccer Club</small></span>
-      </a>
-      <nav aria-label="Main"><ul class="menu" id="menu">
-        <li class="has-sub"><a href="/about.html" class="active">About<span class="caret">&#9660;</span></a>
-          <ul class="submenu">
-          <li><a href="/about.html">Our Story</a></li>
-          <li><a href="/staff.html">Leadership &amp; Board</a></li>
-          <li><a href="/perspectives/" class="active">Perspectives</a></li>
-          </ul></li>
-        <li class="has-sub"><a href="/programs.html">Play<span class="caret">&#9660;</span></a>
-          <ul class="submenu">
-          <li><a href="/programs.html">The Academy</a></li>
-          <li><a href="/access.html">Free to Play</a></li>
-          <li><a href="/tryouts.html">Tryouts</a></li>
-          </ul></li>
-        <li class="has-sub"><a href="/give">Give<span class="caret">&#9660;</span></a>
-          <ul class="submenu">
-          <li><a href="/give">Make a Donation</a></li>
-          <li><a href="/circle">The Umoja Circle</a></li>
-          <li><a href="/sponsors.html">Community Partners</a></li>
-          </ul></li>
-        <li><a href="/shop/">Shop</a></li>
-        <li class="m-only"><a href="/tryouts.html" id="nav-cta-m"></a></li>
-        <li class="m-only"><a href="https://app.playmetrics.com/login">Login &middot; PlayMetrics</a></li>
-      </ul></nav>
-      <div class="nav-cta">
-        <a href="/tryouts.html" class="give" id="nav-cta"></a>
-        <a href="https://app.playmetrics.com/login" class="login">Login</a>
-        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div></header>
+<header class="ux-hdr" id="ux-hdr"><div class="ux-nav">
+  <a href="/" class="ux-brand" aria-label="Umoja Soccer Club home"><span class="ux-mark" role="img" aria-label="Umoja Soccer Club crest"></span><span class="ux-name">Umoja</span></a>
+  <nav aria-label="Main"><ul class="ux-menu" id="ux-menu">
+    <li class="ux-has-sub"><a href="/about.html">About<span class="ux-caret"></span></a>
+      <ul class="ux-submenu">
+        <li><a href="/about.html">Our Story</a></li>
+        <li><a href="/staff.html">Leadership &amp; Board</a></li>
+        <li><a href="/perspectives/">Perspectives</a></li>
+      </ul></li>
+    <li class="ux-has-sub"><a href="/programs.html">Play<span class="ux-caret"></span></a>
+      <ul class="ux-submenu">
+        <li><a href="/programs.html">The Academy</a></li>
+        <li><a href="/access.html">Free to Play</a></li>
+        <li><a href="/tryouts.html">Tryouts</a></li>
+      </ul></li>
+    <li class="ux-has-sub"><a href="/give">Give<span class="ux-caret"></span></a>
+      <ul class="ux-submenu">
+        <li><a href="/give">Make a Donation</a></li>
+        <li><a href="/circle">The Umoja Circle</a></li>
+        <li><a href="/sponsors.html">Community Partners</a></li>
+      </ul></li>
+    <li><a href="/shop/">Shop</a></li>
+    <li class="ux-m-only"><a href="https://app.playmetrics.com/login">Family login (PlayMetrics)</a></li>
+  </ul></nav>
+  <div class="ux-cta">
+    <a href="https://app.playmetrics.com/login" class="ux-login">Login</a>
+    <a href="/tryouts.html" class="ux-btn" id="ux-nav-cta">Request an evaluation</a>
+    <button class="ux-burger" id="ux-burger" aria-label="Menu" aria-expanded="false" aria-controls="ux-menu"><span></span><span></span><span></span></button>
+  </div>
+</div></header>
 
 <!-- (1) data-perspective = the slug, same as the folder name -->
 <article data-perspective="[SLUG]">
@@ -137,55 +128,53 @@
 <!-- Fills itself from articles.js; stays hidden until there is another piece to show. -->
 <section class="p-more" id="p-more" hidden><div class="wrap">
   <div class="head">
-    <div><span class="eyebrow">Perspectives</span><h2>More Perspectives</h2></div>
+    <div><h2>More Perspectives</h2></div>
     <a href="/perspectives/" class="link-gold">All perspectives <span class="a">&rarr;</span></a>
   </div>
   <div class="p-grid" id="p-more-cards"></div>
 </div></section>
 
-<footer><div class="wrap">
-      <div class="foot-top">
-        <div class="foot-brand">
-          <a href="/index.html" class="brand">
-            <span class="mark" role="img" aria-label="Umoja Soccer Club crest"></span>
-            <span class="name">UMOJA<small>Soccer Club</small></span>
-          </a>
-          <p>A youth soccer club rooted in Clarkston, Georgia. Breaking Barriers. Building Champions.</p>
-        </div>
-        <div class="foot-col"><h5>Club</h5>
-          <a href="/about.html">Our Story</a>
-          <a href="/staff.html">Leadership &amp; Board</a>
-          <a href="/perspectives/">Perspectives</a>
-          <a href="/shop/">Club Shop</a>
-        </div>
-        <div class="foot-col"><h5>Play</h5>
-          <a href="/programs.html">The Academy</a>
-          <a href="/access.html">Free to Play</a>
-          <a href="/tryouts.html">Tryouts</a>
-        </div>
-        <div class="foot-col"><h5>Give</h5>
-          <a href="/give">Make a Donation</a>
-          <a href="/circle">The Umoja Circle</a>
-          <a href="/sponsors.html">Community Partners</a>
-          <a href="/contact.html">Contact</a>
-        </div>
-        <div class="foot-col"><h5>Reach Us</h5>
-          <p>Clarkston, Georgia</p>
-          <a href="mailto:info@umojasoka.com">info@umojasoka.com</a>
-          <a href="tel:+17064956390">706-495-6390</a>
-          <a href="https://app.playmetrics.com/login" target="_blank" rel="noopener">Family portal</a>
-          <div class="socials">
-            <a href="https://instagram.com/UmojaSoka" target="_blank" rel="noopener" aria-label="Umoja on Instagram">IG</a>
-            <a href="https://youtube.com/@umojasc" target="_blank" rel="noopener" aria-label="Umoja on YouTube">YT</a>
-          </div>
-        </div>
+<footer class="ux-foot"><div class="ux-in">
+  <div class="ux-foot-top">
+    <div class="ux-foot-brand">
+      <a href="/" class="ux-brand"><span class="ux-mark" role="img" aria-label="Umoja Soccer Club crest"></span><span class="ux-name">Umoja</span></a>
+      <p>A youth soccer club rooted in Clarkston, Georgia. Breaking Barriers. Building Champions.</p>
+    </div>
+    <div class="ux-foot-col"><h3>Club</h3>
+      <a href="/about.html">Our Story</a>
+      <a href="/staff.html">Leadership &amp; Board</a>
+      <a href="/perspectives/">Perspectives</a>
+      <a href="/shop/">Club Shop</a>
+    </div>
+    <div class="ux-foot-col"><h3>Play</h3>
+      <a href="/programs.html">The Academy</a>
+      <a href="/access.html">Free to Play</a>
+      <a href="/tryouts.html">Tryouts</a>
+    </div>
+    <div class="ux-foot-col"><h3>Give</h3>
+      <a href="/give">Make a Donation</a>
+      <a href="/circle">The Umoja Circle</a>
+      <a href="/sponsors.html">Community Partners</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div class="ux-foot-col"><h3>Reach us</h3>
+      <p>Clarkston, Georgia</p>
+      <a href="mailto:info@umojasoka.com">info@umojasoka.com</a>
+      <a href="tel:+17064956390">706-495-6390</a>
+      <a href="https://app.playmetrics.com/login" target="_blank" rel="noopener">Family portal</a>
+      <div class="ux-socials">
+        <a href="https://instagram.com/UmojaSoka" target="_blank" rel="noopener" aria-label="Umoja on Instagram">IG</a>
+        <a href="https://youtube.com/@umojasc" target="_blank" rel="noopener" aria-label="Umoja on YouTube">YT</a>
       </div>
-      <div class="foot-bot">
-        <p>&copy; 2026 Umoja Soccer Club, Inc. &middot; A 501(c)(3) nonprofit organization &middot; Clarkston, Georgia &middot; <a href="/privacy.html">Privacy</a></p>
-        <span class="tag">US Club Soccer Sanctioned</span>
-      </div>
-    </div></footer>
+    </div>
+  </div>
+  <div class="ux-foot-bot">
+    <span>&copy; 2026 Umoja Soccer Club, Inc. &middot; A 501(c)(3) nonprofit organization &middot; Clarkston, Georgia &middot; <a href="/privacy.html">Privacy</a></span>
+    <span>US Club Soccer Sanctioned</span>
+  </div>
+</div></footer>
 
 <script src="/perspectives/articles.js"></script>
 <script src="/perspectives/perspectives.js"></script>
+<script src="/umoja-ds.js"></script>
 </body></html>
