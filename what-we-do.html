@@ -566,14 +566,14 @@
 <style>
 /* What we do page (Dec 2026). Uses the shared tokens in umoja-ds.css. */
 .wd-in{max-width:1280px;margin:0 auto;padding:0 var(--ux-gutter)}
-.wd-hero{position:relative;min-height:min(100svh,980px);display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
-.wd-hero-img,.wd-hero-img img{position:absolute;inset:0;width:100%;height:100%}
-.wd-hero-img img{object-fit:cover;object-position:50% 30%;transform:scale(1.04);animation:wd-settle 1.6s cubic-bezier(.16,1,.3,1) both}
-.wd-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,18,17,.55) 0%,rgba(19,18,17,0) 22%,rgba(19,18,17,0) 42%,rgba(19,18,17,.78) 74%,var(--ink) 100%)}
-.wd-hero-copy{position:relative;width:100%;padding-bottom:clamp(56px,9vh,112px)}
-.wd-hero h1{font-size:clamp(4rem,13vw,13rem);line-height:.84;letter-spacing:-.03em;margin:0 0 28px;animation:ux-rise .9s var(--ux-ease) both}
+.wd-hero{position:relative;background:var(--ink);overflow:hidden}
+.wd-hero-img{display:block;position:relative;width:100%;aspect-ratio:1.829;overflow:hidden}
+.wd-hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.03);animation:wd-settle 1.6s cubic-bezier(.16,1,.3,1) both}
+.wd-hero-shade{position:absolute;left:0;right:0;top:0;aspect-ratio:1.829;background:linear-gradient(180deg,rgba(19,18,17,.72) 0%,rgba(19,18,17,.25) 12%,rgba(19,18,17,0) 22%,rgba(19,18,17,0) 66%,rgba(19,18,17,.72) 86%,var(--ink) 100%)}
+.wd-hero-copy{position:relative;margin-top:-12.5vw;padding-bottom:clamp(40px,5vw,72px)}
+.wd-hero h1{font-size:clamp(4rem,12vw,12rem);line-height:.84;letter-spacing:-.03em;margin:0 0 28px;animation:ux-rise .9s var(--ux-ease) both}
 .wd-hero p{font-size:1.25rem;line-height:1.45;color:var(--white);max-width:44ch;margin:0;animation:ux-rise .9s var(--ux-ease) .12s both}
-@keyframes wd-settle{from{transform:scale(1.1)}to{transform:scale(1.04)}}
+@keyframes wd-settle{from{transform:scale(1.08)}to{transform:scale(1.03)}}
 
 .wd-intro,.wd-what,.wd-path,.wd-how,.wd-fund{padding:clamp(88px,11vw,160px) 0}
 .wd-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -643,8 +643,9 @@
   .wd-how-img{position:static;aspect-ratio:4/3}
 }
 @media(max-width:640px){
-  .wd-hero{min-height:88svh}
-  .wd-hero-img img{object-position:50% 0}
+  .wd-hero-copy{margin-top:-6vw}
+  .wd-hero-img{margin-top:var(--ux-hdr)}
+  .wd-hero-shade{top:var(--ux-hdr)}
   .wd-hero h1{font-size:clamp(3.4rem,17vw,5.5rem)}
   .wd-hero p{font-size:var(--text-body)}
   .wd-steps{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);row-gap:40px;padding-left:24px}
@@ -691,7 +692,7 @@
   </div>
 </div></header>
 <section class="wd-hero" aria-labelledby="wd-title">
-  <picture class="wd-hero-img"><source media="(max-width:700px)" srcset="what-we-do-huddle-1000.jpg"><img src="what-we-do-huddle-2000.jpg" alt="Umoja coaches talking with players in a huddle on the field" fetchpriority="high"></picture>
+  <picture class="wd-hero-img"><source media="(max-width:700px)" srcset="what-we-do-team-1000.jpg"><img src="what-we-do-team-2000.jpg" alt="Umoja players and coaches in front of the goal" fetchpriority="high"></picture>
   <div class="wd-hero-shade" aria-hidden="true"></div>
   <div class="wd-in wd-hero-copy">
     <h1 id="wd-title">What we do</h1>
@@ -761,7 +762,7 @@
 </div></section>
 
 <section class="wd-how" aria-labelledby="wd-how-h"><div class="wd-in wd-how-grid">
-  <figure class="wd-how-img wd-anim"><img src="what-we-do-player.jpg" alt="Two Umoja players watching the play" loading="lazy" decoding="async"></figure>
+  <figure class="wd-how-img wd-anim"><img src="what-we-do-huddle-1000.jpg" alt="Umoja coaches talking with players in a huddle on the field" loading="lazy" decoding="async"></figure>
   <div>
     <h2 id="wd-how-h" class="wd-anim">How we do it.</h2>
     <dl class="wd-principles">
