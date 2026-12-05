@@ -87,7 +87,11 @@ main p,section p,section li{font-size:var(--text-body)}
 @media(max-width:980px){
   :root{--ux-hdr:80px}
   .ux-menu{display:none}.ux-burger{display:flex}.ux-login{display:none}.ux-m-only{display:block!important}
-  .ux-menu.open{display:flex;position:fixed;top:var(--ux-hdr);left:0;right:0;bottom:0;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);padding:8px 0 40px;overflow-y:auto;white-space:normal}
+  /* The header's blur makes it the containing box for the fixed menu, which
+     squeezed the menu to a sliver. Drop the blur while the menu is open and
+     give the menu its own height. */
+  .ux-hdr.menu-open{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--ink)!important}
+  .ux-menu.open{display:flex;position:fixed;top:var(--ux-hdr);left:0;right:0;bottom:auto;height:calc(100vh - var(--ux-hdr));height:calc(100dvh - var(--ux-hdr));flex-direction:column;align-items:stretch;gap:0;background:var(--ink);padding:8px 0 40px;overflow-y:auto;white-space:normal}
   .ux-menu.open>li{border-top:1px solid rgba(237,234,227,.07)}
   .ux-menu.open a{display:block;padding:16px var(--ux-gutter);font-size:var(--text-body);opacity:1}
   .ux-menu.open .ux-caret{display:none}
