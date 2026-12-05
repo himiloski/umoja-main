@@ -27,7 +27,7 @@ Extracted 2026-09-17
 
   <div class="pg" id="rec">
     <div class="pg-head"><h3>Rec</h3><span class="tag">Forming</span></div>
-    <span class="id">Real football, on your own terms.</span>
+    <span class="id">Real soccer, on your own terms.</span>
     <p>A proper season in the RIAS recreational league, without the commitment or the calendar of the competitive side. Two practices a week with volunteer coaches, one local event in the year, a team, a coach who knows your name &mdash; and the rest of your week back.</p>
     <p>Choosing Rec is a decision about time, not ability. Plenty of players here could play competitively and have decided they want a life outside sport as well. Nobody in Rec is being evaluated. That said, our coaches are asked to speak up if a player is clearly playing below their level, because sometimes a family simply did not know the competitive program existed or assumed it was out of reach financially.</p>
     <div class="pg-facts">
@@ -45,7 +45,7 @@ Extracted 2026-09-17
 
 <div class="pg" id="development">
     <div class="pg-head"><h3>Development</h3><span class="tag">Forming</span></div>
-    <span class="id">The entry point to competitive football.</span>
+    <span class="id">The entry point to competitive soccer.</span>
     <p>The technical work continues, but players start being asked tactical questions &mdash; where to stand, when to press, what the player next to them is doing. Training moves from several touches to several decisions.</p>
     <p>This level sits inside the years where most children quit sport altogether, so it is built to keep them rather than to sort them. The demands are real and the intensity is deliberately not cranked up. A twelve-year-old has enough going on.</p>
     <div class="pg-facts">
@@ -111,7 +111,7 @@ Extracted 2026-09-17
         </div></div>
       </details><details class="acc a0">
         <summary>
-          <span class="hd"><h3>Rec</h3><p class="line">Real football, on your own terms.</p></span>
+          <span class="hd"><h3>Rec</h3><p class="line">Real soccer, on your own terms.</p></span>
           <span class="pricebox"><span class="chev" aria-hidden="true"></span></span>
         </summary>
         <div class="acc-body"><div class="acc-inner">
@@ -142,7 +142,7 @@ Extracted 2026-09-17
       <div class="fam-rows">
 <details class="acc a1">
         <summary>
-          <span class="hd"><h3>Development</h3><p class="line">The entry point to competitive football.</p></span>
+          <span class="hd"><h3>Development</h3><p class="line">The entry point to competitive soccer.</p></span>
           <span class="pricebox"><span class="chev" aria-hidden="true"></span></span>
         </summary>
         <div class="acc-body"><div class="acc-inner">
@@ -202,7 +202,7 @@ Extracted 2026-09-17
         <a href="programs.html#foundations"><span class="nm">Foundations</span>
           <span class="ds">Small-sided sessions built around touches on the ball. Nobody is assessed and nobody is cut.</span></a>
         <a href="programs.html#rec"><span class="nm">Rec</span>
-          <span class="ds">Real football on your own terms &mdash; a proper season, coached well, without the competitive calendar.</span></a>
+          <span class="ds">Real soccer on your own terms &mdash; a proper season, coached well, without the competitive calendar.</span></a>
       </div>
     </div>
 
