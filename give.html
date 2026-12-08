@@ -1041,6 +1041,18 @@
 .gb-say p.gb-disc{color:var(--gray-2);font-size:var(--text-sm);line-height:1.5;margin:16px 0 0;max-width:46ch}
 </style>
 <link rel="stylesheet" href="/umoja-ds.css">
+<style>
+/* Zelle giving option (Dec 2026). Tag lives in data-zl on the button and in .zl-tag. */
+.zl{margin:24px 0 0;max-width:46ch;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--ink-2)}
+.zl p.zl-h{font-weight:700;font-size:1rem;color:var(--white);margin:0 0 10px;font-family:"Archivo",system-ui,sans-serif;text-transform:none;letter-spacing:0;line-height:1.3}
+.zl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.zl-tag{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-size:1.15rem;color:var(--gold);letter-spacing:.01em;word-break:break-all}
+.zl-copy{font:inherit;font-size:.8rem;font-weight:700;color:var(--white);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;transition:border-color .2s,color .2s}
+.zl-copy:hover,.zl-copy:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.zl p.zl-s{color:var(--gray);font-weight:300;font-size:.92rem;line-height:1.5;margin:10px 0 0;max-width:none}
+.zl p.zl-s strong{color:var(--white);font-weight:600}
+.zl a{color:var(--gold)}
+</style>
 </head><body>
 
 <header class="ux-hdr" id="ux-hdr"><div class="ux-nav">
@@ -1103,6 +1115,11 @@
         <li>Card details are handled by Givebutter, our donation provider.</li>
         <li>Your tax receipt arrives by email right away.</li>
       </ul>
+<div class="zl">
+  <p class="zl-h">Prefer Zelle?</p>
+  <div class="zl-row"><span class="zl-tag">umojasoka</span><button type="button" class="zl-copy" data-zl="umojasoka" aria-label="Copy the Zelle tag">Copy</button></div>
+  <p class="zl-s">Send a one-time gift of any amount from your bank&rsquo;s app to the Zelle tag above. For a tax receipt, email <a href="mailto:development@umojasoka.com">development@umojasoka.com</a> with your name and gift amount.</p>
+</div>
       <p class="gb-disc">A donation supports the academy directly and is not a Circle membership. For the member card and rewards, join <a href="/circle">The Umoja Circle</a>.</p>
     </div>
   </div>
@@ -1201,5 +1218,8 @@
   </div>
 </div></footer>
 <script src="/umoja-ds.js"></script>
+<script>
+document.querySelectorAll('.zl-copy').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-zl'),done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}else{var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(e){}i.remove()}})});
+</script>
 </body>
 </html>
