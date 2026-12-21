@@ -591,52 +591,7 @@
 .ik-sec{padding:clamp(28px,3.6vw,48px) 0 clamp(48px,6vw,80px)}
 .ik-wrap{max-width:820px}
 .ik-intro{color:var(--gray);font-weight:300;font-size:var(--text-body);max-width:62ch;margin:0 0 30px}
-.ik-group{border:none;border-top:1px solid var(--line);margin:0 0 8px;padding:26px 0 6px}
-.ik-group:first-of-type{border-top:none;padding-top:0}
-.ik-group legend{font-size:var(--text-sm);font-weight:800;letter-spacing:.01em;text-transform:none;
-  color:var(--gold);padding:0;margin-bottom:18px}
-.ik-two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-@media(max-width:640px){.ik-two{grid-template-columns:1fr}}
-.fld{display:block;margin-bottom:18px}
-.fld .lb{display:block;font-size:var(--text-sm);font-weight:800;letter-spacing:.01em;text-transform:none;
-  color:var(--gray-2);margin-bottom:8px}
-.fld .lb i{font-style:normal;color:var(--gold)}
-.fld input,.fld select,.fld textarea{width:100%;background:var(--ink-1);border:1px solid var(--line);
-  color:var(--white);font-family:inherit;font-size:var(--text-body);padding:14px 15px;outline:none;
-  transition:border-color .2s}
-.fld textarea{resize:vertical;line-height:1.5}
-.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold)}
-.fld input.bad,.fld select.bad,.fld textarea.bad{border-color:var(--gold)}
-.fld select{appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),
-    linear-gradient(135deg,var(--gold) 50%,transparent 50%);
-  background-position:calc(100% - 22px) 21px,calc(100% - 16px) 21px;
-  background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:44px}
-.ik-hint{color:var(--gray-2);font-weight:300;font-size:var(--text-sm);margin:0 0 6px}
-.chk{display:flex;align-items:flex-start;gap:13px;cursor:pointer;margin:22px 0 0}
-.chk input{position:absolute;opacity:0;width:0;height:0}
-.chk .bx{width:21px;height:21px;flex:0 0 auto;border:1.6px solid var(--gray-2);position:relative;
-  margin-top:2px;transition:border-color .18s,background .18s}
-.chk .bx::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
-  border:solid var(--ink);border-width:0 2.2px 2.2px 0;transform:rotate(45deg);opacity:0}
-.chk input:checked + .bx{background:var(--gold);border-color:var(--gold)}
-.chk input:checked + .bx::after{opacity:1}
-.chk input:focus-visible + .bx{outline:2px solid var(--gold);outline-offset:2px}
-.chk .tx{color:var(--white);font-size:var(--text-sm);line-height:1.45}
 .ik-small{color:var(--gray-2);font-weight:300;font-size:var(--text-sm);margin:18px 0 0;max-width:66ch}
-.err{display:block;color:var(--gold);font-size:var(--text-sm);margin-top:16px}
-.ik-actions{margin-top:26px}
-.ik-actions .btn{padding:18px 30px;font-size:var(--text-sm)}
-.conf{text-align:center;padding:clamp(24px,4vw,44px) 0}
-.conf .tick{width:60px;height:60px;margin:0 auto 20px;border:2px solid var(--gold);border-radius:50%;
-  display:grid;place-items:center}
-.conf .tick::after{content:"";width:14px;height:26px;border:solid var(--gold);border-width:0 3px 3px 0;
-  transform:rotate(45deg) translate(-2px,-3px)}
-.conf h3{font-size:var(--text-body);margin-bottom:14px;font-family:"Archivo",system-ui,sans-serif!important;font-weight:700;text-transform:none!important;letter-spacing:0;line-height:1.3}
-.conf p{color:var(--gray);font-weight:300;margin:0 auto;max-width:52ch}
-.conf p b{color:var(--white);font-weight:600}
-.conf .ref{display:inline-block;margin-top:18px;border:1px solid var(--line);padding:11px 16px;
-  font-size:var(--text-sm);font-weight:800;letter-spacing:.01em;text-transform:none;color:var(--gray-2)}
 </style>
 <style>
 /* Masthead safety on small screens: the CTA never grows past its share
@@ -674,6 +629,14 @@
 }
 </style>
 <link rel="stylesheet" href="/umoja-ds.css">
+<style>
+.umoja-inquiry{min-width:0;width:100%;max-width:760px;margin-top:20px}
+.umoja-inquiry iframe{display:block;border:0;background:transparent;width:100%}
+.inquiry-help{margin:18px 0 0;color:var(--gray);font-size:var(--text-sm);line-height:1.7}
+.inquiry-help a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.inquiry-help a:hover{color:var(--white)}
+</style>
+<script defer src="https://tally.so/widgets/embed.js"></script>
 </head><body>
 <header class="ux-hdr" id="ux-hdr"><div class="ux-nav">
   <a href="/" class="ux-brand" aria-label="Umoja Soccer Club home"><span class="ux-mark" role="img" aria-label="Umoja Soccer Club crest"></span><span class="ux-name">Umoja</span></a>
@@ -714,102 +677,14 @@
 
   <p class="ik-intro">Umoja accepts useful goods that support our players and programs, including soccer equipment, apparel, food and beverages, technology, medical and first-aid supplies, and other program needs.</p>
 
-  <form id="ik-form" novalidate>
-
-    <fieldset class="ik-group">
-      <legend>Contact</legend>
-      <div class="ik-two">
-        <label class="fld"><span class="lb">Name <i>*</i></span>
-          <input type="text" id="k-name" autocomplete="name" required></label>
-        <label class="fld"><span class="lb">Organization or company</span>
-          <input type="text" id="k-org" autocomplete="organization"></label>
-      </div>
-      <div class="ik-two">
-        <label class="fld"><span class="lb">Email <i>*</i></span>
-          <input type="email" id="k-email" autocomplete="email" required></label>
-        <label class="fld"><span class="lb">Phone</span>
-          <input type="tel" id="k-phone" autocomplete="tel"></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="ik-group">
-      <legend>What would you like to offer?</legend>
-      <label class="fld"><span class="lb">Type of contribution <i>*</i></span>
-        <select id="k-type" required>
-          <option value="">Choose one</option>
-          <option>Soccer equipment</option>
-          <option>Apparel / uniforms</option>
-          <option>Food / beverages</option>
-          <option>Technology / electronics</option>
-          <option>Medical / first-aid supplies</option>
-          <option>Office / program supplies</option>
-          <option>Transportation / vehicle</option>
-          <option>Professional or donated service</option>
-          <option>Other</option>
-        </select></label>
-      <label class="fld"><span class="lb">Description <i>*</i></span>
-        <textarea id="k-desc" rows="4" required placeholder="What is it, and roughly how much of it?"></textarea></label>
-      <div class="ik-two">
-        <label class="fld"><span class="lb">Quantity</span>
-          <input type="text" id="k-qty"></label>
-        <label class="fld"><span class="lb">Condition</span>
-          <select id="k-cond">
-            <option value="">Choose one</option>
-            <option>New</option><option>Like new</option>
-            <option>Used / serviceable</option><option>Other</option>
-          </select></label>
-      </div>
-      <div class="ik-two">
-        <label class="fld"><span class="lb">Approximate donor-estimated value</span>
-          <input type="text" id="k-value" placeholder="Your estimate"></label>
-        <label class="fld"><span class="lb">Date available</span>
-          <input type="date" id="k-date"></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="ik-group">
-      <legend>Getting it to Umoja</legend>
-      <label class="fld"><span class="lb">How would the gift be delivered?</span>
-        <select id="k-deliver">
-          <option value="">Choose one</option>
-          <option>I can drop it off</option>
-          <option>Umoja would need to arrange pickup</option>
-          <option>Shipping / delivery</option>
-          <option>Not sure</option>
-        </select></label>
-      <label class="fld"><span class="lb">Location of item, if pickup may be needed</span>
-        <input type="text" id="k-location"></label>
-    </fieldset>
-
-    <fieldset class="ik-group">
-      <legend>Anything we should know?</legend>
-      <label class="fld"><span class="lb">Restrictions, conditions, branding requirements or expectations</span>
-        <textarea id="k-notes" rows="4" placeholder="Anything attached to this offer that we should know about up front."></textarea></label>
-      <label class="fld" id="k-upload-wrap" hidden><span class="lb">Photo or document</span>
-        <input type="file" id="k-file" accept="image/*,.pdf"></label>
-      <p class="ik-hint" id="k-upload-note"></p>
-    </fieldset>
-
-    <label class="chk"><input type="checkbox" id="k-confirm"><span class="bx"></span>
-      <span class="tx">I understand that submitting this form is an offer of an in-kind contribution and does not mean Umoja has accepted the gift.</span></label>
-
     <p class="ik-small">Some gifts require additional review or Board approval before Umoja can accept them. Umoja may decline items that are unsafe, damaged, expired, unusable, or impractical to store, transport, maintain, or use.</p>
     <p class="ik-small">You are responsible for determining the value of a non-cash gift for tax purposes. Any acknowledgment from Umoja will describe the accepted property without confirming a dollar value.</p>
-
-    <span class="err" id="k-err" hidden></span>
-    <div class="ik-actions">
-      <button type="submit" class="btn btn-gold" id="k-submit">Submit gift offer <span class="a">&rarr;</span></button>
-    </div>
-  </form>
-
-  <div id="ik-done" hidden>
-    <div class="conf">
-      <span class="tick" aria-hidden="true"></span>
-      <h3>Thank you. We received your offer.</h3>
-      <p>Someone from Umoja will follow up about next steps. <b>Please do not deliver or transfer the item until we confirm acceptance.</b></p>
-      <span class="ref" id="k-ref"></span>
-    </div>
-  </div>
+    <p class="ik-small">You can attach one photo or PDF up to 10 MB. Please leave out personal records and financial documents.</p>
+<div class="umoja-inquiry">
+  <iframe title="Offer an in-kind gift to Umoja" src="https://tally.so/embed/8Neq2o?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" width="100%" height="2090" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  <p class="inquiry-help"><a href="https://tally.so/r/8Neq2o" target="_blank" rel="noopener noreferrer">Open form in a new tab <span aria-hidden="true">↗</span></a> &nbsp;·&nbsp; <a href="/privacy">Privacy policy</a></p>
+</div>
+    <p class="ik-small">Questions? Email <a style="color:var(--gold)" href="mailto:development@umojasoka.com">development@umojasoka.com</a>.</p>
 
 </div></section>
 <footer class="ux-foot"><div class="ux-in">
@@ -851,120 +726,5 @@
     <span>US Club Soccer Sanctioned</span>
   </div>
 </div></footer>
-<script>
-/* ===================================================================
-   IN-KIND GIFT OFFER — form handling
-
-   ── CONNECT A BACKEND HERE ────────────────────────────────────────
-   endpoint      the URL this form POSTs to. One place, nothing else
-                 to change. Examples:
-                   Formspree   "https://formspree.io/f/xxxxxxx"  (this form is live)
-                   Netlify     "/"  (plus data-netlify on the <form>)
-                   Custom      "https://api.example.org/in-kind"
-   method        "json" posts application/json.
-                 "formdata" posts multipart/form-data, which is what
-                 you need if the service accepts FILE UPLOADS.
-   acceptsFiles  true only when the endpoint can take multipart. The
-                 photo/document field stays hidden until it is, so we
-                 never show an upload control that silently drops the
-                 file.
-   email         fallback address. While endpoint is null, or if a POST
-                 fails, the form opens a prefilled email so an offer is
-                 never lost.
-   =================================================================== */
-var IN_KIND = {
-  endpoint: "https://formspree.io/f/xaeylpld",
-  method: "json",
-  acceptsFiles: false,
-  email: "development@umojasoka.com"
-};
-
-(function(){
-  var C=IN_KIND;
-  var form=document.getElementById('ik-form'); if(!form) return;
-  var $=function(id){ return document.getElementById(id); };
-  var err=$('k-err'), done=$('ik-done');
-
-  /* the upload control only exists when something can receive it */
-  if(C.acceptsFiles){
-    $('k-upload-wrap').hidden=false;
-    $('k-upload-note').textContent='Optional. One photo or document.';
-  } else {
-    $('k-upload-note').textContent='If you have a photo, mention it in the description and we will ask for it by reply.';
-  }
-
-  var FIELDS = [
-    ['name','k-name'],['organization','k-org'],['email','k-email'],['phone','k-phone'],
-    ['type','k-type'],['description','k-desc'],['quantity','k-qty'],['condition','k-cond'],
-    ['donorEstimatedValue','k-value'],['dateAvailable','k-date'],
-    ['delivery','k-deliver'],['location','k-location'],['notes','k-notes']
-  ];
-  var REQUIRED = ['k-name','k-email','k-type','k-desc'];
-
-  function fail(msg, id){
-    err.textContent=msg; err.hidden=false;
-    if(id){ var el=$(id); el.classList.add('bad'); el.focus(); }
-    return false;
-  }
-  function clean(){
-    err.hidden=true;
-    form.querySelectorAll('.bad').forEach(function(el){ el.classList.remove('bad'); });
-  }
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    clean();
-    for(var i=0;i<REQUIRED.length;i++){
-      if(!$(REQUIRED[i]).value.trim()) return fail('Please complete the required fields.', REQUIRED[i]);
-    }
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('k-email').value.trim()))
-      return fail('Please enter a valid email address.','k-email');
-    if(!$('k-confirm').checked)
-      return fail('Please confirm you understand this is an offer, not an accepted gift.','k-confirm');
-
-    var ref='IK-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+
-            Math.random().toString(36).slice(2,6).toUpperCase();
-    var payload={
-      _subject:'In-kind gift offer — '+$('k-name').value.trim()+' ('+ref+')',
-      reference:ref, form:'In-kind gift offer',
-      acknowledgement:'Donor confirmed this is an offer, not an accepted gift',
-      submitted:new Date().toISOString()
-    };
-    FIELDS.forEach(function(f){ payload[f[0]] = $(f[1]).value.trim(); });
-
-    var btn=$('k-submit'); btn.disabled=true;
-
-    function finish(){
-      form.hidden=true; done.hidden=false;
-      $('k-ref').textContent='Reference '+ref;
-      try{ done.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
-    }
-    function fallback(){
-      var lines=Object.keys(payload).filter(function(k){ return k!=='_subject' && payload[k]; })
-        .map(function(k){ return k+': '+payload[k]; });
-      window.location.href='mailto:'+C.email+'?subject='+encodeURIComponent(payload._subject)+
-        '&body='+encodeURIComponent(lines.join('\n'));
-      finish();
-    }
-
-    if(!C.endpoint){ fallback(); return; }
-
-    var opts;
-    if(C.method==='formdata'){
-      var fd=new FormData();
-      Object.keys(payload).forEach(function(k){ fd.append(k,payload[k]); });
-      var file=$('k-file');
-      if(C.acceptsFiles && file && file.files[0]) fd.append('attachment', file.files[0]);
-      opts={method:'POST', body:fd, headers:{Accept:'application/json'}};
-    } else {
-      opts={method:'POST', body:JSON.stringify(payload),
-            headers:{'Content-Type':'application/json', Accept:'application/json'}};
-    }
-    fetch(C.endpoint, opts)
-      .then(function(res){ if(!res.ok) throw 0; finish(); })
-      .catch(fallback);
-  });
-})();
-</script>
 <script src="/umoja-ds.js"></script>
 </body></html>

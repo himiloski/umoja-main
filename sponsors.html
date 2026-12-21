@@ -719,56 +719,7 @@
 .pt-hg a{font-size:var(--text-sm);font-weight:800;letter-spacing:.01em;text-transform:none;color:var(--gold);white-space:nowrap}
 </style>
 <style>
-/* ── In-kind gift form ───────────────────────────────────────────── */
-.ik-sec{padding:clamp(28px,3.6vw,48px) 0 clamp(48px,6vw,80px)}
-.ik-wrap{max-width:820px}
-.ik-intro{color:var(--gray);font-weight:300;font-size:var(--text-body);max-width:62ch;margin:0 0 30px}
-.ik-group{border:none;border-top:1px solid var(--line);margin:0 0 8px;padding:26px 0 6px}
-.ik-group:first-of-type{border-top:none;padding-top:0}
-.ik-group legend{font-size:var(--text-sm);font-weight:800;letter-spacing:.01em;text-transform:none;
-  color:var(--gold);padding:0;margin-bottom:18px}
-.ik-two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-@media(max-width:640px){.ik-two{grid-template-columns:1fr}}
-.fld{display:block;margin-bottom:18px}
-.fld .lb{display:block;font-size:var(--text-sm);font-weight:800;letter-spacing:.01em;text-transform:none;
-  color:var(--gray-2);margin-bottom:8px}
-.fld .lb i{font-style:normal;color:var(--gold)}
-.fld input,.fld select,.fld textarea{width:100%;background:var(--ink-1);border:1px solid var(--line);
-  color:var(--white);font-family:inherit;font-size:var(--text-body);padding:14px 15px;outline:none;
-  transition:border-color .2s}
-.fld textarea{resize:vertical;line-height:1.5}
-.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold)}
-.fld input.bad,.fld select.bad,.fld textarea.bad{border-color:var(--gold)}
-.fld select{appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),
-    linear-gradient(135deg,var(--gold) 50%,transparent 50%);
-  background-position:calc(100% - 22px) 21px,calc(100% - 16px) 21px;
-  background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:44px}
-.ik-hint{color:var(--gray-2);font-weight:300;font-size:var(--text-sm);margin:0 0 6px}
-.chk{display:flex;align-items:flex-start;gap:13px;cursor:pointer;margin:22px 0 0}
-.chk input{position:absolute;opacity:0;width:0;height:0}
-.chk .bx{width:21px;height:21px;flex:0 0 auto;border:1.6px solid var(--gray-2);position:relative;
-  margin-top:2px;transition:border-color .18s,background .18s}
-.chk .bx::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
-  border:solid var(--ink);border-width:0 2.2px 2.2px 0;transform:rotate(45deg);opacity:0}
-.chk input:checked + .bx{background:var(--gold);border-color:var(--gold)}
-.chk input:checked + .bx::after{opacity:1}
-.chk input:focus-visible + .bx{outline:2px solid var(--gold);outline-offset:2px}
-.chk .tx{color:var(--white);font-size:var(--text-sm);line-height:1.45}
-.ik-small{color:var(--gray-2);font-weight:300;font-size:var(--text-sm);margin:18px 0 0;max-width:66ch}
-.err{display:block;color:var(--gold);font-size:var(--text-sm);margin-top:16px}
-.ik-actions{margin-top:26px}
-.ik-actions .btn{padding:18px 30px;font-size:var(--text-sm)}
-.conf{text-align:center;padding:clamp(24px,4vw,44px) 0}
-.conf .tick{width:60px;height:60px;margin:0 auto 20px;border:2px solid var(--gold);border-radius:50%;
-  display:grid;place-items:center}
-.conf .tick::after{content:"";width:14px;height:26px;border:solid var(--gold);border-width:0 3px 3px 0;
-  transform:rotate(45deg) translate(-2px,-3px)}
-.conf h3{font-size:var(--text-body);margin-bottom:14px;font-family:"Archivo",system-ui,sans-serif!important;font-weight:700;text-transform:none!important;letter-spacing:0;line-height:1.3}
-.conf p{color:var(--gray);font-weight:300;margin:0 auto;max-width:52ch}
-.conf p b{color:var(--white);font-weight:600}
-.conf .ref{display:inline-block;margin-top:18px;border:1px solid var(--line);padding:11px 16px;
-  font-size:var(--text-sm);font-weight:800;letter-spacing:.01em;text-transform:none;color:var(--gray-2)}
+.pt-form .umoja-inquiry{margin-right:auto}
 </style>
 <style>
 /* Masthead safety on small screens: the CTA never grows past its share
@@ -857,6 +808,14 @@ html{scroll-padding-top:120px}
 @media(max-width:860px){.pj{grid-template-columns:1fr}.pj-inc{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:26px}}
 </style>
 <link rel="stylesheet" href="/umoja-ds.css">
+<style>
+.umoja-inquiry{min-width:0;width:100%;max-width:760px;margin-top:20px}
+.umoja-inquiry iframe{display:block;border:0;background:transparent;width:100%}
+.inquiry-help{margin:18px 0 0;color:var(--gray);font-size:var(--text-sm);line-height:1.7}
+.inquiry-help a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.inquiry-help a:hover{color:var(--white)}
+</style>
+<script defer src="https://tally.so/widgets/embed.js"></script>
 </head><body>
 <header class="ux-hdr" id="ux-hdr"><div class="ux-nav">
   <a href="/" class="ux-brand" aria-label="Umoja Soccer Club home"><span class="ux-mark" role="img" aria-label="Umoja Soccer Club crest"></span><span class="ux-name">Umoja</span></a>
@@ -924,7 +883,10 @@ html{scroll-padding-top:120px}
     <p class="pt-lbl">Partnership inquiry</p>
     <h2 id="inquiry">Get in touch</h2>
     <p class="intro">Tell us a little about yourself and what you have in mind. You can also email us at <a href="mailto:partnerships@umojasoka.com?subject=Community%20partnership" style="color:var(--gold)">partnerships@umojasoka.com</a>.</p>
-    <div id="pt-form-mount"></div>
+<div class="umoja-inquiry">
+  <iframe title="Community partnership inquiry" src="https://tally.so/embed/gb4aOK?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" width="100%" height="785" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  <p class="inquiry-help"><a href="https://tally.so/r/gb4aOK" target="_blank" rel="noopener noreferrer">Open form in a new tab <span aria-hidden="true">↗</span></a> &nbsp;·&nbsp; <a href="/privacy">Privacy policy</a></p>
+</div>
   </div>
 </div></section>
 <footer class="ux-foot"><div class="ux-in">
@@ -966,101 +928,5 @@ html{scroll-padding-top:120px}
     <span>US Club Soccer Sanctioned</span>
   </div>
 </div></footer>
-<script>
-/* ===================================================================
-   PARTNERSHIP INQUIRY
-
-   ── CONNECT A BACKEND HERE ────────────────────────────────────────
-   endpoint  the URL this form POSTs to. One place, nothing else to
-             change. While it is null the form opens a prefilled email
-             so an inquiry is never lost.
-   email     fallback address, also shown after submission.
-
-   This is an INQUIRY, not a sponsorship purchase. Nothing here creates
-   an agreement or confirms benefits; Umoja follows up and confirms the
-   actual sponsorship in writing.
-   =================================================================== */
-var SPONSORSHIP = {
-  endpoint: "https://formspree.io/f/mvkovvan",
-  email: "partnerships@umojasoka.com"
-};
-
-(function(){
-  var C=SPONSORSHIP, mount=document.getElementById('pt-form-mount');
-  if(!mount) return;
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-
-  mount.innerHTML =
-  '<form id="pt-form" novalidate>'+
-    '<div class="pt-two">'+
-      '<label class="fld"><span class="lb">Name <i>*</i></span><input type="text" id="p-name" autocomplete="name" required></label>'+
-      '<label class="fld"><span class="lb">Business, organization or family name <i>*</i></span><input type="text" id="p-org" autocomplete="organization" required></label>'+
-    '</div>'+
-    '<div class="pt-two">'+
-      '<label class="fld"><span class="lb">Email <i>*</i></span><input type="email" id="p-email" autocomplete="email" required></label>'+
-      '<label class="fld"><span class="lb">Phone <span style="color:var(--gray-2)">— optional</span></span><input type="tel" id="p-phone" autocomplete="tel"></label>'+
-    '</div>'+
-    '<label class="fld"><span class="lb">Type of support <i>*</i></span>'+
-        '<select id="p-type" required><option value="">Choose one</option>'+
-        '<option>Financial</option><option>In-kind</option>'+
-        '<option>College, career or summer opportunities</option><option>Combination</option><option>Not sure yet</option></select></label>'+
-    '<label class="fld"><span class="lb">How would you like to get involved?</span>'+
-      '<textarea id="p-goal" rows="3"></textarea></label>'+
-    '<span class="err" id="p-err" hidden></span>'+
-    '<div style="margin-top:18px">'+
-      '<button type="submit" class="btn btn-gold" id="p-send">Send inquiry <span class="a">&rarr;</span></button>'+
-    '</div>'+
-  '</form>'+
-  '<div id="pt-done" hidden><div class="conf">'+
-    '<span class="tick" aria-hidden="true"></span>'+
-    '<h3>Thank you. We have your inquiry.</h3>'+
-    '<p>We’ll be in touch to discuss your ideas.</p>'+
-    '<p style="margin-top:12px">You can also reach us at <a href="mailto:'+esc(C.email)+'" style="color:var(--gold)">'+esc(C.email)+'</a>.</p>'+
-    '<span class="ref" id="p-ref"></span>'+
-  '</div></div>';
-
-  var $=function(id){ return document.getElementById(id); };
-  $('pt-form').addEventListener('submit', function(e){
-    e.preventDefault();
-    var err=$('p-err'); err.hidden=true;
-    function fail(m,id){ err.textContent=m; err.hidden=false; if(id) $(id).focus(); }
-    if(!$('p-name').value.trim()) return fail('Please enter your name.','p-name');
-    if(!$('p-org').value.trim())  return fail('Please enter your business, organization or family name.','p-org');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('p-email').value.trim()))
-      return fail('Please enter a valid email address.','p-email');
-    if(!$('p-type').value) return fail('Please tell us what kind of support you have in mind.','p-type');
-
-    var ref='SPN-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+
-            Math.random().toString(36).slice(2,6).toUpperCase();
-    var payload={
-      _subject:'Community partnership inquiry — '+$('p-org').value.trim()+' ('+ref+')',
-      reference:ref, form:'Community partnership inquiry',
-      name:$('p-name').value.trim(), organization:$('p-org').value.trim(),
-      email:$('p-email').value.trim(), phone:$('p-phone').value.trim(),
-      supportType:$('p-type').value,
-      goal:$('p-goal').value.trim(),
-      submitted:new Date().toISOString()
-    };
-    $('p-send').disabled=true;
-    function finish(){ $('pt-form').hidden=true; $('pt-done').hidden=false;
-      $('p-ref').textContent='Reference '+ref;
-      try{ $('pt-done').scrollIntoView({behavior:'smooth',block:'center'}); }catch(x){} }
-    function fallback(){
-      var lines=Object.keys(payload).filter(function(k){ return k!=='_subject' && payload[k]; })
-        .map(function(k){ return k+': '+payload[k]; });
-      window.location.href='mailto:'+C.email+'?subject='+encodeURIComponent(payload._subject)+
-        '&body='+encodeURIComponent(lines.join('\n'));
-      $('p-send').disabled=false;
-      fail('Please send the draft in your email app, or email partnerships@umojasoka.com directly.');
-    }
-    if(!C.endpoint){ fallback(); return; }
-    fetch(C.endpoint,{method:'POST',
-      headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify(payload)})
-      .then(function(r){ if(!r.ok) throw 0; finish(); }).catch(fallback);
-  });
-})();
-</script>
 <script src="/umoja-ds.js"></script>
 </body></html>

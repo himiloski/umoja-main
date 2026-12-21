@@ -315,24 +315,7 @@
   .cgrid{display:grid;grid-template-columns:1.12fr .88fr;gap:58px;align-items:start}
   .cform-wrap h2{font-size:var(--text-heading);margin:14px 0 12px}
   .cform-intro{color:var(--gray);font-weight:300;font-size:var(--text-body);max-width:46ch;margin-bottom:30px}
-  .cform{display:flex;flex-direction:column;gap:20px}
-  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .f-field{display:flex;flex-direction:column;gap:8px}
-  .f-field > span{font-size:var(--text-sm);font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--gray-2)}
-  .f-field input,.f-field select,.f-field textarea{
-    font-family:inherit;font-size:var(--text-body);font-weight:300;color:var(--white);
-    background:var(--ink-2);border:1px solid var(--line);padding:14px 16px;width:100%;
-    transition:border-color .2s var(--ease),background .2s var(--ease)}
-  .f-field textarea{resize:vertical;min-height:160px;line-height:1.6}
-  .f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:none;border-color:var(--gold);background:var(--ink-3)}
-  .f-field input::placeholder,.f-field textarea::placeholder{color:var(--gray-2);opacity:.65}
-  .f-field select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px;
-    background-image:linear-gradient(45deg,transparent 50%,var(--gray-2) 50%),linear-gradient(135deg,var(--gray-2) 50%,transparent 50%);
-    background-position:calc(100% - 21px) calc(50% + 2px),calc(100% - 15px) calc(50% + 2px);
-    background-size:6px 6px,6px 6px;background-repeat:no-repeat}
-  .f-field select option{background:var(--ink-2);color:var(--white)}
-  .cform .gotcha{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  .cform .btn{align-self:flex-start;margin-top:4px}
+.cform-wrap{min-width:0}
   .f-fine{font-size:var(--text-sm);color:var(--gray-2);font-weight:300;max-width:50ch;margin-top:-4px}
   .croutes{display:flex;flex-direction:column;gap:16px}
   .croutes .ccard{padding:28px 26px}
@@ -548,6 +531,14 @@
 }
 </style>
 <link rel="stylesheet" href="/umoja-ds.css">
+<style>
+.umoja-inquiry{min-width:0;width:100%;max-width:760px;margin-top:20px}
+.umoja-inquiry iframe{display:block;border:0;background:transparent;width:100%}
+.inquiry-help{margin:18px 0 0;color:var(--gray);font-size:var(--text-sm);line-height:1.7}
+.inquiry-help a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.inquiry-help a:hover{color:var(--white)}
+</style>
+<script defer src="https://tally.so/widgets/embed.js"></script>
 </head><body>
 <header class="ux-hdr" id="ux-hdr"><div class="ux-nav">
   <a href="/" class="ux-brand" aria-label="Umoja Soccer Club home"><span class="ux-mark" role="img" aria-label="Umoja Soccer Club crest"></span><span class="ux-name">Umoja</span></a>
@@ -589,41 +580,11 @@
       <h2>Contact form</h2>
       <p class="cform-intro">Select a subject so we can direct your message to the appropriate staff member.</p>
 
-      <form class="cform" action="https://formspree.io/f/xwlkdbjp" method="POST">
-        <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-        <div class="f-row">
-          <label class="f-field">
-            <span>Name</span>
-            <input type="text" name="name" autocomplete="name" required>
-          </label>
-          <label class="f-field">
-            <span>Email</span>
-            <input type="email" name="email" autocomplete="email" required>
-          </label>
-        </div>
-
-        <label class="f-field">
-          <span>What is this about</span>
-          <select name="_subject" required>
-            <option value="" disabled selected>Choose a subject</option>
-            <option value="Tryouts">Tryouts and joining the club</option>
-            <option value="Community partnership">Community partnership</option>
-            <option value="Free participation">Free participation and player support</option>
-            <option value="Giving">Giving and donations</option>
-            <option value="Volunteering">Volunteering</option>
-            <option value="Something else">Something else</option>
-          </select>
-        </label>
-
-        <label class="f-field">
-          <span>Message</span>
-          <textarea name="message" rows="6" placeholder="If it's about a player, include their birth year and where you're based." required></textarea>
-        </label>
-
-        <button class="btn btn-gold" type="submit">Send message <span class="a">&rarr;</span></button>
-        <p class="f-fine">Prefer email? The addresses below go to the same people.</p>
-      </form>
+<div class="umoja-inquiry">
+  <iframe title="Contact Umoja Soccer Club" src="https://tally.so/embed/LD09o2?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" width="100%" height="565" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  <p class="inquiry-help"><a href="https://tally.so/r/LD09o2" target="_blank" rel="noopener noreferrer">Open form in a new tab <span aria-hidden="true">↗</span></a> &nbsp;·&nbsp; <a href="/privacy">Privacy policy</a></p>
+</div>
+      <p class="f-fine" style="margin-top:16px">Prefer email? You can use the addresses listed here.</p>
     </div>
 
     <aside class="croutes">
