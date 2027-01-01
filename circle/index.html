@@ -428,7 +428,7 @@ dialog.co::backdrop{background:rgba(6,5,5,.78);backdrop-filter:blur(6px)}
 body.no-shop .shop-only{display:none!important}
 
 /* ---------- SIMPLIFIED LAYOUT (Dec 2026) ---------- */
-/* hero and member card animations (restored at Juliana's request) */
+
 .found-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(245,194,5,.6);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,194,5,.55)}70%{box-shadow:0 0 0 14px rgba(245,194,5,0)}100%{box-shadow:0 0 0 0 rgba(245,194,5,0)}}
 .ring-hero .spin{animation:spin 60s linear infinite;transform-origin:50% 50%}
@@ -752,23 +752,7 @@ body.no-shop .shop-only{display:none!important}
 </dialog>
 
 <script>
-/* ===================================================================
-   THE UMOJA CIRCLE: page config and interactions
-   -------------------------------------------------------------------
-   CIRCLE.mode
-     "preview"  Payments switched off. Checkout shows what would be
-                handed to Givebutter and a demo welcome screen.
-     "live"     Checkout hands off to Givebutter. Only switch after
-                Juliana approves launch and the Givebutter campaigns
-                below exist.
-   CIRCLE.foundingCount
-     Number of VERIFIED founding members (paid, from Givebutter).
-     Never set by hand to anything other than the verified count.
-   CIRCLE.wall
-     Names of founding members who gave permission, in join order:
-     [{no:1, name:"First Last"}]. Empty until real members opt in.
-   Umoja never collects card data. Givebutter handles payment.
-   =================================================================== */
+
 window.CIRCLE = window.CIRCLE || {
   mode: "live",
   shopLive: true,   /* true once the Club Shop (PR #9) is live at /shop */

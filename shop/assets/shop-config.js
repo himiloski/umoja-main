@@ -1,22 +1,4 @@
-/* ------------------------------------------------------------------
-   UMOJA CLUB SHOP: the one file to edit when the shop goes live.
 
-   checkoutEnabled
-     false  Before launch. Checkout button reads "Checkout opening soon"
-            and search engines are told not to index the shop.
-     true   LAUNCH. Shoppers go to Shopify's secure checkout. Only switch
-            this on after Juliana approves the launch.
-
-   dataSource
-     "shopify"   Read products and run the bag through Shopify's Storefront
-                 API (Headless channel "Umoja Club Shop Headless"). If
-                 Shopify returns no products, for example because they are
-                 still drafts, the shop shows preview-catalog.json instead.
-     "snapshot"  Always show preview-catalog.json.
-
-   The token below is the Headless channel's PUBLIC Storefront token,
-   which is designed to sit in browser code. Never paste the private token.
-------------------------------------------------------------------- */
 window.SHOP_CONFIG = {
   checkoutEnabled: true,
   dataSource: "shopify",
